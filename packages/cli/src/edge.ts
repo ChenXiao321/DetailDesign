@@ -64,7 +64,7 @@ export function edgeScreenshot(edge: string, htmlPath: string, pngPath: string,
     execFileSync(edge, ['--headless', '--disable-gpu',
       `--screenshot=${pngPath}`, `--window-size=${winW},${winH}`,
       `--force-device-scale-factor=${scale}`, '--hide-scrollbars',
-      '--default-background-color=FFFFFFFF', toFileUrl(htmlPath)],
+      '--default-background-color=FFFFFFFF', '--run-all-compositor-stages-before-draw', toFileUrl(htmlPath)],
       { maxBuffer: 64 * 1024 * 1024, timeout: 120_000, stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (err) {
     const e = err as { message: string; stderr?: Buffer };

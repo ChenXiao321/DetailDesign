@@ -18,6 +18,11 @@ import {
 } from '@lld/core';
 import { findEdge, describeEdge, edgeDump, edgeScreenshot } from './edge.js';
 
+/** 截图窗口放大系数：Chrome 143 headless 在窗口与内容等大/接近等大时会裁右下溢出内容
+ *  （实测：窗口=内容宽时宽图缺右侧、高图缺底部，scale/合成器标志无关），窗口按内容×1.2
+ *  放大后完整（Sync 1.05、StpStageThree 1.10 起步，1.2 留富余一刀切）。多余白边无害。 */
+const SHOT_WINDOW_SCALE = 1.2;
+
 /** 成品口径结构自检（0930 冻结 v1）：全字段+全 PNG 在场，缺陷即非零退出 */
 function lintOrFail(model: ModuleModel): void {
   const problems = lintModelSchema(model, { requirePngs: true, requireDocument: true, requireDynamic: true });
@@ -83,11 +88,27 @@ export async function cmdImages(outDir: string, resume: boolean): Promise<void> 
     const svg = svgs.get(e.key);
     if (!svg) continue;
     try {
-      const size = svgNaturalSize(svg);
-      if (!size) throw new Error('SVG 无 viewBox/尺寸: ' + svg.slice(0, 200).replace(/\s+/g, ' '));
-      const { scale, winW, winH } = pickShotParams(size.w, size.h);
+      // Chrome 143 上 SVG 声明 viewBox 与 getBBox 都可能小于真实内容（底部被裁），
+      // 唯一可靠的真实高度是布局后的 document.scrollHeight（由 wrapSvgShotPage 注入脚本
+      // 写到 body 的 data-shot-w/h）。先 dump 读真实尺寸，窗口按它 + 缓冲定，截图加
+      // --run-all-compositor-stages-before-draw 确保渲染完成再截。
       fs.writeFileSync(shotHtml, wrapSvgShotPage(svg), 'utf-8');
-      edgeScreenshot(edge, shotHtml, shotPng, winW, winH, scale);
+      let size = svgNaturalSize(svg);   // 声明 viewBox 作兜底
+      try {
+        const sd = edgeDump(edge, shotHtml);
+        const wm = sd.match(/data-shot-w="(\d+)"/);
+        const hm = sd.match(/data-shot-h="(\d+)"/);
+        if (wm && hm) size = { w: +wm[1], h: +hm[1] };
+      } catch { /* dump 失败退回声明 viewBox */ }
+      if (!size) throw new Error('SVG 无 viewBox/尺寸: ' + svg.slice(0, 200).replace(/\s+/g, ' '));
+      const scale = pickShotParams(size.w, size.h).scale;
+      const winW = Math.ceil(size.w * SHOT_WINDOW_SCALE);   // 宽高同比例放大，防 Chrome 143 裁右下
+      const winH = Math.ceil(size.h * SHOT_WINDOW_SCALE);
+      // scale 须按放大后的窗口尺寸算：超宽/超高图放大后物理边(窗口×scale)仍可能撞 16000 纹理上限，
+      // pickShotParams 据此降 scale，保证 winW*scale、winH*scale 都不超限。
+      const { scale: winScale } = pickShotParams(winW, winH);
+      const shotScale = Math.min(scale, winScale);
+      edgeScreenshot(edge, shotHtml, shotPng, winW, winH, shotScale);
       const buf = fs.readFileSync(shotPng);
       if (buf.length < 100) throw new Error('截图产物异常（过小）');
       const applyErr = applyDiagramPng(model, e.key, buf.toString('base64'));
@@ -95,7 +116,7 @@ export async function cmdImages(outDir: string, resume: boolean): Promise<void> 
       done++;
       doneBytes += buf.length;
       if (done % 5 === 0 || done === svgs.size) save();   // 增量落盘，中断可续
-      console.error(`  [${done}/${svgs.size}] ${e.kind} ${e.title}（${winW}×${winH} @${scale}x，${(buf.length / 1024).toFixed(0)}KB）`);
+      console.error(`  [${done}/${svgs.size}] ${e.kind} ${e.title}（${winW}×${winH} @${shotScale}x，${(buf.length / 1024).toFixed(0)}KB）`);
     } catch (err) {
       failures.push(`${e.key}（${(err as Error).message}）`);
     }

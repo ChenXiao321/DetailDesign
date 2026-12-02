@@ -147,7 +147,16 @@ export function pickShotParams(w: number, h: number): { scale: number; winW: num
   return { scale, winW: Math.ceil(w), winH: Math.ceil(h) };
 }
 
-/** 单图截图页：根 svg 摘掉 width/height/max-width 后按自然尺寸显式钉死，白底无页边距 */
+/**
+ * 单图截图页：根 svg 摘声明 width/height/max-width，宽度钉声明值、高度自适应，
+ * 白底无页边距。注入脚本读 document.scrollHeight/scrollWidth（布局真实尺寸）写到
+ * body 的 data-shot-w/h，供 CLI 据此定截图窗口。
+ *
+ * 2026-12-01 定案（Chrome 143 底部截断根因）：Chrome 143 上 SVG 的声明 viewBox 与
+ * getBBox 都可能小于真实内容（状态机声明 251 而真实底约 400，底部整列被裁）；
+ * 唯一可靠的真实高度是布局后的 document.scrollHeight。因此不再信 viewBox/getBBox，
+ * svg 高度设 auto 让内容自然撑开，CLI 读 scrollHeight + 缓冲定窗口高，截后裁底部白边。
+ */
 export function wrapSvgShotPage(svg: string): string {
   const size = svgNaturalSize(svg);
   let out = svg;
@@ -159,17 +168,24 @@ export function wrapSvgShotPage(svg: string): string {
       const nc = c.replace(/max-width\s*:[^;]*;?/g, '').trim();
       return nc ? ` style="${nc}"` : '';
     });
-    if (size) tag = tag.replace(/>$/, ` width="${Math.ceil(size.w)}" height="${Math.ceil(size.h)}">`);
     out = out.slice(0, tagMatch.index) + tag + out.slice(tagMatch.index! + tagMatch[0].length);
   }
+  const declW = size ? Math.ceil(size.w) : 0;
+  const declH = size ? Math.ceil(size.h) : 0;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<style>html,body{margin:0;padding:0;background:#fff}body>svg{display:block}</style>
+<style>html,body{margin:0;padding:0;background:#fff}body>svg{display:block;overflow:visible;width:${declW}px;height:auto}foreignObject{overflow:visible}foreignObject div{overflow:visible}</style>
 </head>
 <body>
 ${out}
+<script>(function(){
+  var w = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth, ${declW});
+  var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, ${declH});
+  document.body.setAttribute('data-shot-w', String(w));
+  document.body.setAttribute('data-shot-h', String(h));
+})();</script>
 </body>
 </html>`;
 }

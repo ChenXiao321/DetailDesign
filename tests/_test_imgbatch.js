@@ -98,13 +98,19 @@ function mkModel() {
   check('极端图 scale 下限 0.5', s3.scale === 0.5);
 }
 
-// ---- ⑥ wrapSvgShotPage：根标签钉尺寸、摘 max-width，内部不动 ----
+// ---- ⑥ wrapSvgShotPage：根标签摘 width/height/max-width，宽度钉声明值、高度自适应，注入 scrollHeight 实测脚本 ----
+// （2026-12-01 定案：Chrome 143 上 viewBox 与 getBBox 都可能小于真实内容致底部被裁，
+//    唯一可靠真实高度是布局后 document.scrollHeight——svg 高度 auto 撑开，脚本写 data-shot-w/h 供 CLI 定窗口。）
 {
   const svg = '<svg aria-roledescription="flowchart-v2" viewBox="0 0 123 456" style="max-width: 123.45px;" width="100%"><g style="max-width: 9px;"><foreignObject><div>字</div></foreignObject></g></svg>';
   const page = wrapSvgShotPage(svg);
   const rootTag = page.match(/<svg\b[^>]*>/)[0];
-  check('根 svg 钉 width/height', rootTag.includes('width="123"') && rootTag.includes('height="456"'), rootTag);
   check('根 svg 摘原 width 与 max-width', !rootTag.includes('100%') && !rootTag.includes('max-width'), rootTag);
+  check('根 svg 保留 viewBox', rootTag.includes('viewBox="0 0 123 456"'), rootTag);
+  check('根 svg 不预钉 width/height（高度 auto 撑开）', !/\b(width|height)="\d/.test(rootTag), rootTag);
+  check('注入 scrollHeight 实测脚本', page.includes('scrollHeight') && page.includes('data-shot-w') && page.includes('data-shot-h'));
+  check('脚本尺寸取 max(scrollHeight,声明) 不裁内容', page.includes('Math.max') && page.includes('overflow:visible'));
+  check('svg CSS 宽度钉声明值、高度 auto', page.includes('height:auto') && /width:\s*123px/.test(page), page.slice(0, 400));
   check('内部 g 的 style 不动', page.includes('<g style="max-width: 9px;">'));
   check('白底无页边距样式', page.includes('background:#fff') && page.includes('margin:0'));
 }

@@ -2470,5 +2470,136 @@
         "workItemId": null
       }
     }
+  ],
+  "moduleMacros": [
+    {
+      "name": "GP_ECUSTPSHDN_UNUSED_PARAMETER",
+      "value": "(void)(VariableName)",
+      "isFunctionLike": true,
+      "params": "(VariableName)",
+      "comment": null,
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "function"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_NULL_PTR",
+      "value": "((void *) 0)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_STATIC_",
+      "value": "static",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "keyword"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_CORE0_ID",
+      "value": "((uint32)0U)",
+      "isFunctionLike": false,
+      "comment": "core 0 ID",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_CORE1_ID",
+      "value": "((uint32)1U)",
+      "isFunctionLike": false,
+      "comment": "core 1 ID",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_CORE2_ID",
+      "value": "((uint32)2U)",
+      "isFunctionLike": false,
+      "comment": "core 2 ID",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_CORE3_ID",
+      "value": "((uint32)3U)",
+      "isFunctionLike": false,
+      "comment": "core 3 ID",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_CORE4_ID",
+      "value": "((uint32)4U)",
+      "isFunctionLike": false,
+      "comment": "core 4 ID",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_CORE5_ID",
+      "value": "((uint32)5U)",
+      "isFunctionLike": false,
+      "comment": "core 5 ID",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_CORE_NUM",
+      "value": "(6U)",
+      "isFunctionLike": false,
+      "comment": "core number",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_INIT_RSLT_REC_NUM",
+      "value": "(32U)",
+      "isFunctionLike": false,
+      "comment": "initialization result record number",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_MST_TIME_STAMP_PRERUN",
+      "value": "(0U)",
+      "isFunctionLike": false,
+      "comment": "master time stamp of PreRun",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_MST_TIME_STAMP_MST_INIT",
+      "value": "(1U)",
+      "isFunctionLike": false,
+      "comment": "master time stamp of master initialization",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_MST_TIME_STAMP_MST_POST_INIT",
+      "value": "(2U)",
+      "isFunctionLike": false,
+      "comment": "master time stamp of master post initialization",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_MST_TIME_STAMP_LAST_SAT_INIT",
+      "value": "(3U)",
+      "isFunctionLike": false,
+      "comment": "master time stamp of last satellite initialization",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_ECUSTPSHDN_MST_TIME_STAMP_NUM",
+      "value": "(4U)",
+      "isFunctionLike": false,
+      "comment": "master time stamp number",
+      "file": "Gp_EcuStpShdn_Types.h",
+      "category": "constant"
+    }
   ]
 }

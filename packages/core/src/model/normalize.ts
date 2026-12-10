@@ -1,7 +1,7 @@
 /**
- * design json 读取侧自动迁移（v1 → v2 → … → v5）。
+ * design json 读取侧自动迁移（v1 → v2 → … → v6）。
  *
- * v2 变更：calledExternalFunctions 收窄为只放普通外部接口（5.2.2.2），
+ * v2 变更：calledExternalFunctions 收窄为只放普通外部接口（现 5.2.3.2），
  * Callout 函数（group === 'Callout'）移入新顶层节点 calloutFunctions（6.2）。
  * 存量 v1 json 两类混放在 calledExternalFunctions 里，本函数在读取侧就地拆分，
  * 使旧 json 无需重跑 analyze 即可被 report/diff/lint 等新代码消费。
@@ -12,6 +12,13 @@
  * 另：chapter 值精确化（同 schema 内值演进，不升版本）——5.1 功能描述下拆
  * 5.1.1 功能接口总图 / 5.1.2 内部函数调用图（与 Polarion 样板对齐），
  * 存量 json 的 interfaceOverview/callGraphs polarion.chapter=5.1 就地改写。
+ *
+ * v6 变更：新增 5.2.1 宏定义节（顶层 moduleMacros + document.macroSections），
+ * 原 5.2.1~5.2.4 顺移为 5.2.2~5.2.5——存量 json 各 polarion.chapter 就地按桶
+ * 精确字符串映射改写（类型 5.2.1.2→5.2.2.2 / 外部接口组表 5.2.2.2→5.2.3.2 /
+ * 对外函数 5.2.3.2→5.2.4.2 / 内部函数 5.2.4.2→5.2.5.2 / 对外变量 5.2.3.1→5.2.4.1 /
+ * 内部变量 5.2.4.1→5.2.5.1）。按桶映射防链式误改：'5.2.2.2' 在外部接口桶是
+ * 旧值、在类型桶是新值，全局一张表会破坏幂等。
  *
  * 契约：**就地迁移**，原地修改入参并返回同一引用（同 materializePolarionAttributes 先例）；
  * **形态驱动、幂等**——不看 schemaVersion 决定动不动，只看数据形态，重复调用结果不变。
@@ -59,6 +66,27 @@ export function normalizeModel(model: ModuleModel): ModuleModel {
   model.generalConfigMacros ??= [];
   model.functionalConfigMacros ??= [];
   model.aliasConfigMacros ??= [];
+  // moduleMacros 兜底（v6 新增 5.2.1 宏定义）：存量 json 无该字段，置空数组；
+  // 真实数据需经 analyze/update 流程（或 tools/_refresh_macros.js）从源码静态补刷
+  model.moduleMacros ??= [];
+  // chapter 值平移（v6：5.2.1 宏定义节插入，原 5.2.1~5.2.4 顺移 5.2.2~5.2.5）：
+  // 存量 json 各 polarion.chapter 按桶精确字符串映射就地改写。按桶映射而非全局映射——
+  // '5.2.2.2' 在外部接口桶是旧值（→5.2.3.2）、在类型桶是新值（类型桶只映射 5.2.1.2），
+  // 全局一张表会把已迁移的类型 chapter 二次链式误改，破坏幂等。
+  const renumTo = (map: Record<string, string>) =>
+    (p: { chapter: string } | undefined): void => {
+      if (p && map[p.chapter]) p.chapter = map[p.chapter];
+    };
+  const FN_IF: Record<string, string> = { '5.2.3.2': '5.2.4.2' }, FN_LF: Record<string, string> = { '5.2.4.2': '5.2.5.2' };
+  const VAR_GV: Record<string, string> = { '5.2.3.1': '5.2.4.1' }, VAR_LV: Record<string, string> = { '5.2.4.1': '5.2.5.1' };
+  const TYPE_TD: Record<string, string> = { '5.2.1.2': '5.2.2.2' }, EXT_TBL: Record<string, string> = { '5.2.2.2': '5.2.3.2' };
+  for (const f of model.providedFunctions ?? []) renumTo(FN_IF)(f.polarion);
+  for (const f of model.internalFunctions ?? []) renumTo(FN_LF)(f.polarion);
+  for (const v of model.providedVariables ?? []) renumTo(VAR_GV)(v.polarion);
+  for (const v of model.internalVariables ?? []) renumTo(VAR_LV)(v.polarion);
+  for (const t of model.types ?? []) renumTo(TYPE_TD)(t.polarion);
+  for (const e of model.calledExternalFunctions ?? []) renumTo(EXT_TBL)(e.polarion);
+  // calloutFunctions chapter 恒 6.2，不在平移映射内
   // configDetails 旧字段迁移：v5 起拆 configDetailsGeneral/configDetailsFunctional 两个对象，
   // 按对应宏的 kind 归属（与顶层三桶口径一致；别名宏本就不在 configDetails 内），就地拆分。
   const doc = model.document as (ModuleModel['document'] & { configDetails?: Record<string, ConfigDetailEntry> }) | undefined;

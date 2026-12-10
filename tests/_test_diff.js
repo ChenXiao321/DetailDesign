@@ -211,13 +211,13 @@ const model = (over = {}) => ({
   ok(find('OsErrRecov1')?.action === 'rename' && find('OsErrRecov1')?.from === 'OsErrRecov',
     'S7 函数疑似改名配对（OsErrRecov→OsErrRecov1，签名一致加权）');
   ok(!sync.operations.some(o => o.title === 'OsErrRecov'), 'S7 被配对删除项不再单列删除操作');
-  ok(find('OldTypeV2')?.action === 'rename' && find('OldTypeV2')?.from === 'OldType' && find('OldTypeV2')?.chapter === '5.2.1.2',
+  ok(find('OldTypeV2')?.action === 'rename' && find('OldTypeV2')?.from === 'OldType' && find('OldTypeV2')?.chapter === '5.2.2.2',
     'S7 类型名称相似配对（OldType→OldTypeV2）');
-  ok(find('Del')?.action === 'delete' && find('Del')?.chapter === '5.2.3.2', 'S7 孤立删除→delete 且章节按旧模型归属');
+  ok(find('Del')?.action === 'delete' && find('Del')?.chapter === '5.2.4.2', 'S7 孤立删除→delete 且章节按旧模型归属');
   ok(find('BrandNew')?.action === 'create', 'S7 孤立新增→create');
   ok(find('ChgSig')?.action === 'update' && find('ChgSig')?.detail.includes('签名变更'), 'S7 签名变更→update 带签名提示');
-  ok(find('InnerChg')?.action === 'update' && find('InnerChg')?.chapter === '5.2.4.2', 'S7 内部函数章节 5.2.4.2');
-  ok(find('T1')?.action === 'update' && find('T1')?.chapter === '5.2.1.2', 'S7 类型变更→update 章节 5.2.1.2');
+  ok(find('InnerChg')?.action === 'update' && find('InnerChg')?.chapter === '5.2.5.2', 'S7 内部函数章节 5.2.5.2');
+  ok(find('T1')?.action === 'update' && find('T1')?.chapter === '5.2.2.2', 'S7 类型变更→update 章节 5.2.2.2');
   ok(sync.untouched.functions === 1 && sync.untouched.types === 0, 'S7 未变计数正确');
   const chapters = sync.operations.map(o => o.chapter);
   ok([...chapters].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).join() === chapters.join(),
@@ -442,11 +442,11 @@ const model = (over = {}) => ({
 }
 
 // ================= 场景 9：外部接口按 Polarion 工作项粒度出操作 =================
-// Callout=单条工作项（6.2，title=函数名）；组表=「<组名> 接口函数」整表（5.2.2.2）
+// Callout=单条工作项（6.2，title=函数名）；组表=「<组名> 接口函数」整表（5.2.3.2）
 {
   const grp = (name, signature, group) => ({
     name, signature, group, comment: null, calledFrom: ['A'],
-    polarion: { isWorkItem: true, chapter: '5.2.2.2', workItemKind: 'table', title: `${group} 接口函数`, workItemId: null },
+    polarion: { isWorkItem: true, chapter: '5.2.3.2', workItemKind: 'table', title: `${group} 接口函数`, workItemId: null },
   });
   const co = (name, signature) => ({
     name, signature, group: 'Callout', comment: null, calledFrom: ['A'],
@@ -462,7 +462,7 @@ const model = (over = {}) => ({
   const find = (title) => sync.operations.find(o => o.title === title);
 
   const spi = find('Spi 接口函数');
-  ok(spi?.action === 'update' && spi.chapter === '5.2.2.2', 'S9 组表：成员变化→update 整表（章节 5.2.2.2）');
+  ok(spi?.action === 'update' && spi.chapter === '5.2.3.2', 'S9 组表：成员变化→update 整表（章节 5.2.3.2）');
   ok(spi.detail.includes('新增 Spi_Write') && spi.detail.includes('删除 Spi_Recv') && spi.detail.includes('签名变更 Spi_Send'),
     'S9 组表 detail 点名成员级变化');
   ok(Array.isArray(spi.content) && spi.content.length === 2 && spi.content[0].name === 'Spi_Send' && spi.content[1].name === 'Spi_Write',
@@ -561,12 +561,12 @@ const model = (over = {}) => ({
 
   const sync = buildPolarionSync(d, old, nw);
   const find = (t) => sync.operations.find(o => o.title === t);
-  ok(find('VChg')?.action === 'update' && find('VChg')?.chapter === '5.2.3.1' && find('VChg')?.wiType === 'GV'
-    && find('VChg')?.verifyMethod === 'review', 'S11 对外变量变更→update 5.2.3.1 GV/评审');
+  ok(find('VChg')?.action === 'update' && find('VChg')?.chapter === '5.2.4.1' && find('VChg')?.wiType === 'GV'
+    && find('VChg')?.verifyMethod === 'review', 'S11 对外变量变更→update 5.2.4.1 GV/评审');
   ok(find('VNewG')?.action === 'create' && find('VNewG')?.wiType === 'GV', 'S11 新增对外变量→GV');
-  ok(find('VNewL')?.action === 'create' && find('VNewL')?.chapter === '5.2.4.1' && find('VNewL')?.wiType === 'LV',
-    'S11 新增内部变量→5.2.4.1 LV');
-  ok(find('VDel')?.action === 'delete' && find('VDel')?.chapter === '5.2.3.1', 'S11 删除变量章节按旧归属');
+  ok(find('VNewL')?.action === 'create' && find('VNewL')?.chapter === '5.2.5.1' && find('VNewL')?.wiType === 'LV',
+    'S11 新增内部变量→5.2.5.1 LV');
+  ok(find('VDel')?.action === 'delete' && find('VDel')?.chapter === '5.2.4.1', 'S11 删除变量章节按旧归属');
   ok(find('VRen2')?.action === 'rename' && find('VRen2')?.from === 'VRen', 'S11 变量疑似改名配对');
   ok(find('VChg')?.jsonPath === '$.providedVariables[1]' && find('VChg')?.oldJsonPath === '$.providedVariables[1]',
     'S11 变量路径落到 providedVariables');

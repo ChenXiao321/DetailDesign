@@ -14,7 +14,7 @@ const SYSTEM_DESIGNER = `你是一名汽车嵌入式软件工程师，熟悉 AUT
 2. 使用中文撰写（技术术语、函数名、变量名保持英文原文）
 3. 输出严格遵循指定的格式，不要输出任何额外解释`;
 
-/** 接口函数详细描述（5.2.3.2 / 5.2.4.2 的 Description 字段增强） */
+/** 接口函数详细描述（5.2.4.2 / 5.2.5.2 的 Description 字段增强） */
 export function buildFunctionDescriptionPrompt(
   model: ModuleModel,
   fn: FunctionUnit,
@@ -79,14 +79,14 @@ export function buildCalloutDescriptionPrompt(
   lines.push(`直接输出描述正文，不要输出标题、列表编号或任何格式标记。`);
   return { system: SYSTEM_DESIGNER, user: lines.join('\n') };
 }
-/** 数据类型描述（5.2.1.2 属性表 Description + 常量/元素说明列；JSON 输出，校验器在 designGenerator） */
+/** 数据类型描述（5.2.2.2 属性表 Description + 常量/元素说明列；JSON 输出，校验器在 designGenerator） */
 export function buildTypeDescriptionPrompt(
   model: ModuleModel,
   t: TypeUnit,
 ): { system: string; user: string } {
   const lines: string[] = [];
   lines.push(`# 任务`);
-  lines.push(`为以下 C 数据类型撰写详细设计文档 5.2.1.2 节的描述：类型整体用途，以及各成员/各枚举常量取值的说明。`);
+  lines.push(`为以下 C 数据类型撰写详细设计文档 5.2.2.2 节的描述：类型整体用途，以及各成员/各枚举常量取值的说明。`);
   lines.push(``);
   lines.push(`# 类型信息`);
   lines.push(`- 所属模块: ${model.module}`);
@@ -119,14 +119,14 @@ export function buildTypeDescriptionPrompt(
   return { system: SYSTEM_DESIGNER, user: lines.join('\n') };
 }
 
-/** 非 Callout 外部接口说明（5.2.2.2 调用的外部接口表说明列） */
+/** 非 Callout 外部接口说明（5.2.3.2 调用的外部接口表说明列） */
 export function buildExternalDescriptionPrompt(
   model: ModuleModel,
   ext: ExternalInterface,
 ): { system: string; user: string } {
   const lines: string[] = [];
   lines.push(`# 任务`);
-  lines.push(`为以下外部接口函数撰写详细设计文档 5.2.2.2 节「调用的外部接口」表中的说明，`);
+  lines.push(`为以下外部接口函数撰写详细设计文档 5.2.3.2 节「调用的外部接口」表中的说明，`);
   lines.push(`站在本模块视角：本模块为什么调用它、调用它完成什么。`);
   lines.push(``);
   lines.push(`# 外部接口信息`);

@@ -12,7 +12,7 @@ function mkModel() {
       isStatic: false, file: 'm.c', lineStart: 1, lineEnd: 9, comment: null,
       calls: ['Spi_Setup'], calledBy: [], globalsAccessed: [], conditionalFlags: [],
       bodyText: 'void M_Init(void){ Spi_Setup(); }', bodyHash: '', sigHash: '',
-      polarion: { isWorkItem: true, chapter: '5.2.3.2', workItemKind: 'function', title: 'M_Init', workItemId: null },
+      polarion: { isWorkItem: true, chapter: '5.2.4.2', workItemKind: 'function', title: 'M_Init', workItemId: null },
     }],
     internalFunctions: [], internalVariables: [], providedVariables: [],
     calledExternalFunctions: [], types: [], configMacros: [], interfaceOverview: null, callGraphs: [],

@@ -4,7 +4,7 @@
  * report/audit 纯渲染只读 json；存量 json 无 document 时由 htmlReport 渲染期
  * 调用同一函数现算——单一实现保证两条路径产物逐字节一致。
  */
-import type { ModuleModel, DocumentContent, ConfigMacro, ConfigUsage } from '../model/types.js';
+import type { ModuleModel, DocumentContent, ConfigMacro, ConfigUsage, MacroDefinition } from '../model/types.js';
 import { listStateMachines, listConfigMacros } from '../model/types.js';
 import { normalizeModel } from '../model/normalize.js';
 import { usageFingerprint } from '../analyzer/moduleAnalyzer.js';
@@ -184,8 +184,21 @@ function buildAliasNote(model: ModuleModel): string {
     `<p class="muted">注：以下宏为固定别名（实现重定义，无可选值，不属于配置项）：${aliasCfgs.map(c => `<code>${esc(c.name)}${c.isFunctionLike ? '()' : ''} → ${esc(c.value)}</code>`).join('，')}</p>`;
 }
 
-/** 5.2.1.1 引用的数据类型表（自 htmlReport 搬入，物化进 document.importedTypes）；
- *  只列类型，对应模板 模块名|Imported Type；外部函数归属 5.2.2，不在此列 */
+/** 5.2.1 宏定义三分类小节表行（宏名称/宏值/说明，说明=行注释），物化进 document.macroSections；
+ *  独立导出供 htmlReport 在存量 json 缺该字段时同实现现算（字节一致） */
+export function buildMacroSections(model: ModuleModel): {
+  constant: [string, string, string][];
+  function: [string, string, string][];
+  keyword: [string, string, string][];
+} {
+  const pick = (cat: MacroDefinition['category']): [string, string, string][] =>
+    (model.moduleMacros ?? []).filter(m => m.category === cat)
+      .map(m => [m.name + (m.params ?? ''), m.value, m.comment ?? '']);
+  return { constant: pick('constant'), function: pick('function'), keyword: pick('keyword') };
+}
+
+/** 5.2.2.1 引用的数据类型表（自 htmlReport 搬入，物化进 document.importedTypes）；
+ *  只列类型，对应模板 模块名|Imported Type；外部函数归属 5.2.3，不在此列 */
 function buildImportedTypes(model: ModuleModel): [string, string[]][] {
   const STD_TYPES = ['Std_ReturnType', 'boolean', 'uint8', 'uint16', 'uint32', 'uint64',
     'sint8', 'sint16', 'sint32', 'sint64', 'float32', 'float64'];
@@ -277,7 +290,7 @@ export function buildDocumentContent(model: ModuleModel, abbr?: AbbrTableInput):
   // 术语定义：Callout 是术语而非缩写，归 3.2；与缩写同样按文档实际出现过滤（无 Callout 的模块不列）
   const DEF_ROWS: [string, string][] = [
     ['可重入性', '函数在同时多次调用，例如操作系统在进程调度过程中，或者单片机、处理器等中断的时候会发生重入的现象。（可重入函数可以在任意时刻被打断，稍后再继续运行，不会丢失数据；不可重入函数不能由超过一个任务共享，除非能确保函数的互斥）'],
-    ['静态全局变量', 'static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.4.1 节列出。'],
+    ['静态全局变量', 'static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.5.1 节列出。'],
   ];
   if (/\bCallout\b/.test(allText)) {
     DEF_ROWS.unshift(['Callout', 'Callout 函数：由集成方在配置代码中实现，模块通过调用 Callout 适配项目策略']);
@@ -311,9 +324,9 @@ export function buildDocumentContent(model: ModuleModel, abbr?: AbbrTableInput):
   const TODO_CONCLUSION = '<span class="todo">结论待人工确认</span>';
   const evaluationRows = [
     { dim: '互操作性/交互', no: 1, content: '对软件单元的接口一致性进行分析',
-      fact: `本模块提供 ${model.providedFunctions.length} 个接口函数（5.2.3.2），调用外部接口 ${model.calledExternalFunctions.length + calloutCount} 个（${extGroupNames.join('、')}），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。${TODO_CONCLUSION}` },
+      fact: `本模块提供 ${model.providedFunctions.length} 个接口函数（5.2.4.2），调用外部接口 ${model.calledExternalFunctions.length + calloutCount} 个（${extGroupNames.join('、')}），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。${TODO_CONCLUSION}` },
     { dim: '互操作性/交互', no: 2, content: '软件单元对全局变量引用的正确性',
-      fact: `模块内静态全局变量 ${model.internalVariables.length} 个（5.2.4.1），外部链接全局变量 ${model.providedVariables.length} 个（5.2.3.1）；各函数的全局变量访问已在函数卡片逐条列出。${TODO_CONCLUSION}` },
+      fact: `模块内静态全局变量 ${model.internalVariables.length} 个（5.2.5.1），外部链接全局变量 ${model.providedVariables.length} 个（5.2.4.1）；各函数的全局变量访问已在函数卡片逐条列出。${TODO_CONCLUSION}` },
     { dim: '互操作性/交互', no: 3, content: '对涉及通讯协议的软件单元分析协议的一致性',
       fact: commIfs.length === 0
         ? '静态分析未探测到通讯协议相关接口（Spi/Can/Lin/Eth/Com/PduR 等）调用，本模块不涉及通讯协议。<span class="muted">（自动判定，如有遗漏请人工更正）</span>'
@@ -323,7 +336,7 @@ export function buildDocumentContent(model: ModuleModel, abbr?: AbbrTableInput):
         ? `5.3 已生成${sms.length > 0 ? `状态机「${sms.map(sm => esc(sm.name)).join('」与「')}」（${sms[0].states.length} 状态 / ${mergedTransitions.length} 迁移）` : ''}${model.dynamicDesign.sequences.length > 0 ? `与 ${model.dynamicDesign.sequences.length} 张序列图` : ''}；5.1 功能接口总图与各函数调用图体现交互关系。${TODO_CONCLUSION}`
         : `5.3 动态设计（状态机/序列图）尚未生成；5.1 已提供功能接口总图与内部函数调用图。${TODO_CONCLUSION}` },
     { dim: '关键性', no: 5, content: '分析与其他单元/组件的依赖关系',
-      fact: `外部依赖模块：${nonCalloutGroups.length > 0 ? nonCalloutGroups.join('、') : '无'}（接口明细见 5.2.2）；Callout 函数 ${calloutCount} 个由集成方在配置代码中实现（见 6.2）。${TODO_CONCLUSION}` },
+      fact: `外部依赖模块：${nonCalloutGroups.length > 0 ? nonCalloutGroups.join('、') : '无'}（接口明细见 5.2.3）；Callout 函数 ${calloutCount} 个由集成方在配置代码中实现（见 6.2）。${TODO_CONCLUSION}` },
     { dim: '关键性', no: 6, content: '其他关键性的分析维度(如任务、算法等)',
       fact: condCfgs.length > 0
         ? `条件编译配置项 ${condCfgs.length} 个（${condCfgs.map(c => `<code>${esc(c.name)}</code>`).join('、')}）直接裁剪参与编译的函数/变量（影响范围见第 6 章）。${TODO_CONCLUSION}`
@@ -335,7 +348,7 @@ export function buildDocumentContent(model: ModuleModel, abbr?: AbbrTableInput):
     { dim: '可测试性', no: 9, content: '分析软件单元的可控性（是否存在死循环、复杂度过高的情况）',
       fact: `死循环（while(1)/for(;;)）探测：${loopFns.length === 0 ? '未发现' : `发现 ${loopFns.length} 处（${loopFns.map(f => `<code>${esc(f.name)}</code>`).join('、')}）`}；圈复杂度最大 ${maxComplexity}${highComplexity.length > 0 ? `，${highComplexity.length} 个函数超过 10` : ''}。${TODO_CONCLUSION}` },
     { dim: '可测试性', no: 10, content: '分析单元输入、输出的可观测性',
-      fact: `全部 ${allFns.length} 个函数的输入/输出参数与返回值已在 5.2.3.2 / 5.2.4.2 函数卡片中逐项列出（含取值范围说明）。${TODO_CONCLUSION}` },
+      fact: `全部 ${allFns.length} 个函数的输入/输出参数与返回值已在 5.2.4.2 / 5.2.5.2 函数卡片中逐项列出（含取值范围说明）。${TODO_CONCLUSION}` },
     { dim: '可复用性', no: 11, content: '分析详细设计单元是否能够被本系统或其他系统使用的可能性',
       fact: `本模块含 ${calloutCount} 个 Callout 项目适配点与 ${listConfigMacros(model).filter(c => c.kind !== 'alias').length} 个配置宏，平台化/复用策略需人工评估。${TODO_CONCLUSION}` },
     { dim: '安全性', no: 12, content: '分析软件设计单元是否是功能安全输出',
@@ -363,8 +376,8 @@ export function buildDocumentContent(model: ModuleModel, abbr?: AbbrTableInput):
   // 4.2 说明段整段物化（0929 起含引导句；旧物化 json 的 notes.include 仅注部分，渲染期补引导句）
   const includeIntro = '模块内部文件间的包含关系如下图所示。';
   const notes: Record<string, string> = {
-    overview: `本模块对外提供 ${model.providedFunctions.length} 个接口函数（左侧为调用方），并调用 ${model.calledExternalFunctions.length} 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.2 表。`,
-    callGraph: '按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.2 表。',
+    overview: `本模块对外提供 ${model.providedFunctions.length} 个接口函数（左侧为调用方），并调用 ${model.calledExternalFunctions.length} 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.3 表。`,
+    callGraph: '按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.3 表。',
     include: droppedExternals.length > 0
       ? `${includeIntro}注：箭头指向被包含的头文件（模板约定：箭头指向被调用的元素）。MemMap.h 为内存映射包装文件，默认被本模块各文件包含，图中不再画出；外部模块头文件（${droppedExternals.join('、')}）不在图中展示，标准类型头文件 Std_Types.h 除外。`
       : `${includeIntro}注：箭头指向被包含的头文件（模板约定：箭头指向被调用的元素）。MemMap.h 为内存映射包装文件，默认被本模块各文件包含，图中不再画出。`,
@@ -376,6 +389,7 @@ export function buildDocumentContent(model: ModuleModel, abbr?: AbbrTableInput):
     configFunctional: '功能配置项根据项目需求裁剪模块特性。',
     calloutCfg: 'Callout 函数由集成方在配置代码（ConfTemplate）中实现，是本模块的功能配置点：通过编写/修改 Callout 实现来适配项目策略（核ID获取、阶段初始化、故障处理等）。每个 Callout 为一个独立工作项。',
     evalSummaryIntro: '本模块设计过程中已对上述内容进行评估，各维度说明如下（骨架自动生成，需人工补全/确认）：',
+    macroEmpty: '注：本模块未提取到独立宏定义（配置宏见第 6 章，枚举取值宏见 5.2.2.2 类型表）。',
   };
 
   return {
@@ -385,8 +399,10 @@ export function buildDocumentContent(model: ModuleModel, abbr?: AbbrTableInput):
     fileTable: [...model.files]
       .sort((a, b) => fileSortKey(a).localeCompare(fileSortKey(b)))
       .map(f => [f.path.split(/[\\/]/).pop()!, describeFile(f.path, f.role, model)]),
-    // ---- 5.2.1.1 引用的数据类型表（原 htmlReport 渲染期现算，物化后 report 只读） ----
+    // ---- 5.2.2.1 引用的数据类型表（原 htmlReport 渲染期现算，物化后 report 只读） ----
     importedTypes: buildImportedTypes(model),
+    // ---- 5.2.1 宏定义三分类小节表行（v6 新增，同上物化口径） ----
+    macroSections: buildMacroSections(model),
     // ---- 7 章圈复杂度明细表（同上；按复杂度降序，排序在 gen 期定死） ----
     complexityTable: [...allFns]
       .sort((a, b) => (b.complexity ?? 0) - (a.complexity ?? 0))

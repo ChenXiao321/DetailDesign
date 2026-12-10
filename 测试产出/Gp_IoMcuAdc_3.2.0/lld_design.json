@@ -111,7 +111,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_IoMcuAdc_Init",
         "workItemId": null,
@@ -165,7 +165,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_IoMcuAdc_MainFunction",
         "workItemId": null,
@@ -244,7 +244,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_IoMcuAdc_GetAdcSigDiag",
         "workItemId": null,
@@ -323,7 +323,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_IoMcuAdc_GetAdcSigAdcRaw",
         "workItemId": null,
@@ -402,7 +402,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_IoMcuAdc_CheckInitStu",
         "workItemId": null,
@@ -522,7 +522,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_IoMcuAdc_CheckArgIn",
         "workItemId": null,
@@ -620,7 +620,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_IoMcuAdc_GetDiag",
         "workItemId": null,
@@ -719,7 +719,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_IoMcuAdc_GetAdcRaw",
         "workItemId": null,
@@ -781,7 +781,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_IoMcuAdc_CheckAdcRawValidity",
         "workItemId": null,
@@ -814,7 +814,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufDetCore0_ltst",
         "workItemId": null,
@@ -837,7 +837,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigCore0_latst",
         "workItemId": null,
@@ -860,7 +860,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigLocalImplCore0_latst",
         "workItemId": null,
@@ -884,7 +884,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufDetCore1_ltst",
         "workItemId": null,
@@ -907,7 +907,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigCore1_latst",
         "workItemId": null,
@@ -930,7 +930,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigLocalImplCore1_latst",
         "workItemId": null,
@@ -954,7 +954,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufDetCore2_ltst",
         "workItemId": null,
@@ -977,7 +977,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigCore2_latst",
         "workItemId": null,
@@ -1000,7 +1000,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigLocalImplCore2_latst",
         "workItemId": null,
@@ -1024,7 +1024,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufDetCore3_ltst",
         "workItemId": null,
@@ -1047,7 +1047,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigCore3_latst",
         "workItemId": null,
@@ -1070,7 +1070,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigLocalImplCore3_latst",
         "workItemId": null,
@@ -1094,7 +1094,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufDetCore4_ltst",
         "workItemId": null,
@@ -1117,7 +1117,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigCore4_latst",
         "workItemId": null,
@@ -1140,7 +1140,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigLocalImplCore4_latst",
         "workItemId": null,
@@ -1164,7 +1164,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufDetCore5_ltst",
         "workItemId": null,
@@ -1187,7 +1187,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigCore5_latst",
         "workItemId": null,
@@ -1210,7 +1210,7 @@
       ],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_bufAdcSigLocalImplCore5_latst",
         "workItemId": null,
@@ -1231,7 +1231,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_IoMcuAdc_rtCont_lcatst",
         "workItemId": null,
@@ -1252,7 +1252,7 @@
       ],
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.2.2",
+        "chapter": "5.2.3.2",
         "workItemKind": "table",
         "title": "External 接口函数",
         "workItemId": null,
@@ -1270,7 +1270,7 @@
       ],
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.2.2",
+        "chapter": "5.2.3.2",
         "workItemKind": "table",
         "title": "External 接口函数",
         "workItemId": null,
@@ -1289,7 +1289,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_InitStuType",
         "workItemId": null,
@@ -1359,7 +1359,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_IfIdType",
         "workItemId": null,
@@ -1463,7 +1463,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_ErrStuType",
         "workItemId": null,
@@ -1567,7 +1567,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_AdcSigErrStuType",
         "workItemId": null,
@@ -1648,7 +1648,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_AdcSigType",
         "workItemId": null,
@@ -1701,7 +1701,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_AdcSigLocalCfgType",
         "workItemId": null,
@@ -1729,7 +1729,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_AdcSigLocalImplType",
         "workItemId": null,
@@ -1767,7 +1767,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_DevErrorDetectType",
         "workItemId": null,
@@ -1805,7 +1805,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_CfgType",
         "workItemId": null,
@@ -1838,7 +1838,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_RunTimeType",
         "workItemId": null,
@@ -1866,7 +1866,7 @@
       "file": "Gp_IoMcuAdc_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_IoMcuAdc_AdcSigMappingCfgType",
         "workItemId": null,
@@ -3580,7 +3580,7 @@
     }
   ],
   "aliasConfigMacros": [],
-  "schemaVersion": 5,
+  "schemaVersion": 6,
   "polarionChapterItems": [
     {
       "chapter": "5.1",
@@ -4144,7 +4144,7 @@
       ],
       [
         "静态全局变量",
-        "static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.4.1 节列出。"
+        "static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.5.1 节列出。"
       ]
     ],
     "definitionNote": null,
@@ -4154,13 +4154,13 @@
         "dim": "互操作性/交互",
         "no": 1,
         "content": "对软件单元的接口一致性进行分析",
-        "fact": "本模块提供 4 个接口函数（5.2.3.2），调用外部接口 6 个（Callout、External），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。<span class=\"todo\">结论待人工确认</span>"
+        "fact": "本模块提供 4 个接口函数（5.2.4.2），调用外部接口 6 个（Callout、External），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。<span class=\"todo\">结论待人工确认</span>"
       },
       {
         "dim": "互操作性/交互",
         "no": 2,
         "content": "软件单元对全局变量引用的正确性",
-        "fact": "模块内静态全局变量 19 个（5.2.4.1），外部链接全局变量 0 个（5.2.3.1）；各函数的全局变量访问已在函数卡片逐条列出。<span class=\"todo\">结论待人工确认</span>"
+        "fact": "模块内静态全局变量 19 个（5.2.5.1），外部链接全局变量 0 个（5.2.4.1）；各函数的全局变量访问已在函数卡片逐条列出。<span class=\"todo\">结论待人工确认</span>"
       },
       {
         "dim": "互操作性/交互",
@@ -4178,7 +4178,7 @@
         "dim": "关键性",
         "no": 5,
         "content": "分析与其他单元/组件的依赖关系",
-        "fact": "外部依赖模块：External（接口明细见 5.2.2）；Callout 函数 4 个由集成方在配置代码中实现（见 6.2）。<span class=\"todo\">结论待人工确认</span>"
+        "fact": "外部依赖模块：External（接口明细见 5.2.3）；Callout 函数 4 个由集成方在配置代码中实现（见 6.2）。<span class=\"todo\">结论待人工确认</span>"
       },
       {
         "dim": "关键性",
@@ -4208,7 +4208,7 @@
         "dim": "可测试性",
         "no": 10,
         "content": "分析单元输入、输出的可观测性",
-        "fact": "全部 9 个函数的输入/输出参数与返回值已在 5.2.3.2 / 5.2.4.2 函数卡片中逐项列出（含取值范围说明）。<span class=\"todo\">结论待人工确认</span>"
+        "fact": "全部 9 个函数的输入/输出参数与返回值已在 5.2.4.2 / 5.2.5.2 函数卡片中逐项列出（含取值范围说明）。<span class=\"todo\">结论待人工确认</span>"
       },
       {
         "dim": "可复用性",
@@ -4259,8 +4259,8 @@
     ],
     "supportNote": "注：项目级相关文件（软件架构设计、需求规格等）请人工补充。",
     "notes": {
-      "overview": "本模块对外提供 4 个接口函数（左侧为调用方），并调用 2 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.2 表。",
-      "callGraph": "按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.2 表。",
+      "overview": "本模块对外提供 4 个接口函数（左侧为调用方），并调用 2 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.3 表。",
+      "callGraph": "按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.3 表。",
       "include": "模块内部文件间的包含关系如下图所示。注：箭头指向被包含的头文件（模板约定：箭头指向被调用的元素）。MemMap.h 为内存映射包装文件，默认被本模块各文件包含，图中不再画出。",
       "providedVarsEmpty": "注：本模块未提供外部链接的全局变量（即非 static 的文件作用域变量），模块数据均通过函数接口访问。",
       "externalVars": "注：本模块未引用外部模块的全局变量，跨模块数据交互均通过函数接口完成。",
@@ -4269,7 +4269,201 @@
       "configGeneral": "通用配置项适用于所有项目，控制模块基础行为。",
       "configFunctional": "功能配置项根据项目需求裁剪模块特性。",
       "calloutCfg": "Callout 函数由集成方在配置代码（ConfTemplate）中实现，是本模块的功能配置点：通过编写/修改 Callout 实现来适配项目策略（核ID获取、阶段初始化、故障处理等）。每个 Callout 为一个独立工作项。",
-      "evalSummaryIntro": "本模块设计过程中已对上述内容进行评估，各维度说明如下（骨架自动生成，需人工补全/确认）："
+      "evalSummaryIntro": "本模块设计过程中已对上述内容进行评估，各维度说明如下（骨架自动生成，需人工补全/确认）：",
+      "macroEmpty": "注：本模块未提取到独立宏定义（配置宏见第 6 章，枚举取值宏见 5.2.2.2 类型表）。"
+    },
+    "macroSections": {
+      "constant": [
+        [
+          "GP_IOMCUADC_NULL_PTR",
+          "((void *) 0)",
+          ""
+        ],
+        [
+          "GP_IOMCUADC_CORE0_ID",
+          "((uint32)0U)",
+          "GP_IOMCUADC core ID is used as index of multi-core data definition and should be start from 0"
+        ],
+        [
+          "GP_IOMCUADC_CORE1_ID",
+          "((uint32)1U)",
+          ""
+        ],
+        [
+          "GP_IOMCUADC_CORE2_ID",
+          "((uint32)2U)",
+          ""
+        ],
+        [
+          "GP_IOMCUADC_CORE3_ID",
+          "((uint32)3U)",
+          ""
+        ],
+        [
+          "GP_IOMCUADC_CORE4_ID",
+          "((uint32)4U)",
+          ""
+        ],
+        [
+          "GP_IOMCUADC_CORE5_ID",
+          "((uint32)5U)",
+          ""
+        ],
+        [
+          "GP_IOMCUADC_CORE_NUM",
+          "((uint8)6U)",
+          "define core number"
+        ],
+        [
+          "GP_IOMCUADC_ADCRAW_INVALID",
+          "((uint16)0xFFFFU)",
+          "define for ADC raw invalid value"
+        ],
+        [
+          "GP_IOMCUADC_ADCRAW_NEW_DATA_FLAG_POSI_AURIX2G_TRAVEO2G",
+          "((uint32)0x80000000U)",
+          "define for ADC raw new data available flag position(bit31) of AURIX2G and TRAVEO2G"
+        ],
+        [
+          "GP_IOMCUADC_ADCRAW_NEW_DATA_FLAG_POSI_STELLARPX",
+          "((uint32)0x00080000U)",
+          "define for ADC raw new data available flag position(bit19) of STELLARPX"
+        ]
+      ],
+      "function": [
+        [
+          "GP_IOMCUADC_UNUSED_PARAMETER(VariableName)",
+          "(void)(VariableName)",
+          ""
+        ]
+      ],
+      "keyword": [
+        [
+          "GP_IOMCUADC_LOCAL_INLINE_",
+          "static inline",
+          ""
+        ],
+        [
+          "GP_IOMCUADC_STATIC_",
+          "static",
+          ""
+        ]
+      ]
     }
-  }
+  },
+  "moduleMacros": [
+    {
+      "name": "GP_IOMCUADC_UNUSED_PARAMETER",
+      "value": "(void)(VariableName)",
+      "isFunctionLike": true,
+      "params": "(VariableName)",
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "function"
+    },
+    {
+      "name": "GP_IOMCUADC_NULL_PTR",
+      "value": "((void *) 0)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_LOCAL_INLINE_",
+      "value": "static inline",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "keyword"
+    },
+    {
+      "name": "GP_IOMCUADC_STATIC_",
+      "value": "static",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "keyword"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE0_ID",
+      "value": "((uint32)0U)",
+      "isFunctionLike": false,
+      "comment": "GP_IOMCUADC core ID is used as index of multi-core data definition and should be start from 0",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE1_ID",
+      "value": "((uint32)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE2_ID",
+      "value": "((uint32)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE3_ID",
+      "value": "((uint32)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE4_ID",
+      "value": "((uint32)4U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE5_ID",
+      "value": "((uint32)5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE_NUM",
+      "value": "((uint8)6U)",
+      "isFunctionLike": false,
+      "comment": "define core number",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_ADCRAW_INVALID",
+      "value": "((uint16)0xFFFFU)",
+      "isFunctionLike": false,
+      "comment": "define for ADC raw invalid value",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_ADCRAW_NEW_DATA_FLAG_POSI_AURIX2G_TRAVEO2G",
+      "value": "((uint32)0x80000000U)",
+      "isFunctionLike": false,
+      "comment": "define for ADC raw new data available flag position(bit31) of AURIX2G and TRAVEO2G",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_ADCRAW_NEW_DATA_FLAG_POSI_STELLARPX",
+      "value": "((uint32)0x00080000U)",
+      "isFunctionLike": false,
+      "comment": "define for ADC raw new data available flag position(bit19) of STELLARPX",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    }
+  ]
 }

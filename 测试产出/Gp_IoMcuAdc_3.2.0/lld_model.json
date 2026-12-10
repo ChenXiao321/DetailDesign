@@ -3117,5 +3117,120 @@
         "workItemId": null
       }
     }
+  ],
+  "moduleMacros": [
+    {
+      "name": "GP_IOMCUADC_UNUSED_PARAMETER",
+      "value": "(void)(VariableName)",
+      "isFunctionLike": true,
+      "params": "(VariableName)",
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "function"
+    },
+    {
+      "name": "GP_IOMCUADC_NULL_PTR",
+      "value": "((void *) 0)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_LOCAL_INLINE_",
+      "value": "static inline",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "keyword"
+    },
+    {
+      "name": "GP_IOMCUADC_STATIC_",
+      "value": "static",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "keyword"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE0_ID",
+      "value": "((uint32)0U)",
+      "isFunctionLike": false,
+      "comment": "GP_IOMCUADC core ID is used as index of multi-core data definition and should be start from 0",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE1_ID",
+      "value": "((uint32)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE2_ID",
+      "value": "((uint32)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE3_ID",
+      "value": "((uint32)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE4_ID",
+      "value": "((uint32)4U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE5_ID",
+      "value": "((uint32)5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_CORE_NUM",
+      "value": "((uint8)6U)",
+      "isFunctionLike": false,
+      "comment": "define core number",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_ADCRAW_INVALID",
+      "value": "((uint16)0xFFFFU)",
+      "isFunctionLike": false,
+      "comment": "define for ADC raw invalid value",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_ADCRAW_NEW_DATA_FLAG_POSI_AURIX2G_TRAVEO2G",
+      "value": "((uint32)0x80000000U)",
+      "isFunctionLike": false,
+      "comment": "define for ADC raw new data available flag position(bit31) of AURIX2G and TRAVEO2G",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_IOMCUADC_ADCRAW_NEW_DATA_FLAG_POSI_STELLARPX",
+      "value": "((uint32)0x00080000U)",
+      "isFunctionLike": false,
+      "comment": "define for ADC raw new data available flag position(bit19) of STELLARPX",
+      "file": "Gp_IoMcuAdc_Types.h",
+      "category": "constant"
+    }
   ]
 }

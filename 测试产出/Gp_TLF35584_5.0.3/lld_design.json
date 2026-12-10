@@ -120,7 +120,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_Init",
         "workItemId": null,
@@ -179,7 +179,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_MainFunction",
         "workItemId": null,
@@ -240,7 +240,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SetWdgTriggerCondition",
         "workItemId": null,
@@ -314,7 +314,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_GetDevSigModeIn",
         "workItemId": null,
@@ -387,7 +387,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SetDevSigModeOut",
         "workItemId": null,
@@ -459,7 +459,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_GetDevSigDiag",
         "workItemId": null,
@@ -515,7 +515,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_Bist",
         "workItemId": null,
@@ -580,7 +580,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_GetSystemUnusualReason",
         "workItemId": null,
@@ -643,7 +643,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SetDevMpsMode",
         "workItemId": null,
@@ -704,7 +704,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_UnlockSeq",
         "workItemId": null,
@@ -765,7 +765,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_LockSeq",
         "workItemId": null,
@@ -840,7 +840,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.3.2",
+        "chapter": "5.2.4.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SetWkUpTimer",
         "workItemId": null,
@@ -896,7 +896,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_GetWakeAndResetInfo",
         "workItemId": null,
@@ -986,7 +986,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_TransmitData",
         "workItemId": null,
@@ -1071,7 +1071,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_WriteCmd",
         "workItemId": null,
@@ -1140,7 +1140,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_ReadCmd",
         "workItemId": null,
@@ -1196,7 +1196,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_WwdSpiService",
         "workItemId": null,
@@ -1249,7 +1249,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_WwdWdiService",
         "workItemId": null,
@@ -1316,7 +1316,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_FwdSpiService",
         "workItemId": null,
@@ -1379,7 +1379,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_WrongService",
         "workItemId": null,
@@ -1438,7 +1438,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_GetState",
         "workItemId": null,
@@ -1493,7 +1493,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_WdgService",
         "workItemId": null,
@@ -1551,7 +1551,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_GetAllFaultRegister",
         "workItemId": null,
@@ -1608,7 +1608,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_GetWdgInfo",
         "workItemId": null,
@@ -1669,7 +1669,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SwitchToStandbyMode",
         "workItemId": null,
@@ -1729,7 +1729,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SwitchToNormalMode",
         "workItemId": null,
@@ -1799,7 +1799,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SetPorstMode",
         "workItemId": null,
@@ -1855,7 +1855,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_ColdStartAndPorst",
         "workItemId": null,
@@ -1909,7 +1909,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_GetWakeUpSource",
         "workItemId": null,
@@ -1972,7 +1972,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_GetResetType",
         "workItemId": null,
@@ -2032,7 +2032,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_DisableWdgFsp",
         "workItemId": null,
@@ -2089,7 +2089,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_RtWdgRegCfg",
         "workItemId": null,
@@ -2150,7 +2150,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_InitRegCfg",
         "workItemId": null,
@@ -2213,7 +2213,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_ClearFlagReg",
         "workItemId": null,
@@ -2271,7 +2271,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_UpdateFlagReg",
         "workItemId": null,
@@ -2328,7 +2328,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_UpdateStatusReg",
         "workItemId": null,
@@ -2382,7 +2382,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_RtSetMode",
         "workItemId": null,
@@ -2436,7 +2436,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_PreInit",
         "workItemId": null,
@@ -2500,7 +2500,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_FwdBist",
         "workItemId": null,
@@ -2564,7 +2564,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_WwdBist",
         "workItemId": null,
@@ -2629,7 +2629,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_Errpin_Bist",
         "workItemId": null,
@@ -2686,7 +2686,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SinSafetyBistCheck",
         "workItemId": null,
@@ -2744,7 +2744,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SingleOvSafetyPathBist",
         "workItemId": null,
@@ -2799,7 +2799,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_AllCompartorSafetyCmd",
         "workItemId": null,
@@ -2856,7 +2856,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_AllSafetyBistCheck",
         "workItemId": null,
@@ -2914,7 +2914,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_AllCompartorSafetyPathBist",
         "workItemId": null,
@@ -2966,7 +2966,7 @@
       "infiniteLoop": false,
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.4.2",
+        "chapter": "5.2.5.2",
         "workItemKind": "function",
         "title": "Gp_TLF35584_SafetypathBist",
         "workItemId": null,
@@ -2996,7 +2996,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_rtData_ltst",
         "workItemId": null,
@@ -3017,7 +3017,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_idxFlagRegValue_lau8",
         "workItemId": null,
@@ -3038,7 +3038,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_idxStatusRegValue_lau8",
         "workItemId": null,
@@ -3059,7 +3059,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_BistErrRestore_lau8",
         "workItemId": null,
@@ -3080,7 +3080,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_SingAnalogBistCal_lst",
         "workItemId": null,
@@ -3101,7 +3101,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_MultiAnalogBistCal_lst",
         "workItemId": null,
@@ -3122,7 +3122,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_idxResTable_lcau32",
         "workItemId": null,
@@ -3143,7 +3143,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_idxInitRegAddress_cau8",
         "workItemId": null,
@@ -3164,7 +3164,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_idxFlagRegAddress_cau8",
         "workItemId": null,
@@ -3185,7 +3185,7 @@
       "conditionalFlags": [],
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.4.1",
+        "chapter": "5.2.5.1",
         "workItemKind": "variable",
         "title": "Gp_TLF35584_idxStatusRegAddress_cau8",
         "workItemId": null,
@@ -3228,7 +3228,7 @@
       ],
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.2.2",
+        "chapter": "5.2.3.2",
         "workItemKind": "table",
         "title": "External 接口函数",
         "workItemId": null,
@@ -3246,7 +3246,7 @@
       ],
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.2.2",
+        "chapter": "5.2.3.2",
         "workItemKind": "table",
         "title": "External 接口函数",
         "workItemId": null,
@@ -3264,7 +3264,7 @@
       ],
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.2.2",
+        "chapter": "5.2.3.2",
         "workItemKind": "table",
         "title": "External 接口函数",
         "workItemId": null,
@@ -3283,7 +3283,7 @@
       ],
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.2.2",
+        "chapter": "5.2.3.2",
         "workItemKind": "table",
         "title": "Gp_TimeCal 接口函数",
         "workItemId": null,
@@ -3302,7 +3302,7 @@
       ],
       "polarion": {
         "isWorkItem": true,
-        "chapter": "5.2.2.2",
+        "chapter": "5.2.3.2",
         "workItemKind": "table",
         "title": "Gp_TimeCal 接口函数",
         "workItemId": null,
@@ -3337,7 +3337,7 @@
       "file": "Gp_TLF35584_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_TLF35584_ErrorDataType",
         "workItemId": null,
@@ -3370,7 +3370,7 @@
       "file": "Gp_TLF35584_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_TLF35584_SpiDataType",
         "workItemId": null,
@@ -3473,7 +3473,7 @@
       "file": "Gp_TLF35584_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_TLF35584_StatusDataType",
         "workItemId": null,
@@ -3506,7 +3506,7 @@
       "file": "Gp_TLF35584_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_TLF35584_FaultDebonceDataType",
         "workItemId": null,
@@ -3579,7 +3579,7 @@
       "file": "Gp_TLF35584_Types.h",
       "polarion": {
         "isWorkItem": false,
-        "chapter": "5.2.1.2",
+        "chapter": "5.2.2.2",
         "workItemKind": "type",
         "title": "Gp_TLF35584_AllDataType",
         "workItemId": null,
@@ -6605,7 +6605,7 @@
   ],
   "functionalConfigMacros": [],
   "aliasConfigMacros": [],
-  "schemaVersion": 5,
+  "schemaVersion": 6,
   "polarionChapterItems": [
     {
       "chapter": "5.1",
@@ -7948,7 +7948,7 @@
       ],
       [
         "静态全局变量",
-        "static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.4.1 节列出。"
+        "static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.5.1 节列出。"
       ]
     ],
     "definitionNote": null,
@@ -7958,13 +7958,13 @@
         "dim": "互操作性/交互",
         "no": 1,
         "content": "对软件单元的接口一致性进行分析",
-        "fact": "本模块提供 12 个接口函数（5.2.3.2），调用外部接口 14 个（Callout、External、Gp_TimeCal），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。<span class=\"todo\">结论待人工确认</span>"
+        "fact": "本模块提供 12 个接口函数（5.2.4.2），调用外部接口 14 个（Callout、External、Gp_TimeCal），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。<span class=\"todo\">结论待人工确认</span>"
       },
       {
         "dim": "互操作性/交互",
         "no": 2,
         "content": "软件单元对全局变量引用的正确性",
-        "fact": "模块内静态全局变量 10 个（5.2.4.1），外部链接全局变量 1 个（5.2.3.1）；各函数的全局变量访问已在函数卡片逐条列出。<span class=\"todo\">结论待人工确认</span>"
+        "fact": "模块内静态全局变量 10 个（5.2.5.1），外部链接全局变量 1 个（5.2.4.1）；各函数的全局变量访问已在函数卡片逐条列出。<span class=\"todo\">结论待人工确认</span>"
       },
       {
         "dim": "互操作性/交互",
@@ -7982,7 +7982,7 @@
         "dim": "关键性",
         "no": 5,
         "content": "分析与其他单元/组件的依赖关系",
-        "fact": "外部依赖模块：External、Gp_TimeCal（接口明细见 5.2.2）；Callout 函数 9 个由集成方在配置代码中实现（见 6.2）。<span class=\"todo\">结论待人工确认</span>"
+        "fact": "外部依赖模块：External、Gp_TimeCal（接口明细见 5.2.3）；Callout 函数 9 个由集成方在配置代码中实现（见 6.2）。<span class=\"todo\">结论待人工确认</span>"
       },
       {
         "dim": "关键性",
@@ -8012,7 +8012,7 @@
         "dim": "可测试性",
         "no": 10,
         "content": "分析单元输入、输出的可观测性",
-        "fact": "全部 47 个函数的输入/输出参数与返回值已在 5.2.3.2 / 5.2.4.2 函数卡片中逐项列出（含取值范围说明）。<span class=\"todo\">结论待人工确认</span>"
+        "fact": "全部 47 个函数的输入/输出参数与返回值已在 5.2.4.2 / 5.2.5.2 函数卡片中逐项列出（含取值范围说明）。<span class=\"todo\">结论待人工确认</span>"
       },
       {
         "dim": "可复用性",
@@ -8063,8 +8063,8 @@
     ],
     "supportNote": "注：项目级相关文件（软件架构设计、需求规格等）请人工补充。",
     "notes": {
-      "overview": "本模块对外提供 12 个接口函数（左侧为调用方），并调用 5 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.2 表。",
-      "callGraph": "按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.2 表。",
+      "overview": "本模块对外提供 12 个接口函数（左侧为调用方），并调用 5 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.3 表。",
+      "callGraph": "按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.3 表。",
       "include": "模块内部文件间的包含关系如下图所示。注：箭头指向被包含的头文件（模板约定：箭头指向被调用的元素）。MemMap.h 为内存映射包装文件，默认被本模块各文件包含，图中不再画出；外部模块头文件（Dio.h、EPS2472_Proj_Cfg.h、Gp_TimeCal.h、Ifx_reg.h、Os.h、Smu.h、Spi.h）不在图中展示，标准类型头文件 Std_Types.h 除外。",
       "providedVarsEmpty": "注：本模块未提供外部链接的全局变量（即非 static 的文件作用域变量），模块数据均通过函数接口访问。",
       "externalVars": "注：本模块未引用外部模块的全局变量，跨模块数据交互均通过函数接口完成。",
@@ -8073,7 +8073,3867 @@
       "configGeneral": "通用配置项适用于所有项目，控制模块基础行为。",
       "configFunctional": "功能配置项根据项目需求裁剪模块特性。",
       "calloutCfg": "Callout 函数由集成方在配置代码（ConfTemplate）中实现，是本模块的功能配置点：通过编写/修改 Callout 实现来适配项目策略（核ID获取、阶段初始化、故障处理等）。每个 Callout 为一个独立工作项。",
-      "evalSummaryIntro": "本模块设计过程中已对上述内容进行评估，各维度说明如下（骨架自动生成，需人工补全/确认）："
+      "evalSummaryIntro": "本模块设计过程中已对上述内容进行评估，各维度说明如下（骨架自动生成，需人工补全/确认）：",
+      "macroEmpty": "注：本模块未提取到独立宏定义（配置宏见第 6 章，枚举取值宏见 5.2.2.2 类型表）。"
+    },
+    "macroSections": {
+      "constant": [
+        [
+          "GP_TLF35584_QSPI_CHANNEL_INDEX",
+          "SpiConf_SpiChannel_SpiChannel_DO_SPI4_SLSO1_35584_ECU2",
+          ""
+        ],
+        [
+          "GP_TLF35584_QSPI_SEQUENCE_INDEX",
+          "SpiConf_SpiSequence_SpiSequence_DO_SPI4_SLSO1_35584_ECU2",
+          ""
+        ],
+        [
+          "GP_TLF35584_DIO_SS1",
+          "DioConf_DioChannel_DI_35584_SS1_ECU2",
+          ""
+        ],
+        [
+          "GP_TLF35584_DIO_MPS",
+          "DioConf_DioChannel_DO_35584_MPS_ECU2",
+          ""
+        ],
+        [
+          "GP_TLF35584_WAKE_UP_MASK",
+          "((uint8)0x1FU)",
+          "GP_TLF35584 wake up mask"
+        ],
+        [
+          "GP_TLF35584_WAK_MASK",
+          "((uint8)0x01U)",
+          "WAK mask"
+        ],
+        [
+          "GP_TLF35584_ENA_MASK",
+          "((uint8)0x02U)",
+          "ENA mask"
+        ],
+        [
+          "GP_TLF35584_QUC_MASK",
+          "((uint8)0x04U)",
+          "QUC mask"
+        ],
+        [
+          "GP_TLF35584_TIMER_MASK",
+          "((uint8)0x08U)",
+          "TIMER mask"
+        ],
+        [
+          "GP_TLF35584_SPI_MASK",
+          "((uint8)0x10U)",
+          "SPI mask"
+        ],
+        [
+          "GP_TLF35584_WAK_FLAG_INVALID",
+          "((uint8)0x00U)",
+          "wake-up flag invalid"
+        ],
+        [
+          "GP_TLF35584_WAK_FLAG",
+          "((uint8)0x01U)",
+          "WAK wake-up flag valid"
+        ],
+        [
+          "GP_TLF35584_ENA_FLAG",
+          "((uint8)0x02U)",
+          "ENA wake-up flag valid"
+        ],
+        [
+          "GP_TLF35584_QUC_FLAG",
+          "((uint8)0x03U)",
+          "QUC wake-up flag valid"
+        ],
+        [
+          "GP_TLF35584_TIMER_FLAG",
+          "((uint8)0x04U)",
+          "TIMER wake-up flag valid"
+        ],
+        [
+          "GP_TLF35584_SPI_FLAG",
+          "((uint8)0x05U)",
+          "SPI wake-up flag valid"
+        ],
+        [
+          "GP_TLF35584_PORST_REASON_MASK",
+          "((uint8)0xFCU)",
+          "GP_TLF35584 reset mask"
+        ],
+        [
+          "GP_TLF35584_PORST_UCUV_MASK",
+          "((uint8)0x02U)",
+          "UC-UV reset mask"
+        ],
+        [
+          "GP_TLF35584_PORST_STBYUV_MASK",
+          "((uint8)0x04U)",
+          "STB-UV reset mask"
+        ],
+        [
+          "GP_TLF35584_PORST_REASON_UCUV",
+          "((uint8)0x01U)",
+          "UC-UV reset"
+        ],
+        [
+          "GP_TLF35584_PORST_REASON_STBYUV",
+          "((uint8)0x02U)",
+          "STB-UV reset"
+        ],
+        [
+          "GP_TLF35584_PASSWORD_TABLE_NUM",
+          "((uint8)16U)",
+          "FWD password table buffer numbers"
+        ],
+        [
+          "GP_TLF35584_COLD_ON_MASK",
+          "((uint16)0x07U)",
+          "GP_TLF35584 power on mask"
+        ],
+        [
+          "GP_TLF35584_COLD_ON_FLAG",
+          "((uint16)0x06U)",
+          "GP_TLF35584 power on flag"
+        ],
+        [
+          "GP_TLF35584_BIST_SUCCEED",
+          "((uint8)0x50U)",
+          "Bist function"
+        ],
+        [
+          "GP_TLF35584_UCOV_SELECT0",
+          "((uint8)0x02U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_UCOV_MONSF1",
+          "((uint8)0x02U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FULLPATH_BIST",
+          "((uint8)0x07U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_ABIST_CTRL1_OV",
+          "((uint8)0x01U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_ABIST_CTRL1_CLOCK",
+          "((uint8)0x03U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_ABIST_CTRL1_DISABLE",
+          "((uint8)0x0U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_SAFETY_ABIST_CTRL0",
+          "((uint8)0x03U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_DELAY_250",
+          "((uint32)250U)",
+          "bist delay time"
+        ],
+        [
+          "GP_TLF35584_BIST_DELAY_50",
+          "((uint32)50U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_DELAY_1000",
+          "((uint32)1000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_DISABLE_WDG_ERRPIN",
+          "((uint8)0x00U)",
+          "function description"
+        ],
+        [
+          "GP_TLF35584_UNLOCK_SEQU0",
+          "((uint8)0xABU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_UNLOCK_SEQU1",
+          "((uint8)0xEFU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_UNLOCK_SEQU2",
+          "((uint8)0x56U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_UNLOCK_SEQU3",
+          "((uint8)0x12U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_LOCK_SEQU0",
+          "((uint8)0xDFU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_LOCK_SEQU1",
+          "((uint8)0x34U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_LOCK_SEQU2",
+          "((uint8)0xBEU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_LOCK_SEQU3",
+          "((uint8)0xCAU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_DEVICESTATE_MASK",
+          "((uint8)0x07U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWDSEVICE_FIRST",
+          "((uint32)0xFF000000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWDSEVICE_SECOND",
+          "((uint32)0x00FF0000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWDSEVICE_THIRD",
+          "((uint32)0x0000FF00U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWDSEVICE_FORTH",
+          "((uint32)0x000000FFU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FIRSTCODE",
+          "((uint8)24U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_SECONDCODE",
+          "((uint8)16U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_THIRDCODE",
+          "((uint8)8U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FORTHCODE",
+          "((uint8)0U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWDQUESTMASK",
+          "((uint8)0x0FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWDRSPMASK",
+          "((uint8)0x30U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWDERRCNT_MASK",
+          "((uint8)0x0FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWDERRCNT_MASK",
+          "((uint8)0x0FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWDSCMDMASK",
+          "((uint8)0x01U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FAULT_CLRMASK",
+          "((uint8)0xFFU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RSP0",
+          "((uint8)0U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RSP1",
+          "((uint8)1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RSP2",
+          "((uint8)2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RSP3",
+          "((uint8)3U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_SEED_NOTVALID",
+          "((uint8)0xFFU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_STANDBY_STATEM",
+          "(0xFCU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RESET_UCUV",
+          "((uint8)0x01U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RESET_STBYUV",
+          "((uint8)0x02U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RESET_VMONF",
+          "((uint8)0x04U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RESET_WWDF",
+          "((uint8)0x08U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RESET_FWDF",
+          "((uint8)0x10U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RESET_ERRF",
+          "((uint8)0x20U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RESET_SR",
+          "((uint8)0x40U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RESET_HR",
+          "((uint8)0x80U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_0",
+          "((uint32)0x00000001U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_1",
+          "((uint32)0x00000002U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_2",
+          "((uint32)0x00000004U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_3",
+          "((uint32)0x00000008U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_4",
+          "((uint32)0x00000010U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_5",
+          "((uint32)0x00000020U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_6",
+          "((uint32)0x00000040U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_7",
+          "((uint32)0x00000080U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_8",
+          "((uint32)0x00000100U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_9",
+          "((uint32)0x00000200U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_10",
+          "((uint32)0x00000400U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_11",
+          "((uint32)0x00000800U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_12",
+          "((uint32)0x00001000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_13",
+          "((uint32)0x00002000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_14",
+          "((uint32)0x00004000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_15",
+          "((uint32)0x00008000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_16",
+          "((uint32)0x00010000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_BIST_ERROR_17",
+          "((uint32)0x00020000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WRITE_COMMAND",
+          "((uint16)0x4000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWD_ERR_ANSWER",
+          "((uint8)0x1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_TIMER_THRESHOULD",
+          "((uint32)0x1000000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_GETRST_DIAG",
+          "((uint8)0x1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_GETRST_RUN",
+          "((uint8)0x2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_ABIST_SINGLE_MAXTIME",
+          "((uint32)400U)",
+          "BIST parameter"
+        ],
+        [
+          "GP_TLF35584_ABIST_MULTI_MAXTIME",
+          "((uint32)2000U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_DEVCFG0",
+          "((uint8)0x00U)",
+          "initialization register"
+        ],
+        [
+          "GP_TLF35584_REG_DEVCFG1",
+          "((uint8)0x01U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_DEVCFG2",
+          "((uint8)0x02U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_PROTCFG",
+          "((uint8)0x03U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SYSPCFG0",
+          "((uint8)0x04U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SYSPCFG1",
+          "((uint8)0x05U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WDCFG0",
+          "((uint8)0x06U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WDCFG1",
+          "((uint8)0x07U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_FWDCFG",
+          "((uint8)0x08U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WWDCFG0",
+          "((uint8)0x09U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WWDCFG1",
+          "((uint8)0x0AU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RSYSPCFG0",
+          "((uint8)0x0BU)",
+          "status register��read only"
+        ],
+        [
+          "GP_TLF35584_REG_RSYSPCFG1",
+          "((uint8)0x0CU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RWDCFG0",
+          "((uint8)0x0DU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RWDCFG1",
+          "((uint8)0x0EU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RFWDCFG",
+          "((uint8)0x0FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RWWDCFG0",
+          "((uint8)0x10U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RWWDCFG1",
+          "((uint8)0x11U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WKTIMCFG0",
+          "((uint8)0x12U)",
+          "wake-up timer register"
+        ],
+        [
+          "GP_TLF35584_REG_WKTIMCFG1",
+          "((uint8)0x13U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WKTIMCFG2",
+          "((uint8)0x14U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_DEVCTRL",
+          "((uint8)0x15U)",
+          "initialization register"
+        ],
+        [
+          "GP_TLF35584_REG_DEVCTRLN",
+          "((uint8)0x16U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WWDSCMD",
+          "((uint8)0x17U)",
+          "feed watchdog register"
+        ],
+        [
+          "GP_TLF35584_REG_FWDRSP",
+          "((uint8)0x18U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_FWDRSPSYNC",
+          "((uint8)0x19U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SYSFAIL",
+          "((uint8)0x1AU)",
+          "flag register��write 1 to clear"
+        ],
+        [
+          "GP_TLF35584_REG_INITERR",
+          "((uint8)0x1BU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_IF",
+          "((uint8)0x1CU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SYSSF",
+          "((uint8)0x1DU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WKSF",
+          "((uint8)0x1EU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SPISF",
+          "((uint8)0x1FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_MONSF0",
+          "((uint8)0x20U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_MONSF1",
+          "((uint8)0x21U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_MONSF2",
+          "((uint8)0x22U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_MONSF3",
+          "((uint8)0x23U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_OTFAIL",
+          "((uint8)0x24U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_OTWRNSF",
+          "((uint8)0x25U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_VMONSTAT",
+          "((uint8)0x26U)",
+          "status register��read only"
+        ],
+        [
+          "GP_TLF35584_REG_DEVSTAT",
+          "((uint8)0x27U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_PROTSTAT",
+          "((uint8)0x28U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WWDSTAT",
+          "((uint8)0x29U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_FWDSTAT0",
+          "((uint8)0x2AU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_FWDSTAT1",
+          "((uint8)0x2BU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_ABIST_CTRL0",
+          "((uint8)0x2CU)",
+          "bist register��for safety"
+        ],
+        [
+          "GP_TLF35584_REG_ABIST_CTRL1",
+          "((uint8)0x2DU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_ABIST_SELECT0",
+          "((uint8)0x2EU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_ABIST_SELECT1",
+          "((uint8)0x2FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_ABIST_SELECT2",
+          "((uint8)0x30U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_BCK_FREQ_CHANGE",
+          "((uint8)0x31U)",
+          "emc control register��for safety"
+        ],
+        [
+          "GP_TLF35584_REG_BCK_FRE_SPREAD",
+          "((uint8)0x32U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_BCK_MAIN_CTRL",
+          "((uint8)0x33U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_GTM",
+          "((uint8)0x3FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_NULL_PTR",
+          "((void *) 0)",
+          ""
+        ],
+        [
+          "GP_TLF35584_SIGNAL_INVALID",
+          "((uint8)0x00U)",
+          "system definition"
+        ],
+        [
+          "GP_TLF35584_SIGNAL_VALID",
+          "((uint8)0x01U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_MPS_NORMALMODE",
+          "((uint8)0x00U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_MPS_TESTMODE",
+          "((uint8)0x01U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FAILED",
+          "((uint8)0U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_PASS",
+          "((uint8)1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_DISABLE",
+          "(0U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_ENABLE",
+          "(1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_CW_TIME_20MS",
+          "((uint8)0x03U)",
+          "closed time"
+        ],
+        [
+          "GP_TLF35584_WWD_CW_TIME_30MS",
+          "((uint8)0x05U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_CW_TIME_40MS",
+          "((uint8)0x07U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_CW_TIME_100MS",
+          "((uint8)0x13U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_OW_TIME_20MS",
+          "((uint8)0x03U)",
+          "open time"
+        ],
+        [
+          "GP_TLF35584_WWD_OW_TIME_30MS",
+          "((uint8)0x05U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_OW_TIME_40MS",
+          "((uint8)0x07U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_OW_TIME_100MS",
+          "((uint8)0x13U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_SEVICE_WDI",
+          "((uint8)0x00U)",
+          "service function"
+        ],
+        [
+          "GP_TLF35584_WWD_SEVICE_SPI",
+          "((uint8)0x01U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WD_TB_0_1_MS",
+          "((uint8)0x00U)",
+          "wdg time base select"
+        ],
+        [
+          "GP_TLF35584_WD_TB_1_MS",
+          "((uint8)0x01U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWD_WINDOW_40MS",
+          "((uint8)0x07U)",
+          "function watch dog configuration"
+        ],
+        [
+          "GP_TLF35584_FWD_WINDOW_60MS",
+          "((uint8)0x0BU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWD_WINDOW_80MS",
+          "((uint8)0x0FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWD_WINDOW_160MS",
+          "((uint8)0x1FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_EMC_FRE_NO_CHANGE",
+          "((uint8)0x00U)",
+          "frequency change"
+        ],
+        [
+          "GP_TLF35584_EMC_FRE_1_PERCENT",
+          "((uint8)0x2BU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_EMC_FRE_2_PERCENT",
+          "((uint8)0x55U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_EMC_FRE_3_PERCENT",
+          "((uint8)0x80U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_EMC_FRE_4_PERCENT",
+          "((uint8)0xAAU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_EMC_FRE_5_PERCENT",
+          "((uint8)0xD5U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_EMC_FRE_6_PERCENT",
+          "((uint8)0xFFU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWD_SPI",
+          "((uint8)0x00U)",
+          "wdg mode"
+        ],
+        [
+          "GP_TLF35584_FWD_WWD_SPI",
+          "((uint8)0x01U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_WDI",
+          "((uint8)0x02U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_SPI",
+          "((uint8)0x03U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWD_SPI_WWD_WDI",
+          "((uint8)0x04U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_INIT_STATE",
+          "((uint8)0x01U)",
+          "Dev State"
+        ],
+        [
+          "GP_TLF35584_NORMAL_STATE",
+          "((uint8)0x02U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_STANDBY_STATE",
+          "((uint8)0x03U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_PORST_STATE",
+          "((uint8)0x04U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WAKE_STATE",
+          "((uint8)0x05U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_NO_ERROR",
+          "((uint32)0x00000000U)",
+          "err trace"
+        ],
+        [
+          "GP_TLF35584_SPI_ERR",
+          "((uint32)0x00000001U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_POWN_OFF_ERR",
+          "((uint32)0x00000002U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_INIT_ERR",
+          "((uint32)0x00000004U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_SYSTEM_ERR",
+          "((uint32)0x00000008U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WAKE_UP_SOURCE_ERR",
+          "((uint32)0x00000010U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_PROTECT_REG_ERR",
+          "((uint32)0x00000020U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_PORST_FAIL_ERROR",
+          "((uint32)0x00000040U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_SPI_FAULT",
+          "((uint8)0U)",
+          "dem report"
+        ],
+        [
+          "GP_TLF35584_POWER_OFF_FAULT",
+          "((uint8)1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REINIT_FAULT",
+          "((uint8)2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_SYSTEM_FAULT",
+          "((uint8)3U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WAKE_UP_SOURCE_FAULT",
+          "((uint8)4U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_PROTECT_REG_FAULT",
+          "((uint8)5U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_PORST_MODE_FAULT",
+          "((uint8)6U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_CHIP_FAULT",
+          "((uint16)0U)",
+          "Fault signal ID"
+        ],
+        [
+          "GP_TLF35584_TRACKER2_FAULT",
+          "((uint16)1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_TRACKER1_FAULT",
+          "((uint16)2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_VREF_FAULT",
+          "((uint16)3U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_COM_FAULT",
+          "((uint16)4U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_VCORE_FAULT",
+          "((uint16)5U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_UC_FAULT",
+          "((uint16)6U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_STANDBY_FAULT",
+          "((uint16)7U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_PREG_FAULT",
+          "((uint16)8U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_SPILOGICAL_FAULT",
+          "((uint16)9U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FAULT_SIGNAL_NUMS",
+          "((uint16)10U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_PREPARERUN_STATE",
+          "((uint8)1U)",
+          "task id"
+        ],
+        [
+          "GP_TLF35584_WAIT_STATE",
+          "((uint8)2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_RUN_STATE",
+          "((uint8)3U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_ERROR_STATE",
+          "((uint8)4U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_INITIAL_TASK",
+          "((uint8)5U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REGISTER_OFFSET_0",
+          "((uint8)0U)",
+          "offset"
+        ],
+        [
+          "GP_TLF35584_REGISTER_OFFSET_1",
+          "((uint8)1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REGISTER_OFFSET_2",
+          "((uint8)2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REGISTER_OFFSET_3",
+          "((uint8)3U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REGISTER_OFFSET_4",
+          "((uint8)4U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REGISTER_OFFSET_5",
+          "((uint8)5U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REGISTER_OFFSET_6",
+          "((uint8)6U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REGISTER_OFFSET_7",
+          "((uint8)7U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FWD_RESET_ACTION",
+          "((uint8)0x00U)",
+          "FWD Trigger reset"
+        ],
+        [
+          "GP_TLF35584_WWD_RESET_ACTION",
+          "((uint8)0x01U)",
+          "WWD Trigger reset"
+        ],
+        [
+          "GP_TLF35584_SPI_BUFFER_LENGTH",
+          "((uint8)32U)",
+          "SPI buffer max"
+        ],
+        [
+          "GP_TLF35584_USED_FOR_BOOT",
+          "(0U)",
+          "driver for boot"
+        ],
+        [
+          "GP_TLF35584_USED_FOR_APP",
+          "(1U)",
+          "driver for APP"
+        ],
+        [
+          "GP_TLF35584_INIT_REG_NUM",
+          "((uint8)17U)",
+          "initialize register index"
+        ],
+        [
+          "GP_TLF35584_REG_DEVCFG0_INDEX",
+          "((uint8)0U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_DEVCFG2_INDEX",
+          "((uint8)1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SYSPCFG0_INDEX",
+          "((uint8)2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SYSPCFG1_INDEX",
+          "((uint8)3U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WDCFG0_INDEX",
+          "((uint8)4U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WDCFG1_INDEX",
+          "((uint8)5U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_FWDCFG_INDEX",
+          "((uint8)6U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WWDCFG0_INDEX",
+          "((uint8)7U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WWDCFG1_INDEX",
+          "((uint8)8U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_DEVCTRL_INDEX",
+          "((uint8)9U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_DEVCTRLN_INDEX",
+          "((uint8)10U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_BCK_FREQ_CHANGE_INDEX",
+          "((uint8)11U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_BCK_FRE_SPREAD_INDEX",
+          "((uint8)12U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_BCK_MAIN_CTRL_INDEX",
+          "((uint8)13U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WKTIMCFG0_INDEX",
+          "((uint8)14U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WKTIMCFG1_INDEX",
+          "((uint8)15U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WKTIMCFG2_INDEX",
+          "((uint8)16U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_STATUS_REG_NUM",
+          "((uint8)14U)",
+          "status register index"
+        ],
+        [
+          "GP_TLF35584_REG_VMONSTAT_INDEX",
+          "((uint8)0U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_DEVSTAT_INDEX",
+          "((uint8)1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_PROTSTAT_INDEX",
+          "((uint8)2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WWDSTAT_INDEX",
+          "((uint8)3U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_FWDSTAT0_INDEX",
+          "((uint8)4U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_FWDSTAT1_INDEX",
+          "((uint8)5U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RSYSPCFG0_INDEX",
+          "((uint8)6U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RSYSPCFG1_INDEX",
+          "((uint8)7U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RWDCFG0_INDEX",
+          "((uint8)8U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RWDCFG1_INDEX",
+          "((uint8)9U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RFWDCFG_INDEX",
+          "((uint8)10U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RWWDCFG0_INDEX",
+          "((uint8)11U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_RWWDCFG1_INDEX",
+          "((uint8)12U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WWDSCMD_INDEX",
+          "((uint8)13U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FLAG_REG_NUM",
+          "((uint8)12U)",
+          "flag register index"
+        ],
+        [
+          "GP_TLF35584_REG_INITERR_INDEX",
+          "((uint8)0U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_IF_INDEX",
+          "((uint8)1U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SYSSF_INDEX",
+          "((uint8)2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_WKSF_INDEX",
+          "((uint8)3U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SPISF_INDEX",
+          "((uint8)4U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_SYSFAIL_INDEX",
+          "((uint8)5U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_MONSF0_INDEX",
+          "((uint8)6U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_MONSF1_INDEX",
+          "((uint8)7U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_MONSF2_INDEX",
+          "((uint8)8U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_MONSF3_INDEX",
+          "((uint8)9U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_OTFAIL_INDEX",
+          "((uint8)10U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_REG_OTWRNSF_INDEX",
+          "((uint8)11U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_FLAG_RECOVER_NUM",
+          "((uint8)8U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_PROTECT_REG_NUM",
+          "((uint8)7U)",
+          "protect register confirm"
+        ],
+        [
+          "GP_TLF35584_STU_REG_OFFSET",
+          "((uint8)6U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_INIT_REG_OFFSET",
+          "((uint8)2U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_INIT_WDCFG0",
+          "((uint8)0xF7U)",
+          "wdg parameter cfg for init phase"
+        ],
+        [
+          "GP_TLF35584_INIT_WDCFG1",
+          "((uint8)0x0FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_INIT_FWDCFG",
+          "((uint8)0x1FU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_ENABLE",
+          "((uint8)0x1AU)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_OW_TIME",
+          "((uint8)0x00U)",
+          ""
+        ],
+        [
+          "GP_TLF35584_WWD_CW_TIME",
+          "((uint8)0x00U)",
+          ""
+        ]
+      ],
+      "function": [
+        [
+          "GP_TLF35584_UNUSED_PARAMETER(VariableName)",
+          "(void)(VariableName)",
+          ""
+        ]
+      ],
+      "keyword": [
+        [
+          "Gp_TLF35584_INLINE_",
+          "static inline",
+          ""
+        ],
+        [
+          "GP_TLF35584_STATIC_",
+          "static",
+          ""
+        ]
+      ]
     }
-  }
+  },
+  "moduleMacros": [
+    {
+      "name": "GP_TLF35584_QSPI_CHANNEL_INDEX",
+      "value": "SpiConf_SpiChannel_SpiChannel_DO_SPI4_SLSO1_35584_ECU2",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "ConfTemplate\\Gp_TLF35584_Callout.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_QSPI_SEQUENCE_INDEX",
+      "value": "SpiConf_SpiSequence_SpiSequence_DO_SPI4_SLSO1_35584_ECU2",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "ConfTemplate\\Gp_TLF35584_Callout.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_DIO_SS1",
+      "value": "DioConf_DioChannel_DI_35584_SS1_ECU2",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "ConfTemplate\\Gp_TLF35584_Callout.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_DIO_MPS",
+      "value": "DioConf_DioChannel_DO_35584_MPS_ECU2",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "ConfTemplate\\Gp_TLF35584_Callout.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WAKE_UP_MASK",
+      "value": "((uint8)0x1FU)",
+      "isFunctionLike": false,
+      "comment": "GP_TLF35584 wake up mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WAK_MASK",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": "WAK mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_ENA_MASK",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": "ENA mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_QUC_MASK",
+      "value": "((uint8)0x04U)",
+      "isFunctionLike": false,
+      "comment": "QUC mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_TIMER_MASK",
+      "value": "((uint8)0x08U)",
+      "isFunctionLike": false,
+      "comment": "TIMER mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SPI_MASK",
+      "value": "((uint8)0x10U)",
+      "isFunctionLike": false,
+      "comment": "SPI mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WAK_FLAG_INVALID",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": "wake-up flag invalid",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WAK_FLAG",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": "WAK wake-up flag valid",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_ENA_FLAG",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": "ENA wake-up flag valid",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_QUC_FLAG",
+      "value": "((uint8)0x03U)",
+      "isFunctionLike": false,
+      "comment": "QUC wake-up flag valid",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_TIMER_FLAG",
+      "value": "((uint8)0x04U)",
+      "isFunctionLike": false,
+      "comment": "TIMER wake-up flag valid",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SPI_FLAG",
+      "value": "((uint8)0x05U)",
+      "isFunctionLike": false,
+      "comment": "SPI wake-up flag valid",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PORST_REASON_MASK",
+      "value": "((uint8)0xFCU)",
+      "isFunctionLike": false,
+      "comment": "GP_TLF35584 reset mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PORST_UCUV_MASK",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": "UC-UV reset mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PORST_STBYUV_MASK",
+      "value": "((uint8)0x04U)",
+      "isFunctionLike": false,
+      "comment": "STB-UV reset mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PORST_REASON_UCUV",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": "UC-UV reset",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PORST_REASON_STBYUV",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": "STB-UV reset",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PASSWORD_TABLE_NUM",
+      "value": "((uint8)16U)",
+      "isFunctionLike": false,
+      "comment": "FWD password table buffer numbers",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_COLD_ON_MASK",
+      "value": "((uint16)0x07U)",
+      "isFunctionLike": false,
+      "comment": "GP_TLF35584 power on mask",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_COLD_ON_FLAG",
+      "value": "((uint16)0x06U)",
+      "isFunctionLike": false,
+      "comment": "GP_TLF35584 power on flag",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_SUCCEED",
+      "value": "((uint8)0x50U)",
+      "isFunctionLike": false,
+      "comment": "Bist function",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_UCOV_SELECT0",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_UCOV_MONSF1",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FULLPATH_BIST",
+      "value": "((uint8)0x07U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_ABIST_CTRL1_OV",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_ABIST_CTRL1_CLOCK",
+      "value": "((uint8)0x03U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_ABIST_CTRL1_DISABLE",
+      "value": "((uint8)0x0U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SAFETY_ABIST_CTRL0",
+      "value": "((uint8)0x03U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_DELAY_250",
+      "value": "((uint32)250U)",
+      "isFunctionLike": false,
+      "comment": "bist delay time",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_DELAY_50",
+      "value": "((uint32)50U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_DELAY_1000",
+      "value": "((uint32)1000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_DISABLE_WDG_ERRPIN",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": "function description",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_UNLOCK_SEQU0",
+      "value": "((uint8)0xABU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_UNLOCK_SEQU1",
+      "value": "((uint8)0xEFU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_UNLOCK_SEQU2",
+      "value": "((uint8)0x56U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_UNLOCK_SEQU3",
+      "value": "((uint8)0x12U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_LOCK_SEQU0",
+      "value": "((uint8)0xDFU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_LOCK_SEQU1",
+      "value": "((uint8)0x34U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_LOCK_SEQU2",
+      "value": "((uint8)0xBEU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_LOCK_SEQU3",
+      "value": "((uint8)0xCAU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_DEVICESTATE_MASK",
+      "value": "((uint8)0x07U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWDSEVICE_FIRST",
+      "value": "((uint32)0xFF000000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWDSEVICE_SECOND",
+      "value": "((uint32)0x00FF0000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWDSEVICE_THIRD",
+      "value": "((uint32)0x0000FF00U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWDSEVICE_FORTH",
+      "value": "((uint32)0x000000FFU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FIRSTCODE",
+      "value": "((uint8)24U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SECONDCODE",
+      "value": "((uint8)16U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_THIRDCODE",
+      "value": "((uint8)8U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FORTHCODE",
+      "value": "((uint8)0U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWDQUESTMASK",
+      "value": "((uint8)0x0FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWDRSPMASK",
+      "value": "((uint8)0x30U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWDERRCNT_MASK",
+      "value": "((uint8)0x0FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWDERRCNT_MASK",
+      "value": "((uint8)0x0FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWDSCMDMASK",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FAULT_CLRMASK",
+      "value": "((uint8)0xFFU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RSP0",
+      "value": "((uint8)0U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RSP1",
+      "value": "((uint8)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RSP2",
+      "value": "((uint8)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RSP3",
+      "value": "((uint8)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SEED_NOTVALID",
+      "value": "((uint8)0xFFU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_STANDBY_STATEM",
+      "value": "(0xFCU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RESET_UCUV",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RESET_STBYUV",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RESET_VMONF",
+      "value": "((uint8)0x04U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RESET_WWDF",
+      "value": "((uint8)0x08U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RESET_FWDF",
+      "value": "((uint8)0x10U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RESET_ERRF",
+      "value": "((uint8)0x20U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RESET_SR",
+      "value": "((uint8)0x40U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RESET_HR",
+      "value": "((uint8)0x80U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_0",
+      "value": "((uint32)0x00000001U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_1",
+      "value": "((uint32)0x00000002U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_2",
+      "value": "((uint32)0x00000004U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_3",
+      "value": "((uint32)0x00000008U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_4",
+      "value": "((uint32)0x00000010U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_5",
+      "value": "((uint32)0x00000020U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_6",
+      "value": "((uint32)0x00000040U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_7",
+      "value": "((uint32)0x00000080U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_8",
+      "value": "((uint32)0x00000100U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_9",
+      "value": "((uint32)0x00000200U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_10",
+      "value": "((uint32)0x00000400U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_11",
+      "value": "((uint32)0x00000800U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_12",
+      "value": "((uint32)0x00001000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_13",
+      "value": "((uint32)0x00002000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_14",
+      "value": "((uint32)0x00004000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_15",
+      "value": "((uint32)0x00008000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_16",
+      "value": "((uint32)0x00010000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_BIST_ERROR_17",
+      "value": "((uint32)0x00020000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WRITE_COMMAND",
+      "value": "((uint16)0x4000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWD_ERR_ANSWER",
+      "value": "((uint8)0x1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_TIMER_THRESHOULD",
+      "value": "((uint32)0x1000000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_GETRST_DIAG",
+      "value": "((uint8)0x1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_GETRST_RUN",
+      "value": "((uint8)0x2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_ABIST_SINGLE_MAXTIME",
+      "value": "((uint32)400U)",
+      "isFunctionLike": false,
+      "comment": "BIST parameter",
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_ABIST_MULTI_MAXTIME",
+      "value": "((uint32)2000U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584.c",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVCFG0",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": "initialization register",
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVCFG1",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVCFG2",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_PROTCFG",
+      "value": "((uint8)0x03U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SYSPCFG0",
+      "value": "((uint8)0x04U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SYSPCFG1",
+      "value": "((uint8)0x05U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WDCFG0",
+      "value": "((uint8)0x06U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WDCFG1",
+      "value": "((uint8)0x07U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_FWDCFG",
+      "value": "((uint8)0x08U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WWDCFG0",
+      "value": "((uint8)0x09U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WWDCFG1",
+      "value": "((uint8)0x0AU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RSYSPCFG0",
+      "value": "((uint8)0x0BU)",
+      "isFunctionLike": false,
+      "comment": "status register��read only",
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RSYSPCFG1",
+      "value": "((uint8)0x0CU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RWDCFG0",
+      "value": "((uint8)0x0DU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RWDCFG1",
+      "value": "((uint8)0x0EU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RFWDCFG",
+      "value": "((uint8)0x0FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RWWDCFG0",
+      "value": "((uint8)0x10U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RWWDCFG1",
+      "value": "((uint8)0x11U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WKTIMCFG0",
+      "value": "((uint8)0x12U)",
+      "isFunctionLike": false,
+      "comment": "wake-up timer register",
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WKTIMCFG1",
+      "value": "((uint8)0x13U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WKTIMCFG2",
+      "value": "((uint8)0x14U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVCTRL",
+      "value": "((uint8)0x15U)",
+      "isFunctionLike": false,
+      "comment": "initialization register",
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVCTRLN",
+      "value": "((uint8)0x16U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WWDSCMD",
+      "value": "((uint8)0x17U)",
+      "isFunctionLike": false,
+      "comment": "feed watchdog register",
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_FWDRSP",
+      "value": "((uint8)0x18U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_FWDRSPSYNC",
+      "value": "((uint8)0x19U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SYSFAIL",
+      "value": "((uint8)0x1AU)",
+      "isFunctionLike": false,
+      "comment": "flag register��write 1 to clear",
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_INITERR",
+      "value": "((uint8)0x1BU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_IF",
+      "value": "((uint8)0x1CU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SYSSF",
+      "value": "((uint8)0x1DU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WKSF",
+      "value": "((uint8)0x1EU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SPISF",
+      "value": "((uint8)0x1FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_MONSF0",
+      "value": "((uint8)0x20U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_MONSF1",
+      "value": "((uint8)0x21U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_MONSF2",
+      "value": "((uint8)0x22U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_MONSF3",
+      "value": "((uint8)0x23U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_OTFAIL",
+      "value": "((uint8)0x24U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_OTWRNSF",
+      "value": "((uint8)0x25U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_VMONSTAT",
+      "value": "((uint8)0x26U)",
+      "isFunctionLike": false,
+      "comment": "status register��read only",
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVSTAT",
+      "value": "((uint8)0x27U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_PROTSTAT",
+      "value": "((uint8)0x28U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WWDSTAT",
+      "value": "((uint8)0x29U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_FWDSTAT0",
+      "value": "((uint8)0x2AU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_FWDSTAT1",
+      "value": "((uint8)0x2BU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_ABIST_CTRL0",
+      "value": "((uint8)0x2CU)",
+      "isFunctionLike": false,
+      "comment": "bist register��for safety",
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_ABIST_CTRL1",
+      "value": "((uint8)0x2DU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_ABIST_SELECT0",
+      "value": "((uint8)0x2EU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_ABIST_SELECT1",
+      "value": "((uint8)0x2FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_ABIST_SELECT2",
+      "value": "((uint8)0x30U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_BCK_FREQ_CHANGE",
+      "value": "((uint8)0x31U)",
+      "isFunctionLike": false,
+      "comment": "emc control register��for safety",
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_BCK_FRE_SPREAD",
+      "value": "((uint8)0x32U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_BCK_MAIN_CTRL",
+      "value": "((uint8)0x33U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_GTM",
+      "value": "((uint8)0x3FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Reg.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_UNUSED_PARAMETER",
+      "value": "(void)(VariableName)",
+      "isFunctionLike": true,
+      "params": "(VariableName)",
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "function"
+    },
+    {
+      "name": "GP_TLF35584_NULL_PTR",
+      "value": "((void *) 0)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "Gp_TLF35584_INLINE_",
+      "value": "static inline",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "keyword"
+    },
+    {
+      "name": "GP_TLF35584_STATIC_",
+      "value": "static",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "keyword"
+    },
+    {
+      "name": "GP_TLF35584_SIGNAL_INVALID",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": "system definition",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SIGNAL_VALID",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_MPS_NORMALMODE",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_MPS_TESTMODE",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FAILED",
+      "value": "((uint8)0U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PASS",
+      "value": "((uint8)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_DISABLE",
+      "value": "(0U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_ENABLE",
+      "value": "(1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_CW_TIME_20MS",
+      "value": "((uint8)0x03U)",
+      "isFunctionLike": false,
+      "comment": "closed time",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_CW_TIME_30MS",
+      "value": "((uint8)0x05U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_CW_TIME_40MS",
+      "value": "((uint8)0x07U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_CW_TIME_100MS",
+      "value": "((uint8)0x13U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_OW_TIME_20MS",
+      "value": "((uint8)0x03U)",
+      "isFunctionLike": false,
+      "comment": "open time",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_OW_TIME_30MS",
+      "value": "((uint8)0x05U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_OW_TIME_40MS",
+      "value": "((uint8)0x07U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_OW_TIME_100MS",
+      "value": "((uint8)0x13U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_SEVICE_WDI",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": "service function",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_SEVICE_SPI",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WD_TB_0_1_MS",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": "wdg time base select",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WD_TB_1_MS",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWD_WINDOW_40MS",
+      "value": "((uint8)0x07U)",
+      "isFunctionLike": false,
+      "comment": "function watch dog configuration",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWD_WINDOW_60MS",
+      "value": "((uint8)0x0BU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWD_WINDOW_80MS",
+      "value": "((uint8)0x0FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWD_WINDOW_160MS",
+      "value": "((uint8)0x1FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_EMC_FRE_NO_CHANGE",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": "frequency change",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_EMC_FRE_1_PERCENT",
+      "value": "((uint8)0x2BU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_EMC_FRE_2_PERCENT",
+      "value": "((uint8)0x55U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_EMC_FRE_3_PERCENT",
+      "value": "((uint8)0x80U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_EMC_FRE_4_PERCENT",
+      "value": "((uint8)0xAAU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_EMC_FRE_5_PERCENT",
+      "value": "((uint8)0xD5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_EMC_FRE_6_PERCENT",
+      "value": "((uint8)0xFFU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWD_SPI",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": "wdg mode",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWD_WWD_SPI",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_WDI",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_SPI",
+      "value": "((uint8)0x03U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWD_SPI_WWD_WDI",
+      "value": "((uint8)0x04U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_INIT_STATE",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": "Dev State",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_NORMAL_STATE",
+      "value": "((uint8)0x02U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_STANDBY_STATE",
+      "value": "((uint8)0x03U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PORST_STATE",
+      "value": "((uint8)0x04U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WAKE_STATE",
+      "value": "((uint8)0x05U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_NO_ERROR",
+      "value": "((uint32)0x00000000U)",
+      "isFunctionLike": false,
+      "comment": "err trace",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SPI_ERR",
+      "value": "((uint32)0x00000001U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_POWN_OFF_ERR",
+      "value": "((uint32)0x00000002U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_INIT_ERR",
+      "value": "((uint32)0x00000004U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SYSTEM_ERR",
+      "value": "((uint32)0x00000008U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WAKE_UP_SOURCE_ERR",
+      "value": "((uint32)0x00000010U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PROTECT_REG_ERR",
+      "value": "((uint32)0x00000020U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PORST_FAIL_ERROR",
+      "value": "((uint32)0x00000040U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SPI_FAULT",
+      "value": "((uint8)0U)",
+      "isFunctionLike": false,
+      "comment": "dem report",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_POWER_OFF_FAULT",
+      "value": "((uint8)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REINIT_FAULT",
+      "value": "((uint8)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SYSTEM_FAULT",
+      "value": "((uint8)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WAKE_UP_SOURCE_FAULT",
+      "value": "((uint8)4U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PROTECT_REG_FAULT",
+      "value": "((uint8)5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PORST_MODE_FAULT",
+      "value": "((uint8)6U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_CHIP_FAULT",
+      "value": "((uint16)0U)",
+      "isFunctionLike": false,
+      "comment": "Fault signal ID",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_TRACKER2_FAULT",
+      "value": "((uint16)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_TRACKER1_FAULT",
+      "value": "((uint16)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_VREF_FAULT",
+      "value": "((uint16)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_COM_FAULT",
+      "value": "((uint16)4U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_VCORE_FAULT",
+      "value": "((uint16)5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_UC_FAULT",
+      "value": "((uint16)6U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_STANDBY_FAULT",
+      "value": "((uint16)7U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PREG_FAULT",
+      "value": "((uint16)8U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SPILOGICAL_FAULT",
+      "value": "((uint16)9U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FAULT_SIGNAL_NUMS",
+      "value": "((uint16)10U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PREPARERUN_STATE",
+      "value": "((uint8)1U)",
+      "isFunctionLike": false,
+      "comment": "task id",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WAIT_STATE",
+      "value": "((uint8)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_RUN_STATE",
+      "value": "((uint8)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_ERROR_STATE",
+      "value": "((uint8)4U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_INITIAL_TASK",
+      "value": "((uint8)5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REGISTER_OFFSET_0",
+      "value": "((uint8)0U)",
+      "isFunctionLike": false,
+      "comment": "offset",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REGISTER_OFFSET_1",
+      "value": "((uint8)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REGISTER_OFFSET_2",
+      "value": "((uint8)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REGISTER_OFFSET_3",
+      "value": "((uint8)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REGISTER_OFFSET_4",
+      "value": "((uint8)4U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REGISTER_OFFSET_5",
+      "value": "((uint8)5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REGISTER_OFFSET_6",
+      "value": "((uint8)6U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REGISTER_OFFSET_7",
+      "value": "((uint8)7U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FWD_RESET_ACTION",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": "FWD Trigger reset",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_RESET_ACTION",
+      "value": "((uint8)0x01U)",
+      "isFunctionLike": false,
+      "comment": "WWD Trigger reset",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_SPI_BUFFER_LENGTH",
+      "value": "((uint8)32U)",
+      "isFunctionLike": false,
+      "comment": "SPI buffer max",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_USED_FOR_BOOT",
+      "value": "(0U)",
+      "isFunctionLike": false,
+      "comment": "driver for boot",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_USED_FOR_APP",
+      "value": "(1U)",
+      "isFunctionLike": false,
+      "comment": "driver for APP",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_INIT_REG_NUM",
+      "value": "((uint8)17U)",
+      "isFunctionLike": false,
+      "comment": "initialize register index",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVCFG0_INDEX",
+      "value": "((uint8)0U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVCFG2_INDEX",
+      "value": "((uint8)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SYSPCFG0_INDEX",
+      "value": "((uint8)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SYSPCFG1_INDEX",
+      "value": "((uint8)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WDCFG0_INDEX",
+      "value": "((uint8)4U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WDCFG1_INDEX",
+      "value": "((uint8)5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_FWDCFG_INDEX",
+      "value": "((uint8)6U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WWDCFG0_INDEX",
+      "value": "((uint8)7U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WWDCFG1_INDEX",
+      "value": "((uint8)8U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVCTRL_INDEX",
+      "value": "((uint8)9U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVCTRLN_INDEX",
+      "value": "((uint8)10U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_BCK_FREQ_CHANGE_INDEX",
+      "value": "((uint8)11U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_BCK_FRE_SPREAD_INDEX",
+      "value": "((uint8)12U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_BCK_MAIN_CTRL_INDEX",
+      "value": "((uint8)13U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WKTIMCFG0_INDEX",
+      "value": "((uint8)14U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WKTIMCFG1_INDEX",
+      "value": "((uint8)15U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WKTIMCFG2_INDEX",
+      "value": "((uint8)16U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_STATUS_REG_NUM",
+      "value": "((uint8)14U)",
+      "isFunctionLike": false,
+      "comment": "status register index",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_VMONSTAT_INDEX",
+      "value": "((uint8)0U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_DEVSTAT_INDEX",
+      "value": "((uint8)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_PROTSTAT_INDEX",
+      "value": "((uint8)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WWDSTAT_INDEX",
+      "value": "((uint8)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_FWDSTAT0_INDEX",
+      "value": "((uint8)4U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_FWDSTAT1_INDEX",
+      "value": "((uint8)5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RSYSPCFG0_INDEX",
+      "value": "((uint8)6U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RSYSPCFG1_INDEX",
+      "value": "((uint8)7U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RWDCFG0_INDEX",
+      "value": "((uint8)8U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RWDCFG1_INDEX",
+      "value": "((uint8)9U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RFWDCFG_INDEX",
+      "value": "((uint8)10U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RWWDCFG0_INDEX",
+      "value": "((uint8)11U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_RWWDCFG1_INDEX",
+      "value": "((uint8)12U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WWDSCMD_INDEX",
+      "value": "((uint8)13U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FLAG_REG_NUM",
+      "value": "((uint8)12U)",
+      "isFunctionLike": false,
+      "comment": "flag register index",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_INITERR_INDEX",
+      "value": "((uint8)0U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_IF_INDEX",
+      "value": "((uint8)1U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SYSSF_INDEX",
+      "value": "((uint8)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_WKSF_INDEX",
+      "value": "((uint8)3U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SPISF_INDEX",
+      "value": "((uint8)4U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_SYSFAIL_INDEX",
+      "value": "((uint8)5U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_MONSF0_INDEX",
+      "value": "((uint8)6U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_MONSF1_INDEX",
+      "value": "((uint8)7U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_MONSF2_INDEX",
+      "value": "((uint8)8U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_MONSF3_INDEX",
+      "value": "((uint8)9U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_OTFAIL_INDEX",
+      "value": "((uint8)10U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_REG_OTWRNSF_INDEX",
+      "value": "((uint8)11U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_FLAG_RECOVER_NUM",
+      "value": "((uint8)8U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_PROTECT_REG_NUM",
+      "value": "((uint8)7U)",
+      "isFunctionLike": false,
+      "comment": "protect register confirm",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_STU_REG_OFFSET",
+      "value": "((uint8)6U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_INIT_REG_OFFSET",
+      "value": "((uint8)2U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_INIT_WDCFG0",
+      "value": "((uint8)0xF7U)",
+      "isFunctionLike": false,
+      "comment": "wdg parameter cfg for init phase",
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_INIT_WDCFG1",
+      "value": "((uint8)0x0FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_INIT_FWDCFG",
+      "value": "((uint8)0x1FU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_ENABLE",
+      "value": "((uint8)0x1AU)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_OW_TIME",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    },
+    {
+      "name": "GP_TLF35584_WWD_CW_TIME",
+      "value": "((uint8)0x00U)",
+      "isFunctionLike": false,
+      "comment": null,
+      "file": "Gp_TLF35584_Types.h",
+      "category": "constant"
+    }
+  ]
 }

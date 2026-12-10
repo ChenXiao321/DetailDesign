@@ -14,14 +14,14 @@ const fn = (name) => ({
   id: `M::${name}`, name, signature: `void ${name}(void)`, returnType: 'void',
   parameters: [], isStatic: false, file: 'm.c', lineStart: 1, lineEnd: 10,
   comment: null, calls: [], calledBy: [], globalsAccessed: [], conditionalFlags: [],
-  bodyText: 'x', bodyHash: `b_${name}`, sigHash: `s_${name}`, polarion: marker('5.2.3.2'),
+  bodyText: 'x', bodyHash: `b_${name}`, sigHash: `s_${name}`, polarion: marker('5.2.4.2'),
 });
 const vr = (name, isStatic) => ({
   id: `V::${name}`, name, type: 'uint8', isStatic, isConst: false, isVolatile: false,
-  file: 'm.c', line: 1, comment: null, conditionalFlags: [], polarion: marker(isStatic ? '5.2.4.1' : '5.2.3.1'),
+  file: 'm.c', line: 1, comment: null, conditionalFlags: [], polarion: marker(isStatic ? '5.2.5.1' : '5.2.4.1'),
 });
 const typ = (name, kind, relatedDefines) => ({
-  id: `T::${name}`, name, kind, file: 't.h', polarion: marker('5.2.1.2'),
+  id: `T::${name}`, name, kind, file: 't.h', polarion: marker('5.2.2.2'),
   ...(relatedDefines ? { relatedDefines } : {}),
 });
 const ext = (name, chapter, group) => ({
@@ -59,7 +59,7 @@ const model = (over = {}) => ({
       typ('EnType', 'typedef', [{ name: 'E_A', value: '0', comment: null }]),
       typ('BaseType', 'typedef'),
     ],
-    calledExternalFunctions: [ext('GrpFn', '5.2.2.2')],
+    calledExternalFunctions: [ext('GrpFn', '5.2.3.2')],
     calloutFunctions: [ext('CalloutX', '6.2')],
     generalConfigMacros: [cfg('CFG_A')],
   });

@@ -50,7 +50,7 @@ export interface ModuleDiff {
   types: NameChanges;
   externals: NameChanges;
   configs: NameChanges;
-  /** 变量（5.2.3.1 对外 GV + 5.2.4.1 内部 LV 合并比对，2026-10-16 纳入比对面） */
+  /** 变量（5.2.4.1 对外 GV + 5.2.5.1 内部 LV 合并比对，2026-10-16 纳入比对面） */
   variables: NameChanges;
   /** 函数级变更 → 动态设计（状态机+序列图）整节失效 */
   dynamicInvalidated: boolean;
@@ -130,7 +130,7 @@ const cfgKey = (c: ConfigMacro): string =>
   });
 // 变量语义键：类型+限定符。注释/file/conditionalFlags 不算变更（与 typeKey 同口径；
 // 注释剥离原则——旧产物注释可能被富化过）。
-// 已知盲区（与函数一致）：变量在 5.2.3.1/5.2.4.1 之间移动但语义未变时不报（键不含章节归属）
+// 已知盲区（与函数一致）：变量在 5.2.4.1/5.2.5.1 之间移动但语义未变时不报（键不含章节归属）
 const varKey = (v: VariableUnit): string =>
   stable({ type: v.type, isStatic: v.isStatic, isConst: v.isConst, isVolatile: v.isVolatile });
 
@@ -452,7 +452,7 @@ export function buildPolarionSync(diff: ModuleDiff, oldDesign: ModuleModel, newM
   const newProvided = new Set(newModel.providedFunctions.map(f => f.name));
   const oldProvided = new Set(oldDesign.providedFunctions.map(f => f.name));
   const fnChapter = (name: string, isOld: boolean): string =>
-    (isOld ? oldProvided : newProvided).has(name) ? '5.2.3.2' : '5.2.4.2';
+    (isOld ? oldProvided : newProvided).has(name) ? '5.2.4.2' : '5.2.5.2';
   const oldFnSig = new Map([...oldDesign.providedFunctions, ...oldDesign.internalFunctions].map(f => [f.name, f.sigHash]));
   const newFnSig = new Map([...newModel.providedFunctions, ...newModel.internalFunctions].map(f => [f.name, f.sigHash]));
   const fnPair = pairRenames(diff.functions.removed, diff.functions.added,
@@ -550,7 +550,7 @@ export function buildPolarionSync(diff: ModuleDiff, oldDesign: ModuleModel, newM
       });
     }
   };
-  misc<TypeUnit>('type', () => '5.2.1.2', diff.types,
+  misc<TypeUnit>('type', () => '5.2.2.2', diff.types,
     (list, name) => idxPath(list, '$.types', name), oldDesign.types, newModel.types,
     (name, isOld) => typeWiType((isOld ? oldDesign.types : newModel.types).find(x => x.name === name)),
     typeDescriptionChanged);
@@ -572,12 +572,12 @@ export function buildPolarionSync(diff: ModuleDiff, oldDesign: ModuleModel, newM
     () => DESIGN_WITYPE,
     cfgDescriptionChanged);
 
-  // 变量：5.2.3.1 对外变量（GV）/ 5.2.4.1 内部变量（LV），名称相似度配对；验证方法=评审（同 type 口径）
+  // 变量：5.2.4.1 对外变量（GV）/ 5.2.5.1 内部变量（LV），名称相似度配对；验证方法=评审（同 type 口径）
   {
     const oldProvidedVar = new Set(oldDesign.providedVariables.map(v => v.name));
     const newProvidedVar = new Set(newModel.providedVariables.map(v => v.name));
     const varChapter = (name: string, isOld: boolean): string =>
-      (isOld ? oldProvidedVar : newProvidedVar).has(name) ? '5.2.3.1' : '5.2.4.1';
+      (isOld ? oldProvidedVar : newProvidedVar).has(name) ? '5.2.4.1' : '5.2.5.1';
     const oldVars = [...oldDesign.providedVariables, ...oldDesign.internalVariables];
     const newVars = [...newModel.providedVariables, ...newModel.internalVariables];
     const varPath = (m: ModuleModel, name: string): string | undefined =>
@@ -592,7 +592,7 @@ export function buildPolarionSync(diff: ModuleDiff, oldDesign: ModuleModel, newM
 
   // 外部接口：操作按 Polarion 工作项粒度出，与报告/marker 一致——
   // Callout 每条一个工作项（6.2，title=函数名，保留疑似改名配对）；
-  // 其余按组一张表（5.2.2.2，title=「<组名> 接口函数」）：组内条目增删=更新整表（content 给全新成员节点数组）、
+  // 其余按组一张表（5.2.3.2，title=「<组名> 接口函数」）：组内条目增删=更新整表（content 给全新成员节点数组）、
   // 新组=新建、整组移除=删除；组间搬移对源组算删除、目标组算新增。
   {
     // v2 拆分后按数组定基座：Callout → $.calloutFunctions，组表成员 → $.calledExternalFunctions；
@@ -671,9 +671,9 @@ export function buildPolarionSync(diff: ModuleDiff, oldDesign: ModuleModel, newM
       // 组表为聚合工作项（无单节点）：操作级 jsonPath/oldJsonPath 指向其首个成员节点，
       // 成员级明细仍见 members[]（2026-10-19 用户定补齐）
       if (oldMs.length === 0) {
-        operations.push({ action: 'create', kind: 'external', chapter: '5.2.2.2', title, wiType: DESIGN_WITYPE, verifyMethod: VM_TEST, detail: `新建组表工作项（${newMs.length} 个接口）`, jsonPath: extPath(newModel, newMs[0]), content, members });
+        operations.push({ action: 'create', kind: 'external', chapter: '5.2.3.2', title, wiType: DESIGN_WITYPE, verifyMethod: VM_TEST, detail: `新建组表工作项（${newMs.length} 个接口）`, jsonPath: extPath(newModel, newMs[0]), content, members });
       } else if (newMs.length === 0) {
-        operations.push({ action: 'delete', kind: 'external', chapter: '5.2.2.2', title, wiType: DESIGN_WITYPE, verifyMethod: VM_TEST, detail: `整组移除（原 ${oldMs.length} 个接口）：删除该组表工作项`, oldJsonPath: extPath(oldDesign, oldMs[0]), members });
+        operations.push({ action: 'delete', kind: 'external', chapter: '5.2.3.2', title, wiType: DESIGN_WITYPE, verifyMethod: VM_TEST, detail: `整组移除（原 ${oldMs.length} 个接口）：删除该组表工作项`, oldJsonPath: extPath(oldDesign, oldMs[0]), members });
       } else if (added.length + removed.length + changed.length > 0) {
         const parts: string[] = [];
         if (added.length) parts.push(`新增 ${added.join('、')}`);
@@ -681,7 +681,7 @@ export function buildPolarionSync(diff: ModuleDiff, oldDesign: ModuleModel, newM
         if (changed.length) parts.push(`签名变更 ${changed.join('、')}`);
         // 变更成员的旧生成内容有修订痕迹 → 整表重生会覆盖，提示不阻断
         const manualRev = changed.some(n => isManuallyRevised(oldExt.get(n)?.generated));
-        operations.push({ action: 'update', kind: 'external', chapter: '5.2.2.2', title, wiType: DESIGN_WITYPE, verifyMethod: VM_TEST, detail: `组内成员变化（${parts.join('；')}）：更新整表工作项内容` + (manualRev ? MANUAL_REV_HINT : ''), jsonPath: extPath(newModel, newMs[0]), oldJsonPath: extPath(oldDesign, oldMs[0]), content, members, changedFields: polarionChangedFields(
+        operations.push({ action: 'update', kind: 'external', chapter: '5.2.3.2', title, wiType: DESIGN_WITYPE, verifyMethod: VM_TEST, detail: `组内成员变化（${parts.join('；')}）：更新整表工作项内容` + (manualRev ? MANUAL_REV_HINT : ''), jsonPath: extPath(newModel, newMs[0]), oldJsonPath: extPath(oldDesign, oldMs[0]), content, members, changedFields: polarionChangedFields(
           { title, wiType: DESIGN_WITYPE, verifyMethod: VM_TEST },
           { title, wiType: DESIGN_WITYPE, verifyMethod: VM_TEST },
           true,

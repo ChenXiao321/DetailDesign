@@ -63,10 +63,11 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
   <a href="#s3">3 定义和缩写</a>
   <a href="#s4">4 程序系统结构</a>
   <a href="#s51">5.1 功能描述</a>
-  <a href="#s521">5.2.1 数据类型</a>
-  <a href="#s522">5.2.2 调用的外部接口</a>
-  <a href="#s523">5.2.3 提供的外部接口</a>
-  <a href="#s524">5.2.4 内部接口</a>
+  <a href="#s521">5.2.1 宏定义</a>
+  <a href="#s522">5.2.2 数据类型</a>
+  <a href="#s523">5.2.3 调用的外部接口</a>
+  <a href="#s524">5.2.4 提供的外部接口</a>
+  <a href="#s525">5.2.5 内部接口</a>
   <a href="#s53">5.3 动态设计</a>
   <a href="#s6">6 配置说明</a>
   <a href="#s7">7 详细设计规范评估</a>
@@ -84,7 +85,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
 <table class="simple"><tr><th>缩写</th><th>描述</th></tr></table>
 <p class="muted">注：仅列出本模块文档/代码中实际出现的缩写，可按项目需要补充。</p>
 <h3>3.2 定义</h3>
-<table class="simple"><tr><th>名称</th><th>描述</th></tr><tr><td>可重入性</td><td>函数在同时多次调用，例如操作系统在进程调度过程中，或者单片机、处理器等中断的时候会发生重入的现象。（可重入函数可以在任意时刻被打断，稍后再继续运行，不会丢失数据；不可重入函数不能由超过一个任务共享，除非能确保函数的互斥）</td></tr><tr><td>静态全局变量</td><td>static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.4.1 节列出。</td></tr></table>
+<table class="simple"><tr><th>名称</th><th>描述</th></tr><tr><td>可重入性</td><td>函数在同时多次调用，例如操作系统在进程调度过程中，或者单片机、处理器等中断的时候会发生重入的现象。（可重入函数可以在任意时刻被打断，稍后再继续运行，不会丢失数据；不可重入函数不能由超过一个任务共享，除非能确保函数的互斥）</td></tr><tr><td>静态全局变量</td><td>static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.5.1 节列出。</td></tr></table>
 
 <h2 id="s4">4 程序系统结构</h2>
 <h3>4.1 文件说明</h3>
@@ -143,7 +144,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
 <p class="todo">（待生成：模块级功能描述，由 LLM 基于接口与动态设计事实生成）</p>
 
 <h3>功能接口总图 <span class="badge">工作项 · 5.1.1</span></h3>
-<p class="muted">本模块对外提供 8 个接口函数（左侧为调用方），并调用 8 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.2 表。</p>
+<p class="muted">本模块对外提供 8 个接口函数（左侧为调用方），并调用 8 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.3 表。</p>
 <div class="mermaid">flowchart LR
     Caller(["外部调用方&lt;br&gt;（其他 FC / RTE /&lt;br&gt;集成代码）"])
     subgraph MOD["Gp_EcuStpShdn 提供的外部接口&lt;br/&gt;（8 个）"]
@@ -186,7 +187,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
     style MOD fill:#fbfcfd,stroke:#d0d7de,stroke-width:1px</pre></details>
 
 <h3>内部函数调用图（每张图一个工作项）</h3>
-<p class="muted">按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.2 表。</p>
+<p class="muted">按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.3 表。</p>
 <h4>内部函数调用图：Gp_EcuStpShdn_TrapRecov <span class="badge">工作项 · 5.1.2</span></h4>
 <div class="mermaid">flowchart LR
     N0["Gp_EcuStpShdn_TrapRecov"]
@@ -423,40 +424,49 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
     class N_Gp_EcuStpShdn_CalloutInitStageTwoCore0,N_Gp_EcuStpShdn_CalloutInitStageTwoCore1,N_Gp_EcuStpShdn_CalloutInitStageTwoCore2,N_Gp_EcuStpShdn_CalloutInitStageTwoCore3,N_Gp_EcuStpShdn_CalloutInitStageTwoCore4,N_Gp_EcuStpShdn_CalloutInitStageTwoCore5 callout</pre></details>
 
 <h2 id="s52">5.2 接口说明</h2>
-<h3 id="s521">5.2.1 数据类型说明</h3>
-<h3>5.2.1.1 引用的数据类型</h3>
+<h3 id="s521">5.2.1 宏定义</h3>
+<p class="muted">注：本节收罗本模块源码中定义的宏（宏名称/宏值/说明，说明取宏定义行注释）。配置宏不在本节，见第 6 章配置说明；枚举取值宏随类型展示，见 5.2.2.2 数据类型定义。</p>
+<h3>5.2.1.1 常量宏</h3>
+<table class="simple"><tr><th>宏名称</th><th>宏值</th><th>说明</th></tr><tr><td><code>GP_ECUSTPSHDN_NULL_PTR</code></td><td><code>((void *) 0)</code></td><td></td></tr><tr><td><code>GP_ECUSTPSHDN_CORE0_ID</code></td><td><code>((uint32)0U)</code></td><td>core 0 ID</td></tr><tr><td><code>GP_ECUSTPSHDN_CORE1_ID</code></td><td><code>((uint32)1U)</code></td><td>core 1 ID</td></tr><tr><td><code>GP_ECUSTPSHDN_CORE2_ID</code></td><td><code>((uint32)2U)</code></td><td>core 2 ID</td></tr><tr><td><code>GP_ECUSTPSHDN_CORE3_ID</code></td><td><code>((uint32)3U)</code></td><td>core 3 ID</td></tr><tr><td><code>GP_ECUSTPSHDN_CORE4_ID</code></td><td><code>((uint32)4U)</code></td><td>core 4 ID</td></tr><tr><td><code>GP_ECUSTPSHDN_CORE5_ID</code></td><td><code>((uint32)5U)</code></td><td>core 5 ID</td></tr><tr><td><code>GP_ECUSTPSHDN_CORE_NUM</code></td><td><code>(6U)</code></td><td>core number</td></tr><tr><td><code>GP_ECUSTPSHDN_INIT_RSLT_REC_NUM</code></td><td><code>(32U)</code></td><td>initialization result record number</td></tr><tr><td><code>GP_ECUSTPSHDN_MST_TIME_STAMP_PRERUN</code></td><td><code>(0U)</code></td><td>master time stamp of PreRun</td></tr><tr><td><code>GP_ECUSTPSHDN_MST_TIME_STAMP_MST_INIT</code></td><td><code>(1U)</code></td><td>master time stamp of master initialization</td></tr><tr><td><code>GP_ECUSTPSHDN_MST_TIME_STAMP_MST_POST_INIT</code></td><td><code>(2U)</code></td><td>master time stamp of master post initialization</td></tr><tr><td><code>GP_ECUSTPSHDN_MST_TIME_STAMP_LAST_SAT_INIT</code></td><td><code>(3U)</code></td><td>master time stamp of last satellite initialization</td></tr><tr><td><code>GP_ECUSTPSHDN_MST_TIME_STAMP_NUM</code></td><td><code>(4U)</code></td><td>master time stamp number</td></tr></table>
+<h3>5.2.1.2 函数宏</h3>
+<table class="simple"><tr><th>宏名称</th><th>宏值</th><th>说明</th></tr><tr><td><code>GP_ECUSTPSHDN_UNUSED_PARAMETER(VariableName)</code></td><td><code>(void)(VariableName)</code></td><td></td></tr></table>
+<h3>5.2.1.3 关键字定义宏</h3>
+<table class="simple"><tr><th>宏名称</th><th>宏值</th><th>说明</th></tr><tr><td><code>GP_ECUSTPSHDN_STATIC_</code></td><td><code>static</code></td><td></td></tr></table>
+
+<h3 id="s522">5.2.2 数据类型说明</h3>
+<h3>5.2.2.1 引用的数据类型</h3>
 <table class="simple"><tr><th>模块名</th><th>Imported Type</th></tr><tr><td><code>Std_Types</code></td><td><code>Std_ReturnType<br>boolean<br>uint8<br>uint32</code></td></tr></table>
-<h3>5.2.1.2 数据类型定义</h3>
-<h3>Gp_EcuStpShdn_StpStageType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>5.2.2.2 数据类型定义</h3>
+<h3>Gp_EcuStpShdn_StpStageType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_EcuStpShdn_StpStageType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>uint8</code></td></tr><tr><td class="label">Range</td><td colspan="3"><code>0x00 - 0x03</code></td></tr><tr><td class="label" rowspan="4">Constants</td><td><code>GP_ECUSTPSHDN_STPSTAGE_UNDEF</code></td><td><code>((Gp_EcuStpShdn_StpStageType)0x00U)</code></td><td>undefined status</td></tr><tr><td><code>GP_ECUSTPSHDN_STPSTAGE_ONE</code></td><td><code>((Gp_EcuStpShdn_StpStageType)0x01U)</code></td><td>startup stage one</td></tr><tr><td><code>GP_ECUSTPSHDN_STPSTAGE_TWO</code></td><td><code>((Gp_EcuStpShdn_StpStageType)0x02U)</code></td><td>startup stage two</td></tr><tr><td><code>GP_ECUSTPSHDN_STPSTAGE_THREE</code></td><td><code>((Gp_EcuStpShdn_StpStageType)0x03U)</code></td><td>startup stage three</td></tr><tr><td class="label">Description</td><td colspan="3">specifies the barrier status type</td></tr></table>
-<h3>Gp_EcuStpShdn_SelfTestType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_EcuStpShdn_SelfTestType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_EcuStpShdn_SelfTestType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>uint8</code></td></tr><tr><td class="label">Range</td><td colspan="3"><code>0x00 - 0x02</code></td></tr><tr><td class="label" rowspan="3">Constants</td><td><code>GP_ECUSTPSHDN_SELFTEST_UNDEF</code></td><td><code>((Gp_EcuStpShdn_SelfTestType)0x00U)</code></td><td>undefined status</td></tr><tr><td><code>GP_ECUSTPSHDN_SELFTEST_PASS</code></td><td><code>((Gp_EcuStpShdn_SelfTestType)0x01U)</code></td><td>self test pass</td></tr><tr><td><code>GP_ECUSTPSHDN_SELFTEST_FAIL</code></td><td><code>((Gp_EcuStpShdn_SelfTestType)0x02U)</code></td><td>self test fail</td></tr><tr><td class="label">Description</td><td colspan="3">specifies the barrier status type</td></tr></table>
-<h3>Gp_EcuStpShdn_MstLocalImplType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_EcuStpShdn_MstLocalImplType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_EcuStpShdn_MstLocalImplType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="13">Elements</td><td><code>TimeStamp_u32</code></td><td><code>uint32[GP_ECUSTPSHDN_MST_TIME_STAMP_NUM]</code></td><td>master record startup time stamp</td></tr><tr><td><code>McuPreTestRslt_u32</code></td><td><code>uint32</code></td><td>brief of MCU PreRun test result</td></tr><tr><td><code>McuRunTestRslt_u32</code></td><td><code>uint32</code></td><td>brief of MCU Runtime test result</td></tr><tr><td><code>SbcInfo_u32</code></td><td><code>uint32</code></td><td>SBC information of startup</td></tr><tr><td><code>StpStage_t</code></td><td><code>Gp_EcuStpShdn_StpStageType</code></td><td>startup stage</td></tr><tr><td><code>McuSelfTest_t</code></td><td><code>Gp_EcuStpShdn_SelfTestType</code></td><td>MCU self test result</td></tr><tr><td><code>SbcSelfTest_t</code></td><td><code>Gp_EcuStpShdn_SelfTestType</code></td><td>SBC self test result</td></tr><tr><td><code>RstTypePlt_u8</code></td><td><code>uint8</code></td><td>platform reset type</td></tr><tr><td><code>RstTypeMcal_u8</code></td><td><code>uint8</code></td><td>MCAL reset type</td></tr><tr><td><code>RstId_u8</code></td><td><code>uint8</code></td><td>reset ID</td></tr><tr><td><code>RstCoreId_u8</code></td><td><code>uint8</code></td><td>reset core ID</td></tr><tr><td><code>SafeState_b</code></td><td><code>boolean</code></td><td>safe state flag</td></tr><tr><td><code>TryPwrShdn_b</code></td><td><code>boolean</code></td><td>try power shutdown flag</td></tr><tr><td class="label">Description</td><td colspan="3"><span class="todo">（待补充）</span></td></tr></table>
-<h3>Gp_EcuStpShdn_SatLocalImplType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_EcuStpShdn_SatLocalImplType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_EcuStpShdn_SatLocalImplType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="3">Elements</td><td><code>TimeStamp_u32</code></td><td><code>uint32</code></td><td>satellite record time stamp</td></tr><tr><td><code>InitRsltAllBits_u32</code></td><td><code>uint32</code></td><td>initialization result all bits</td></tr><tr><td><code>InitCheckRslt_t</code></td><td><code>Std_ReturnType[GP_ECUSTPSHDN_INIT_RSLT_REC_NUM]</code></td><td>initialization check result</td></tr><tr><td class="label">Description</td><td colspan="3"><span class="todo">（待补充）</span></td></tr></table>
-<h3>Gp_EcuStpShdn_SatRunTimeType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_EcuStpShdn_SatRunTimeType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_EcuStpShdn_SatRunTimeType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="2">Elements</td><td><code>Impl_ptst</code></td><td><code>volatile Gp_EcuStpShdn_SatLocalImplType *</code></td><td></td></tr><tr><td><code>StpStageTwo_pf</code></td><td><code>void (*)(volatile Gp_EcuStpShdn_SatLocalImplType* Impl_ptst)</code></td><td></td></tr><tr><td class="label">Description</td><td colspan="3"><span class="todo">（待补充）</span></td></tr></table>
 
-<h3 id="s522">5.2.2 调用的外部接口</h3>
-<h3>5.2.2.1 全局变量</h3>
+<h3 id="s523">5.2.3 调用的外部接口</h3>
+<h3>5.2.3.1 全局变量</h3>
 <p class="muted">注：本模块未引用外部模块的全局变量，跨模块数据交互均通过函数接口完成。</p>
-<h3>5.2.2.2 接口函数</h3>
+<h3>5.2.3.2 接口函数</h3>
 <p class="muted">注：Callout 函数（25 个）属于本模块配置代码（ConfTemplate），由集成方实现，不属于外部接口，未列入本节；其作为功能配置点见 6.2.3 Callout function，声明见 4.1 文件说明，调用关系见各接口函数卡片的「调用」行。</p>
 <h3>Gp_RstM <span class="badge">4 个接口</span></h3>
 <table class="simple"><tr><th>接口</th><th>说明</th><th>模块内调用者</th></tr><tr><td><code>Gp_RstM_GetLastRstTypeInfo</code></td><td></td><td class="muted small">Gp_EcuStpShdn_Startup</td></tr><tr><td><code>Gp_RstM_Init</code></td><td></td><td class="muted small">Gp_EcuStpShdn_Startup</td></tr><tr><td><code>Gp_RstM_InitOne</code></td><td></td><td class="muted small">Gp_EcuStpShdn_Startup</td></tr><tr><td><code>Gp_RstM_InitTwo</code></td><td></td><td class="muted small">Gp_EcuStpShdn_Startup</td></tr></table>
 <h3>Gp_TstApp <span class="badge">4 个接口</span></h3>
 <table class="simple"><tr><th>接口</th><th>说明</th><th>模块内调用者</th></tr><tr><td><code>Gp_TstApp_PreRunInit</code></td><td></td><td class="muted small">Gp_EcuStpShdn_Startup</td></tr><tr><td><code>Gp_TstApp_PreRunPhase</code></td><td></td><td class="muted small">Gp_EcuStpShdn_Startup</td></tr><tr><td><code>Gp_TstApp_RunTimePhase</code></td><td></td><td class="muted small">Gp_EcuStpShdn_Mainfunction</td></tr><tr><td><code>Gp_TstApp_SwitchToRunPhase</code></td><td></td><td class="muted small">Gp_EcuStpShdn_MstPostInit</td></tr></table>
 
-<h3 id="s523">5.2.3 提供的外部接口</h3>
-<h3>5.2.3.1 全局变量</h3>
+<h3 id="s524">5.2.4 提供的外部接口</h3>
+<h3>5.2.4.1 全局变量</h3>
 <p class="muted">注：本模块未提供外部链接的全局变量（即非 static 的文件作用域变量），模块数据均通过函数接口访问。</p>
-<h3>5.2.3.2 接口函数</h3>
+<h3>5.2.4.2 接口函数</h3>
 
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_SetSafeState">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_SetSafeState</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -484,7 +494,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_SetTryPwrShdn">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_SetTryPwrShdn</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -512,7 +522,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_GetSafeState">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_GetSafeState</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -540,7 +550,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_TrapRecov">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_TrapRecov</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -568,7 +578,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_OsErrRecov">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_OsErrRecov</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -596,7 +606,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_PwrShdnInShdnPhase">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_PwrShdnInShdnPhase</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -626,7 +636,7 @@ this function should be invoke by core0 only.</td></tr>
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_Startup">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_Startup</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -654,7 +664,7 @@ this function should be invoke by core0 only.</td></tr>
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_Mainfunction">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_Mainfunction</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -683,16 +693,16 @@ this function should be invoke by the cores which need perform MCU runtime test.
   </div>
 </div>
 
-<h3 id="s524">5.2.4 内部接口</h3>
-<h3>5.2.4.1 全局变量定义</h3>
+<h3 id="s525">5.2.5 内部接口</h3>
+<h3>5.2.5.1 全局变量定义</h3>
 <p class="muted">注：以下为本模块的静态全局变量/常量（<code>static</code> 声明，内部链接，仅本模块内可见，外部模块不可直接访问）；其中 <code>const</code> 修饰的为只读常量，<code>volatile</code> 修饰的为易变变量。</p>
 <table class="simple"><tr><th>变量名</th><th>数据类型</th><th>说明</th><th>备注</th></tr><tr><td><code>Gp_EcuStpShdn_bufMstLocalImpl_ltst</code><span class="badge">volatile</span></td><td><code>static volatile Gp_EcuStpShdn_MstLocalImplType</code></td><td>master local implement runtime buffer</td><td></td></tr><tr><td><code>Gp_EcuStpShdn_bufSatLocalImplCore0_ltst</code><span class="badge">volatile</span></td><td><code>static volatile Gp_EcuStpShdn_SatLocalImplType</code></td><td>satellite local implement runtime buffer core0</td><td></td></tr><tr><td><code>Gp_EcuStpShdn_bufSatLocalImplCore1_ltst</code><span class="badge">volatile</span></td><td><code>static volatile Gp_EcuStpShdn_SatLocalImplType</code></td><td>satellite local implement runtime buffer core1</td><td class="muted small">条件: <code>GP_ECUSTPSHDN_ACTIVE_CORE_NUM</code></td></tr><tr><td><code>Gp_EcuStpShdn_bufSatLocalImplCore2_ltst</code><span class="badge">volatile</span></td><td><code>static volatile Gp_EcuStpShdn_SatLocalImplType</code></td><td>satellite local implement runtime buffer core2</td><td class="muted small">条件: <code>GP_ECUSTPSHDN_ACTIVE_CORE_NUM</code></td></tr><tr><td><code>Gp_EcuStpShdn_bufSatLocalImplCore3_ltst</code><span class="badge">volatile</span></td><td><code>static volatile Gp_EcuStpShdn_SatLocalImplType</code></td><td>satellite local implement runtime buffer core3</td><td class="muted small">条件: <code>GP_ECUSTPSHDN_ACTIVE_CORE_NUM</code></td></tr><tr><td><code>Gp_EcuStpShdn_bufSatLocalImplCore4_ltst</code><span class="badge">volatile</span></td><td><code>static volatile Gp_EcuStpShdn_SatLocalImplType</code></td><td>satellite local implement runtime buffer core4</td><td class="muted small">条件: <code>GP_ECUSTPSHDN_ACTIVE_CORE_NUM</code></td></tr><tr><td><code>Gp_EcuStpShdn_bufSatLocalImplCore5_ltst</code><span class="badge">volatile</span></td><td><code>static volatile Gp_EcuStpShdn_SatLocalImplType</code></td><td>satellite local implement runtime buffer core5</td><td class="muted small">条件: <code>GP_ECUSTPSHDN_ACTIVE_CORE_NUM</code></td></tr><tr><td><code>Gp_EcuStpShdn_rtSatCont_lcatst</code><span class="badge">const</span></td><td><code>static const Gp_EcuStpShdn_SatRunTimeType</code></td><td>FC runtime buffer address container for satellite local implement variables</td><td></td></tr></table>
-<h3>5.2.4.2 内部函数说明</h3>
+<h3>5.2.5.2 内部函数说明</h3>
 
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_CheckInitRslt">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_CheckInitRslt</span>
-    <span class="wi-tag">工作项 · 5.2.4.2</span>
+    <span class="wi-tag">工作项 · 5.2.5.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -720,7 +730,7 @@ this function should be invoke by the cores which need perform MCU runtime test.
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_MstProcMcuPreRunTest">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_MstProcMcuPreRunTest</span>
-    <span class="wi-tag">工作项 · 5.2.4.2</span>
+    <span class="wi-tag">工作项 · 5.2.5.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -748,7 +758,7 @@ this function should be invoke by the cores which need perform MCU runtime test.
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_MstPostInit">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_MstPostInit</span>
-    <span class="wi-tag">工作项 · 5.2.4.2</span>
+    <span class="wi-tag">工作项 · 5.2.5.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -776,7 +786,7 @@ this function should be invoke by the cores which need perform MCU runtime test.
 <div class="workitem" id="Gp_EcuStpShdn::Gp_EcuStpShdn_GetLastSatTimeStamp">
   <div class="wi-header">
     <span class="wi-title">Gp_EcuStpShdn_GetLastSatTimeStamp</span>
-    <span class="wi-tag">工作项 · 5.2.4.2</span>
+    <span class="wi-tag">工作项 · 5.2.5.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -1342,7 +1352,7 @@ this function should be invoke by the cores which need perform MCU runtime test.
 <p class="muted">注：以下宏为固定别名（实现重定义，无可选值，不属于配置项）：<code>GP_ECUSTPSHDN_NOP() → MCAL_NOP()</code></p>
 
 <h2 id="s7">7 详细设计规范评估</h2>
-<table class="simple"><tr><th>维度</th><th>序号</th><th>评估内容</th><th>是否评估</th><th>分析结果（事实依据自动生成，结论人工确认）</th></tr><tr><td rowspan="4"><b>互操作性/交互</b></td><td>1</td><td>对软件单元的接口一致性进行分析</td><td>是</td><td>本模块提供 8 个接口函数（5.2.3.2），调用外部接口 33 个（Callout、Gp_RstM、Gp_TstApp），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。<span class="todo">结论待人工确认</span></td></tr><tr><td>2</td><td>软件单元对全局变量引用的正确性</td><td>是</td><td>模块内静态全局变量 8 个（5.2.4.1），外部链接全局变量 0 个（5.2.3.1）；各函数的全局变量访问已在函数卡片逐条列出。<span class="todo">结论待人工确认</span></td></tr><tr><td>3</td><td>对涉及通讯协议的软件单元分析协议的一致性</td><td>是</td><td>静态分析未探测到通讯协议相关接口（Spi/Can/Lin/Eth/Com/PduR 等）调用，本模块不涉及通讯协议。<span class="muted">（自动判定，如有遗漏请人工更正）</span></td></tr><tr><td>4</td><td>分析软件单元是否能够体现动态行为和交互</td><td>是</td><td>5.3 动态设计（状态机/序列图）尚未生成；5.1 已提供功能接口总图与内部函数调用图。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="2"><b>关键性</b></td><td>5</td><td>分析与其他单元/组件的依赖关系</td><td>是</td><td>外部依赖模块：Gp_RstM、Gp_TstApp（接口明细见 5.2.2）；Callout 函数 25 个由集成方在配置代码中实现（见 6.2）。<span class="todo">结论待人工确认</span></td></tr><tr><td>6</td><td>其他关键性的分析维度(如任务、算法等)</td><td>是</td><td>条件编译配置项 3 个（<code>GP_ECUSTPSHDN_ACTIVE_CORE_NUM</code>、<code>GP_ECUSTPSHDN_SAFETY_ENABLE</code>、<code>GP_ECUSTPSHDN_SAFETY_ACTION_ENABLE</code>）直接裁剪参与编译的函数/变量（影响范围见第 6 章）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>技术复杂性</b></td><td>7</td><td>分析详细设计单元的复杂度（模型复杂度、圈复杂度）</td><td>是</td><td>已静态计算全部 12 个函数的圈复杂度（明细见下表）：最大 13，超过 10 的函数 1 个（<code>Gp_EcuStpShdn_Startup</code>）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>可实现性</b></td><td>8</td><td>从时间周期、实现条件（人员、设备等）下分析相应功能的实现能力，分析出风险、并制定处理措施</td><td>是</td><td>（项目管理层面的评估，无代码事实可自动提取）<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="2"><b>可测试性</b></td><td>9</td><td>分析软件单元的可控性（是否存在死循环、复杂度过高的情况）</td><td>是</td><td>死循环（while(1)/for(;;)）探测：未发现；圈复杂度最大 13，1 个函数超过 10。<span class="todo">结论待人工确认</span></td></tr><tr><td>10</td><td>分析单元输入、输出的可观测性</td><td>是</td><td>全部 12 个函数的输入/输出参数与返回值已在 5.2.3.2 / 5.2.4.2 函数卡片中逐项列出（含取值范围说明）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>可复用性</b></td><td>11</td><td>分析详细设计单元是否能够被本系统或其他系统使用的可能性</td><td>是</td><td>本模块含 25 个 Callout 项目适配点与 3 个配置宏，平台化/复用策略需人工评估。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="3"><b>安全性</b></td><td>12</td><td>分析软件设计单元是否是功能安全输出</td><td>是</td><td>探测到安全相关标识符：<code>Gp_EcuStpShdn_SetSafeState</code>、<code>Gp_EcuStpShdn_GetSafeState</code>、<code>GP_ECUSTPSHDN_SAFETY_ENABLE</code>、<code>GP_ECUSTPSHDN_SAFETY_ACTION_ENABLE</code>；是否构成功能安全输出需人工判定。<span class="todo">结论待人工确认</span></td></tr><tr><td>13</td><td>分析违反功能安全目标的风险可控性</td><td>是</td><td>（需结合系统级安全分析人工评估）<span class="todo">结论待人工确认</span></td></tr><tr><td>14</td><td>分析是否违背功能安全</td><td>是</td><td>（需结合系统级安全分析人工评估）<span class="todo">结论待人工确认</span></td></tr></table>
+<table class="simple"><tr><th>维度</th><th>序号</th><th>评估内容</th><th>是否评估</th><th>分析结果（事实依据自动生成，结论人工确认）</th></tr><tr><td rowspan="4"><b>互操作性/交互</b></td><td>1</td><td>对软件单元的接口一致性进行分析</td><td>是</td><td>本模块提供 8 个接口函数（5.2.4.2），调用外部接口 33 个（Callout、Gp_RstM、Gp_TstApp），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。<span class="todo">结论待人工确认</span></td></tr><tr><td>2</td><td>软件单元对全局变量引用的正确性</td><td>是</td><td>模块内静态全局变量 8 个（5.2.5.1），外部链接全局变量 0 个（5.2.4.1）；各函数的全局变量访问已在函数卡片逐条列出。<span class="todo">结论待人工确认</span></td></tr><tr><td>3</td><td>对涉及通讯协议的软件单元分析协议的一致性</td><td>是</td><td>静态分析未探测到通讯协议相关接口（Spi/Can/Lin/Eth/Com/PduR 等）调用，本模块不涉及通讯协议。<span class="muted">（自动判定，如有遗漏请人工更正）</span></td></tr><tr><td>4</td><td>分析软件单元是否能够体现动态行为和交互</td><td>是</td><td>5.3 动态设计（状态机/序列图）尚未生成；5.1 已提供功能接口总图与内部函数调用图。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="2"><b>关键性</b></td><td>5</td><td>分析与其他单元/组件的依赖关系</td><td>是</td><td>外部依赖模块：Gp_RstM、Gp_TstApp（接口明细见 5.2.3）；Callout 函数 25 个由集成方在配置代码中实现（见 6.2）。<span class="todo">结论待人工确认</span></td></tr><tr><td>6</td><td>其他关键性的分析维度(如任务、算法等)</td><td>是</td><td>条件编译配置项 3 个（<code>GP_ECUSTPSHDN_ACTIVE_CORE_NUM</code>、<code>GP_ECUSTPSHDN_SAFETY_ENABLE</code>、<code>GP_ECUSTPSHDN_SAFETY_ACTION_ENABLE</code>）直接裁剪参与编译的函数/变量（影响范围见第 6 章）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>技术复杂性</b></td><td>7</td><td>分析详细设计单元的复杂度（模型复杂度、圈复杂度）</td><td>是</td><td>已静态计算全部 12 个函数的圈复杂度（明细见下表）：最大 13，超过 10 的函数 1 个（<code>Gp_EcuStpShdn_Startup</code>）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>可实现性</b></td><td>8</td><td>从时间周期、实现条件（人员、设备等）下分析相应功能的实现能力，分析出风险、并制定处理措施</td><td>是</td><td>（项目管理层面的评估，无代码事实可自动提取）<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="2"><b>可测试性</b></td><td>9</td><td>分析软件单元的可控性（是否存在死循环、复杂度过高的情况）</td><td>是</td><td>死循环（while(1)/for(;;)）探测：未发现；圈复杂度最大 13，1 个函数超过 10。<span class="todo">结论待人工确认</span></td></tr><tr><td>10</td><td>分析单元输入、输出的可观测性</td><td>是</td><td>全部 12 个函数的输入/输出参数与返回值已在 5.2.4.2 / 5.2.5.2 函数卡片中逐项列出（含取值范围说明）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>可复用性</b></td><td>11</td><td>分析详细设计单元是否能够被本系统或其他系统使用的可能性</td><td>是</td><td>本模块含 25 个 Callout 项目适配点与 3 个配置宏，平台化/复用策略需人工评估。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="3"><b>安全性</b></td><td>12</td><td>分析软件设计单元是否是功能安全输出</td><td>是</td><td>探测到安全相关标识符：<code>Gp_EcuStpShdn_SetSafeState</code>、<code>Gp_EcuStpShdn_GetSafeState</code>、<code>GP_ECUSTPSHDN_SAFETY_ENABLE</code>、<code>GP_ECUSTPSHDN_SAFETY_ACTION_ENABLE</code>；是否构成功能安全输出需人工判定。<span class="todo">结论待人工确认</span></td></tr><tr><td>13</td><td>分析违反功能安全目标的风险可控性</td><td>是</td><td>（需结合系统级安全分析人工评估）<span class="todo">结论待人工确认</span></td></tr><tr><td>14</td><td>分析是否违背功能安全</td><td>是</td><td>（需结合系统级安全分析人工评估）<span class="todo">结论待人工确认</span></td></tr></table>
 <h3>圈复杂度明细（序号 7 事实依据，静态计算）</h3>
 <p class="muted">判定节点计数法：1 + if / for / while / case / &amp;&amp; / || / ?: 数量。阈值 10 为常见评审参考值，最终以项目规范为准。</p>
 <table class="simple"><tr><th>函数</th><th>圈复杂度</th><th>死循环</th><th>参考评估</th></tr><tr><td><code>Gp_EcuStpShdn_Startup</code></td><td>13</td><td></td><td><span class="todo">超过 10，需人工评审</span></td></tr><tr><td><code>Gp_EcuStpShdn_Mainfunction</code></td><td>7</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_MstPostInit</code></td><td>4</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_CheckInitRslt</code></td><td>3</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_GetLastSatTimeStamp</code></td><td>3</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_MstProcMcuPreRunTest</code></td><td>2</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_SetSafeState</code></td><td>1</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_SetTryPwrShdn</code></td><td>1</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_GetSafeState</code></td><td>1</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_TrapRecov</code></td><td>1</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_OsErrRecov</code></td><td>1</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_EcuStpShdn_PwrShdnInShdnPhase</code></td><td>1</td><td></td><td><span class="muted">≤10</span></td></tr></table>

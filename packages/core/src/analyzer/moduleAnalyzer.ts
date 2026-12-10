@@ -4,7 +4,7 @@ import { parseCFile, preprocessSource, walkTopLevel, collectBodyRefs, nodeText, 
 import { parseHeaderComment } from '../parser/commentParser.js';
 import type {
   ModuleModel, FunctionUnit, VariableUnit, TypeUnit,
-  ExternalInterface, ConfigMacro, ConfigUsage, HeaderComment, Parameter, PolarionMarker,
+  ExternalInterface, ConfigMacro, ConfigUsage, HeaderComment, MacroDefinition, Parameter, PolarionMarker,
 } from '../model/types.js';
 import { SCHEMA_VERSION } from '../model/types.js';
 import { materializePolarionAttributes } from '../generator/polarionAttributes.js';
@@ -293,6 +293,39 @@ function extractMacros(
   return macros;
 }
 
+/** 5.2.1 宏定义提取（v6，除 config 角色外全部文件）：噪音=include guard（*_H_）/
+ *  MemMap START-STOP 标记 / MEMMAP_ERROR；按用途三类——带参=函数宏（function）；
+ *  取值仅为 static/inline 等关键字组合（剔 __attribute__）=关键字定义宏（keyword）；其余=常量宏（constant）。 */
+const MACRO_NOISE = /_H_$|_(START|STOP)$|_MEMMAP_ERROR$/;
+const MACRO_KEYWORDS = new Set(['static', 'inline', 'register', 'const', 'volatile', 'extern']);
+function extractModuleMacros(
+  pre: PreprocessedSource,
+  filePath: string,
+): MacroDefinition[] {
+  const macros: MacroDefinition[] = [];
+  for (let i = 0; i < pre.originalLines.length; i++) {
+    const line = pre.originalLines[i];
+    const m = line.match(/^\s*#\s*define\s+([A-Za-z_][A-Za-z0-9_]*)(\([^)]*\))?\s*(.*?)\s*$/);
+    if (!m) continue;
+    const [, name, args, rawValue] = m;
+    if (MACRO_NOISE.test(name)) continue;
+    const value = normalizeCode(rawValue.replace(/\/\*.*?\*\//g, ''));
+    const stripped = value.replace(/__attribute__\s*\(\([^)]*\)\)/g, '').trim();
+    const tokens = stripped.length > 0 ? stripped.split(/\s+/) : [];
+    const isKeyword = !args && tokens.length > 0 && tokens.every(t => MACRO_KEYWORDS.has(t));
+    macros.push({
+      name,
+      value,
+      isFunctionLike: !!args,
+      params: args ?? undefined,
+      comment: extractInlineComment(line, pre.originalLines[i - 1]),
+      file: filePath,
+      category: args ? 'function' : isKeyword ? 'keyword' : 'constant',
+    });
+  }
+  return macros;
+}
+
 /** 扫描配置宏在模块内的使用点（基于原始源码行，排除 #define 定义行与 #endif/#else 收尾行） */
 function scanConfigUsages(
   parsed: { input: InputFile; pre: PreprocessedSource }[],
@@ -371,12 +404,15 @@ export async function analyzeModule(files: InputFile[], moduleName?: string): Pr
   const types: TypeUnit[] = [];
   const configMacros: ConfigMacro[] = [];
   const typeDefines: ConfigMacro[] = [];         // Types.h 里的枚举式宏
+  const moduleMacroRaw: MacroDefinition[] = [];  // 5.2.1 候选（config 角色外全部文件，枚举值宏稍后剔除）
 
   for (const { input, role, pre, file } of parsed) {
     // ---------- 宏提取（基于原始源码，与语法树无关） ----------
     if (role === 'config') {
       configMacros.push(...extractMacros(pre, input.path,
         n => !/_H_$/.test(n) && !/_(START|STOP)$/.test(n)));
+    } else {
+      moduleMacroRaw.push(...extractModuleMacros(pre, input.path));
     }
     if (role === 'types') {
       typeDefines.push(...extractMacros(pre, input.path, n => !/_H_$/.test(n)));
@@ -431,7 +467,7 @@ export async function analyzeModule(files: InputFile[], moduleName?: string): Pr
           line: row + 1,
           comment: extractInlineComment(pre.originalLines[row] ?? '', pre.originalLines[row - 1]),
           conditionalFlags: condFlags,
-          polarion: makeMarker('5.2.4.1', 'variable', varName, false),
+          polarion: makeMarker('5.2.5.1', 'variable', varName, false),
         });
         return;
       }
@@ -478,7 +514,7 @@ export async function analyzeModule(files: InputFile[], moduleName?: string): Pr
             pre.originalLines[node.startPosition.row - 1],
           ),
           file: input.path,
-          polarion: makeMarker('5.2.1.2', 'type', name, false),
+          polarion: makeMarker('5.2.2.2', 'type', name, false),
         });
         return;
       }
@@ -496,6 +532,17 @@ export async function analyzeModule(files: InputFile[], moduleName?: string): Pr
       }
     }
     if (best) (best.relatedDefines ??= []).push(define);
+  }
+
+  // ---------- 5.2.1 宏定义收口：按名去重（首现优先，如 LOCAL_INLINE_ 条件编译三分支重定义），
+  // 剔除已挂到类型的枚举值宏（枚举值归 5.2.2.2 类型表，不进 5.2.1） ----------
+  const enumNames = new Set(types.flatMap(t => (t.relatedDefines ?? []).map(d => d.name)));
+  const moduleMacros: MacroDefinition[] = [];
+  const seenMacro = new Set<string>();
+  for (const m of moduleMacroRaw) {
+    if (seenMacro.has(m.name) || enumNames.has(m.name)) continue;
+    seenMacro.add(m.name);
+    moduleMacros.push(m);
   }
 
   // ---------- 交叉引用 ----------
@@ -517,7 +564,7 @@ export async function analyzeModule(files: InputFile[], moduleName?: string): Pr
           group = 'Callout';
         } else if (!proto && /Callout/.test(callee)) {
           // 声明缺失（如改版只改了调用点、声明没同步改名）：按 Callout 命名约定兜底，
-          // 避免掉进前缀归组的 5.2.2.2 组表（Callout 属 6.2 单条工作项）
+          // 避免掉进前缀归组的 5.2.3.2 组表（Callout 属 6.2 单条工作项）
           group = 'Callout';
         } else if (proto) {
           group = proto.file.split(/[\\/]/).pop()!;
@@ -531,10 +578,10 @@ export async function analyzeModule(files: InputFile[], moduleName?: string): Pr
           comment: proto?.comment ?? null,
           commentSource: proto?.comment ? 'header' : undefined,
           calledFrom: [],
-          // Callout 是集成方实现的功能配置点 → 6.2，每个 Callout 一个工作项；其余外部接口 → 5.2.2.2
+          // Callout 是集成方实现的功能配置点 → 6.2，每个 Callout 一个工作项；其余外部接口 → 5.2.3.2
           polarion: group === 'Callout'
             ? makeMarker('6.2', 'function', callee, true)
-            : makeMarker('5.2.2.2', 'table', `${group} 接口函数`, true),
+            : makeMarker('5.2.3.2', 'table', `${group} 接口函数`, true),
         };
         externalMap.set(callee, ext);
       }
@@ -589,11 +636,11 @@ export async function analyzeModule(files: InputFile[], moduleName?: string): Pr
 
   const providedFunctions = definedFunctions
     .filter(f => !f.isStatic)
-    .map(f => toUnit(f, '5.2.3.2', 'function'))
+    .map(f => toUnit(f, '5.2.4.2', 'function'))
     .sort((a, b) => a.lineStart - b.lineStart);
   const internalFunctions = definedFunctions
     .filter(f => f.isStatic)
-    .map(f => toUnit(f, '5.2.4.2', 'function'))
+    .map(f => toUnit(f, '5.2.5.2', 'function'))
     .sort((a, b) => a.lineStart - b.lineStart);
 
   // ---------- 配置宏用法扫描 + 影响范围回填 ----------
@@ -663,7 +710,7 @@ export async function analyzeModule(files: InputFile[], moduleName?: string): Pr
   // 每张图 = 以某对外接口为根的调用树（内部函数逐层展开 + 命中的 Callout）；
   // 被多处调用的节点沿调用路径重复出现（同名副本），换无交叉的树形布局；
   // 递归/循环调用沿路径截断防死循环；配置表函数指针引用的 Callout 不属于任何函数，单独成图；
-  // 无模块内调用的平凡函数不出图；其余跨模块调用（Gp_RstM / Gp_TstApp 等）见总图与 5.2.2
+  // 无模块内调用的平凡函数不出图；其余跨模块调用（Gp_RstM / Gp_TstApp 等）见总图与 5.2.3
   const cgCallouts = [...externalMap.values()]
     .filter(e => e.group === 'Callout')
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -759,13 +806,14 @@ export async function analyzeModule(files: InputFile[], moduleName?: string): Pr
     internalFunctions,
     internalVariables: variables.filter(v => v.isStatic),
     providedVariables: variables.filter(v => !v.isStatic),
-    // v2 起拆分落盘：普通外部接口 → calledExternalFunctions（5.2.2.2，sort(group,name)）；
+    // v2 起拆分落盘：普通外部接口 → calledExternalFunctions（5.2.3.2，sort(group,name)）；
     // Callout → calloutFunctions（6.2，sort(name)，与旧混排中 Callout 组内相对序一致，报告渲染零回归）
     calledExternalFunctions: [...externalMap.values()].filter(e => e.group !== 'Callout')
       .sort((a, b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name)),
     calloutFunctions: [...externalMap.values()].filter(e => e.group === 'Callout')
       .sort((a, b) => a.name.localeCompare(b.name)),
     types,
+    moduleMacros,   // 5.2.1 宏定义（v6；常量/函数/关键字三类，枚举值宏已剔除归 5.2.2.2 类型表）
     // v4 起拆分落盘：配置宏按 kind 分三桶（6.1 通用 / 6.2 功能 / 别名宏），桶内保持提取序
     generalConfigMacros: configMacros.filter(c => c.kind === 'general'),
     functionalConfigMacros: configMacros.filter(c => c.kind === 'functional'),

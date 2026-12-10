@@ -30,7 +30,7 @@ function mkFn(rel, name) {
     isStatic: false, file: rel, lineStart: fnLine(rel, name), lineEnd: fnLine(rel, name) + 5, comment: null,
     calls: [], calledBy: [], globalsAccessed: [], conditionalFlags: [],
     bodyText: body, bodyHash: '', sigHash: '',
-    polarion: { isWorkItem: true, chapter: '5.2.3.2', workItemKind: 'function', title: name, workItemId: null },
+    polarion: { isWorkItem: true, chapter: '5.2.4.2', workItemKind: 'function', title: name, workItemId: null },
   };
 }
 function mkModel(module, fns, types) {

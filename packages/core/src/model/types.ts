@@ -4,7 +4,7 @@
  * 每个节点带 polarion 标识，标明是否应成为 Polarion 工作项
  */
 
-/** 函数头注释块解析结果（对应模板 5.2.3.2 接口函数表格字段） */
+/** 函数头注释块解析结果（对应模板 5.2.4.2 接口函数表格字段） */
 export interface HeaderComment {
   functionName?: string;
   serviceId?: string;
@@ -33,7 +33,7 @@ export interface Parameter {
 /** Polarion 导入标识 */
 export interface PolarionMarker {
   isWorkItem: boolean;          // 是否应生成为独立工作项
-  chapter: string;              // 模板章节号，如 "5.2.3.2"
+  chapter: string;              // 模板章节号，如 "5.2.4.2"
   workItemKind: 'function' | 'variable' | 'type' | 'table' | 'statemachine'
               | 'state' | 'transition' | 'sequence' | 'config' | 'description' | 'diagram';
   title: string;
@@ -142,7 +142,7 @@ export interface TypeUnit {
   relatedDefines?: { name: string; value: string; comment: string | null }[]; // 关联宏（枚举式）
   comment?: string | null;      // 类型上方/行内注释（属性表 Description 用）
   file: string;
-  /** LLM 生成内容（5.2.1.2 描述增强；报告优先于源码注释显示） */
+  /** LLM 生成内容（5.2.2.2 描述增强；报告优先于源码注释显示） */
   generated?: {
     comment: string;                        // 类型整体用途（属性表 Description 行）
     defines?: Record<string, string>;       // 枚举式 typedef 各关联宏说明（常量表说明列，键=宏名）
@@ -154,7 +154,7 @@ export interface TypeUnit {
   polarion: PolarionMarker;
 }
 
-/** 调用的外部接口（5.2.2） */
+/** 调用的外部接口（5.2.3） */
 export interface ExternalInterface {
   name: string;
   signature: string;            // 有声明时（如 Callout），否则仅名字
@@ -195,6 +195,21 @@ export interface ConfigMacro {
   polarion: PolarionMarker;
 }
 
+/** 5.2.1 宏定义条目（2026-12-10 新增）：模块自身的宏（配置宏除外，配置宏归第 6 章）。
+ *  提取范围=除 config 角色外全部源文件的 #define（剔 include guard/MemMap START-STOP/MEMMAP_ERROR 噪音、
+ *  按名去重、剔除已挂到类型的枚举值宏），按用途分三类：
+ *  constant=常量宏（CORE_NUM/NULL_PTR 等值宏）；function=函数宏（带参，如 UNUSED_PARAMETER(x)）；
+ *  keyword=关键字定义宏（取值仅为 static/inline 等关键字组合，如 STATIC_、LOCAL_INLINE_）。 */
+export interface MacroDefinition {
+  name: string;
+  value: string;
+  isFunctionLike: boolean;
+  params?: string;                // 函数宏的括号参数原文（如 "(VariableName)"/"()"），渲染拼在宏名后
+  comment: string | null;         // 行注释（5.2.1 表「说明」列）
+  file: string;
+  category: 'constant' | 'function' | 'keyword';
+}
+
 /** 6 章配置宏明细条目：usageItems=使用方式列表项（最终 HTML <li>）example=配置示例行（原始文本）
  *  tableRow=表行（取值/形式/说明）valueEffect=取值影响（最终 HTML，含推断角标）
  *  affects=影响范围（被条件编译直接作用的函数/变量/类型名，自顶层 ConfigMacro.affects 物化，
@@ -229,8 +244,13 @@ export function listConfigMacros(model: ModuleModel): ConfigMacro[] {
  *  v5 = 1030 document 节 configDetails 拆桶：document.configDetails 单一对象
  *       拆为 configDetailsGeneral（6.1 通用配置明细）/configDetailsFunctional（6.2 功能配置明细）
  *       两个对象（键=宏名），与顶层三桶口径一致；别名宏不上报告章节、本就不在 configDetails 内。
- *       存量 json 由 normalizeModel 就地拆分。 */
-export const SCHEMA_VERSION = 5;
+ *       存量 json 由 normalizeModel 就地拆分。
+ *  v6 = 1210 新增 5.2.1 宏定义节：顶层新增 moduleMacros（模块自身宏，配置宏除外），
+ *       document 节新增 macroSections（三分类小节表行物化）；
+ *       原 5.2.1~5.2.4 顺移为 5.2.2~5.2.5（数据类型 5.2.2/调用的外部接口 5.2.3/
+ *       提供的外部接口 5.2.4/内部接口 5.2.5），存量 json 的 polarion.chapter
+ *       由 normalizeModel 就地改写（形态驱动精确字符串映射）。 */
+export const SCHEMA_VERSION = 6;
 
 /** 报告骨架内容（1/2/3/7/8 章正文与各章引导句，gen 期物化进 design json）；
  *  物化后 report/audit 纯渲染只读 json，不再现读外部缩写表/配置。
@@ -239,7 +259,12 @@ export interface DocumentContent {
   purpose: string;                          // 1 目的（最终文本）
   scope: string;                            // 2 适用范围（最终文本）
   fileTable?: [string, string][];           // 4.1 文件说明表（文件基名, 说明），已按报告顺序排序（0929 起物化；存量物化 json 缺省时渲染期现算补齐）
-  importedTypes?: [string, string[]][];     // 5.2.1.1 引用的数据类型表（模块名, 类型名单），已按报告顺序排序（0929 起物化；缺省时渲染期现算补齐）
+  importedTypes?: [string, string[]][];     // 5.2.2.1 引用的数据类型表（模块名, 类型名单），已按报告顺序排序（0929 起物化；缺省时渲染期现算补齐）
+  macroSections?: {                          // 5.2.1 宏定义三分类小节表行（宏名称/宏值/说明），提取序（v6 起物化；
+    constant: [string, string, string][];    //   缺省时渲染期由顶层 moduleMacros 现算补齐，同实现字节一致）
+    function: [string, string, string][];
+    keyword: [string, string, string][];
+  };
   complexityTable?: [string, number | null, boolean][]; // 7 章圈复杂度明细表（函数名, 圈复杂度[null=未计算], 含死循环），已按复杂度降序（0929 起物化；缺省时渲染期现算补齐）
   configDetailsGeneral?: Record<string, ConfigDetailEntry>;   // 6.1 通用配置宏明细（键=宏名，v5 起物化；缺省时渲染期现算补齐）
   configDetailsFunctional?: Record<string, ConfigDetailEntry>; // 6.2 功能配置宏明细（同上）
@@ -256,9 +281,9 @@ export interface DocumentContent {
   supportNote: string;                      // 8 章表下注释
   /** 各章引导句/说明句（最终文本，键=章节位）：
    *  overview=功能接口总图引导句 callGraph=内部函数调用图引导句 include=4.2 说明段整段（0929 起含引导句，旧物化值仅注部分渲染期补引导句）
-   *  providedVarsEmpty=5.2.3.1 空注 externalVars=5.2.2.1 注 externalFnsCallout=5.2.2.2 Callout 注
-   *  internalVars=5.2.4.1 注 configGeneral=6.1 引导句 configFunctional=6.2 引导句
-   *  calloutCfg=6.2 Callout function 引导句 evalSummaryIntro=7 章总结引导句 */
+   *  providedVarsEmpty=5.2.4.1 空注 externalVars=5.2.3.1 注 externalFnsCallout=5.2.3.2 Callout 注
+   *  internalVars=5.2.5.1 注 configGeneral=6.1 引导句 configFunctional=6.2 引导句
+   *  calloutCfg=6.2 Callout function 引导句 evalSummaryIntro=7 章总结引导句 macroEmpty=5.2.1 无宏注（v6 起） */
   notes: Record<string, string>;
   /** 4.2 包含关系图渲染 PNG（base64，gen --only images 物化；图 mermaid 源码渲染期由 files[].includes 派生） */
   includeGraphPng?: string;
@@ -274,13 +299,14 @@ export interface ModuleModel {
     role: 'source' | 'header' | 'types' | 'config' | 'callout' | 'memmap';
     includes?: string[];        // 该文件 #include 的头文件名（4.2 文件包含关系）
   }[];
-  providedFunctions: FunctionUnit[];    // 5.2.3.2
-  internalFunctions: FunctionUnit[];    // 5.2.4.2
-  internalVariables: VariableUnit[];    // 5.2.4.1
-  providedVariables: VariableUnit[];    // 5.2.3.1
-  calledExternalFunctions: ExternalInterface[]; // 5.2.2.2（v2 起只放普通外部接口，不含 Callout）
+  providedFunctions: FunctionUnit[];    // 5.2.4.2
+  internalFunctions: FunctionUnit[];    // 5.2.5.2
+  internalVariables: VariableUnit[];    // 5.2.5.1
+  providedVariables: VariableUnit[];    // 5.2.4.1
+  calledExternalFunctions: ExternalInterface[]; // 5.2.3.2（v2 起只放普通外部接口，不含 Callout）
   calloutFunctions: ExternalInterface[];        // 6.2 Callout 函数（v2 新增；存量 json 经 normalizeModel 保证在场）
-  types: TypeUnit[];                    // 5.2.1.2
+  types: TypeUnit[];                    // 5.2.2.2
+  moduleMacros?: MacroDefinition[];     // 5.2.1 宏定义（v6 新增；存量 json 经 normalizeModel 保证在场，缺省=空）
   generalConfigMacros: ConfigMacro[];   // 6.1 通用配置（v4 起按 kind 拆桶；存量 json 经 normalizeModel 保证在场）
   functionalConfigMacros: ConfigMacro[];// 6.2 功能配置（同上）
   aliasConfigMacros: ConfigMacro[];     // 实现别名宏（不上报告章节，仅 6.2 末尾 aliasNote 用）

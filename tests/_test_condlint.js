@@ -24,7 +24,7 @@ const mkFn = (overrides) => ({
   isStatic: false, file: 'm.c', lineStart: 1, lineEnd: 9, comment: null,
   calls: [], calledBy: [], globalsAccessed: [], conditionalFlags: [],
   bodyText: 'void F(void){}', bodyHash: '', sigHash: '',
-  polarion: { isWorkItem: true, chapter: '5.2.3.2', workItemKind: 'function', title: 'F', workItemId: null },
+  polarion: { isWorkItem: true, chapter: '5.2.4.2', workItemKind: 'function', title: 'F', workItemId: null },
   ...overrides,
 });
 

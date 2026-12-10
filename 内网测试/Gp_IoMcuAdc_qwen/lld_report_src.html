@@ -63,10 +63,11 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
   <a href="#s3">3 定义和缩写</a>
   <a href="#s4">4 程序系统结构</a>
   <a href="#s51">5.1 功能描述</a>
-  <a href="#s521">5.2.1 数据类型</a>
-  <a href="#s522">5.2.2 调用的外部接口</a>
-  <a href="#s523">5.2.3 提供的外部接口</a>
-  <a href="#s524">5.2.4 内部接口</a>
+  <a href="#s521">5.2.1 宏定义</a>
+  <a href="#s522">5.2.2 数据类型</a>
+  <a href="#s523">5.2.3 调用的外部接口</a>
+  <a href="#s524">5.2.4 提供的外部接口</a>
+  <a href="#s525">5.2.5 内部接口</a>
   <a href="#s53">5.3 动态设计</a>
   <a href="#s6">6 配置说明</a>
   <a href="#s7">7 详细设计规范评估</a>
@@ -84,7 +85,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
 <table class="simple"><tr><th>缩写</th><th>描述</th></tr><tr><td><code>ADC</code></td><td>Analog to Digital Converter 模数转换器</td></tr><tr><td><code>DET</code></td><td>Default Error Tracer 默认错误追踪模块（AUTOSAR）</td></tr><tr><td><code>EcuM</code></td><td>ECU State Manager ECU 状态管理模块</td></tr><tr><td><code>MCAL</code></td><td>Microcontroller Abstraction Layer 微控制器抽象层</td></tr><tr><td><code>MCU</code></td><td>Microcontroller Unit 微控制器</td></tr><tr><td><code>OS</code></td><td>Operating System 操作系统</td></tr></table>
 <p class="muted">注：仅列出本模块文档/代码中实际出现的缩写，可按项目需要补充。</p>
 <h3>3.2 定义</h3>
-<table class="simple"><tr><th>名称</th><th>描述</th></tr><tr><td>Callout</td><td>Callout 函数：由集成方在配置代码中实现，模块通过调用 Callout 适配项目策略</td></tr><tr><td>可重入性</td><td>函数在同时多次调用，例如操作系统在进程调度过程中，或者单片机、处理器等中断的时候会发生重入的现象。（可重入函数可以在任意时刻被打断，稍后再继续运行，不会丢失数据；不可重入函数不能由超过一个任务共享，除非能确保函数的互斥）</td></tr><tr><td>静态全局变量</td><td>static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.4.1 节列出。</td></tr></table>
+<table class="simple"><tr><th>名称</th><th>描述</th></tr><tr><td>Callout</td><td>Callout 函数：由集成方在配置代码中实现，模块通过调用 Callout 适配项目策略</td></tr><tr><td>可重入性</td><td>函数在同时多次调用，例如操作系统在进程调度过程中，或者单片机、处理器等中断的时候会发生重入的现象。（可重入函数可以在任意时刻被打断，稍后再继续运行，不会丢失数据；不可重入函数不能由超过一个任务共享，除非能确保函数的互斥）</td></tr><tr><td>静态全局变量</td><td>static 声明的文件作用域变量（内部链接），仅本模块内可见，外部模块不可直接访问；本报告 5.2.5.1 节列出。</td></tr></table>
 
 <h2 id="s4">4 程序系统结构</h2>
 <h3>4.1 文件说明</h3>
@@ -144,7 +145,7 @@ pre.plantuml { background:#0d1117; color:#c9d1d9; padding:16px; border-radius:8p
 <ul><li>提供 Gp_IoMcuAdc_Init 函数用于执行模块初始化，并维护 GP_IOMCUADC_INITSTU_UNDEF、GP_IOMCUADC_INITSTU_INIT_FAILED 和 GP_IOMCUADC_INITSTU_INITED 三种内部状态。</li><li>提供 Gp_IoMcuAdc_MainFunction 函数作为周期性主函数，执行模块的定期任务。</li><li>提供 Gp_IoMcuAdc_GetAdcSigDiag 函数用于获取 AdcSig 接口的诊断数据。</li><li>提供 Gp_IoMcuAdc_GetAdcSigAdcRaw 函数用于获取 AdcSig 接口的 ADC 原始值。</li><li>通过 GP_IOMCUADC_CORE0_ENABLE 至 GP_IOMCUADC_CORE5_ENABLE 配置项控制不同核心的功能使能，当前仅 CORE0 启用。</li><li>通过 GP_IOMCUADC_DEV_ERROR_DETECT 配置项控制开发错误检测功能的开启，并依赖两个外部模块接口及提供四个 Callout 配置点。</li></ul>
 
 <h3>功能接口总图 <span class="badge">工作项 · 5.1.1</span></h3>
-<p class="muted">本模块对外提供 4 个接口函数（左侧为调用方），并调用 2 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.2 表。</p>
+<p class="muted">本模块对外提供 4 个接口函数（左侧为调用方），并调用 2 个外部接口（右侧按来源模块归组）；箭头方向为调用方向。Callout 函数属本模块配置点，不在本图展示，其调用关系见下方内部函数调用图与 6.2；各接口的模块内调用者见内部函数调用图与 5.2.3 表。</p>
 <div class="mermaid">%%{init: {"flowchart": {"rankSpacing": 10, "nodeSpacing": 16}}}%%
 flowchart LR
     Caller(["外部调用方&lt;br/&gt;（其他 FC / RTE / 集成代码）"])
@@ -185,7 +186,7 @@ flowchart LR
     style MT fill:transparent,stroke:transparent,color:#1f2328</pre></details>
 
 <h3>内部函数调用图（每张图一个工作项）</h3>
-<p class="muted">按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.2 表。</p>
+<p class="muted">按对外接口函数分别绘制其模块内调用树（深蓝=入口函数，灰=内部函数，蓝=被内部调用的对外接口，黄=Callout 函数（配置代码））；同一函数被多处调用时按调用路径重复出现，保证布局无交叉。经配置表函数指针间接引用的 Callout 单独成图。无模块内调用的平凡函数不出图，其余跨模块调用（Gp_RstM / Gp_TstApp 等）见功能接口总图与 5.2.3 表。</p>
 <h4>内部函数调用图：Gp_IoMcuAdc_Init <span class="badge">工作项 · 5.1.2</span></h4>
 <div class="mermaid">flowchart LR
     N0["Gp_IoMcuAdc_Init"]
@@ -342,50 +343,59 @@ flowchart LR
     class N1,N5 callout</pre></details>
 
 <h2 id="s52">5.2 接口说明</h2>
-<h3 id="s521">5.2.1 数据类型说明</h3>
-<h3>5.2.1.1 引用的数据类型</h3>
+<h3 id="s521">5.2.1 宏定义</h3>
+<p class="muted">注：本节收罗本模块源码中定义的宏（宏名称/宏值/说明，说明取宏定义行注释）。配置宏不在本节，见第 6 章配置说明；枚举取值宏随类型展示，见 5.2.2.2 数据类型定义。</p>
+<h3>5.2.1.1 常量宏</h3>
+<table class="simple"><tr><th>宏名称</th><th>宏值</th><th>说明</th></tr><tr><td><code>GP_IOMCUADC_NULL_PTR</code></td><td><code>((void *) 0)</code></td><td></td></tr><tr><td><code>GP_IOMCUADC_CORE0_ID</code></td><td><code>((uint32)0U)</code></td><td>GP_IOMCUADC core ID is used as index of multi-core data definition and should be start from 0</td></tr><tr><td><code>GP_IOMCUADC_CORE1_ID</code></td><td><code>((uint32)1U)</code></td><td></td></tr><tr><td><code>GP_IOMCUADC_CORE2_ID</code></td><td><code>((uint32)2U)</code></td><td></td></tr><tr><td><code>GP_IOMCUADC_CORE3_ID</code></td><td><code>((uint32)3U)</code></td><td></td></tr><tr><td><code>GP_IOMCUADC_CORE4_ID</code></td><td><code>((uint32)4U)</code></td><td></td></tr><tr><td><code>GP_IOMCUADC_CORE5_ID</code></td><td><code>((uint32)5U)</code></td><td></td></tr><tr><td><code>GP_IOMCUADC_CORE_NUM</code></td><td><code>((uint8)6U)</code></td><td>define core number</td></tr><tr><td><code>GP_IOMCUADC_ADCRAW_INVALID</code></td><td><code>((uint16)0xFFFFU)</code></td><td>define for ADC raw invalid value</td></tr><tr><td><code>GP_IOMCUADC_ADCRAW_NEW_DATA_FLAG_POSI_AURIX2G_TRAVEO2G</code></td><td><code>((uint32)0x80000000U)</code></td><td>define for ADC raw new data available flag position(bit31) of AURIX2G and TRAVEO2G</td></tr><tr><td><code>GP_IOMCUADC_ADCRAW_NEW_DATA_FLAG_POSI_STELLARPX</code></td><td><code>((uint32)0x00080000U)</code></td><td>define for ADC raw new data available flag position(bit19) of STELLARPX</td></tr></table>
+<h3>5.2.1.2 函数宏</h3>
+<table class="simple"><tr><th>宏名称</th><th>宏值</th><th>说明</th></tr><tr><td><code>GP_IOMCUADC_UNUSED_PARAMETER(VariableName)</code></td><td><code>(void)(VariableName)</code></td><td></td></tr></table>
+<h3>5.2.1.3 关键字定义宏</h3>
+<table class="simple"><tr><th>宏名称</th><th>宏值</th><th>说明</th></tr><tr><td><code>GP_IOMCUADC_LOCAL_INLINE_</code></td><td><code>static inline</code></td><td></td></tr><tr><td><code>GP_IOMCUADC_STATIC_</code></td><td><code>static</code></td><td></td></tr></table>
+
+<h3 id="s522">5.2.2 数据类型说明</h3>
+<h3>5.2.2.1 引用的数据类型</h3>
 <table class="simple"><tr><th>模块名</th><th>Imported Type</th></tr><tr><td><code>Std_Types</code></td><td><code>Std_ReturnType<br>boolean<br>uint8<br>uint16<br>uint32</code></td></tr></table>
-<h3>5.2.1.2 数据类型定义</h3>
-<h3>Gp_IoMcuAdc_InitStuType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>5.2.2.2 数据类型定义</h3>
+<h3>Gp_IoMcuAdc_InitStuType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_InitStuType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>uint8</code></td></tr><tr><td class="label">Range</td><td colspan="3"><code>0x00 - 0x02</code></td></tr><tr><td class="label" rowspan="3">Constants</td><td><code>GP_IOMCUADC_INITSTU_UNDEF</code></td><td><code>((Gp_IoMcuAdc_InitStuType)0x00U)</code></td><td>表示未定义状态。</td></tr><tr><td><code>GP_IOMCUADC_INITSTU_INIT_FAILED</code></td><td><code>((Gp_IoMcuAdc_InitStuType)0x01U)</code></td><td>表示初始化失败。</td></tr><tr><td><code>GP_IOMCUADC_INITSTU_INITED</code></td><td><code>((Gp_IoMcuAdc_InitStuType)0x02U)</code></td><td>表示已初始化。</td></tr><tr><td class="label">Description</td><td colspan="3">该类型用于指定 Gp_IoMcuAdc 模块的初始化状态。</td></tr></table>
-<h3>Gp_IoMcuAdc_IfIdType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_IfIdType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_IfIdType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>uint8</code></td></tr><tr><td class="label">Range</td><td colspan="3"><code>0x00 - 0x04</code></td></tr><tr><td class="label" rowspan="5">Constants</td><td><code>GP_IOMCUADC_IFID_UNDEF</code></td><td><code>((Gp_IoMcuAdc_IfIdType)0x00U)</code></td><td>未定义的接口 ID。</td></tr><tr><td><code>GP_IOMCUADC_IFID_INIT</code></td><td><code>((Gp_IoMcuAdc_IfIdType)0x01U)</code></td><td>Init 服务的接口 ID。</td></tr><tr><td><code>GP_IOMCUADC_IFID_MAINFUNC</code></td><td><code>((Gp_IoMcuAdc_IfIdType)0x02U)</code></td><td>MainFunction 服务的接口 ID。</td></tr><tr><td><code>GP_IOMCUADC_IFID_GETADCSIGDIAG</code></td><td><code>((Gp_IoMcuAdc_IfIdType)0x03U)</code></td><td>GetAdcSigDiag 服务的接口 ID。</td></tr><tr><td><code>GP_IOMCUADC_IFID_GETADCSIGADCRAW</code></td><td><code>((Gp_IoMcuAdc_IfIdType)0x04U)</code></td><td>GetAdcSigAdcRaw 服务的接口 ID。</td></tr><tr><td class="label">Description</td><td colspan="3">该类型用于指定 Gp_IoMcuAdc 模块的接口 ID，以区分不同的服务调用。</td></tr></table>
-<h3>Gp_IoMcuAdc_ErrStuType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_ErrStuType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_ErrStuType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>uint8</code></td></tr><tr><td class="label">Range</td><td colspan="3"><code>0x00 - 0x04</code></td></tr><tr><td class="label" rowspan="5">Constants</td><td><code>GP_IOMCUADC_ERRSTU_NO_ERR</code></td><td><code>((Gp_IoMcuAdc_ErrStuType)0x00U)</code></td><td>表示无错误。</td></tr><tr><td><code>GP_IOMCUADC_ERRSTU_INIT_FAILED</code></td><td><code>((Gp_IoMcuAdc_ErrStuType)0x01U)</code></td><td>表示初始化失败。</td></tr><tr><td><code>GP_IOMCUADC_ERRSTU_UNINITED</code></td><td><code>((Gp_IoMcuAdc_ErrStuType)0x02U)</code></td><td>表示未初始化。</td></tr><tr><td><code>GP_IOMCUADC_ERRSTU_INVALID_ARG</code></td><td><code>((Gp_IoMcuAdc_ErrStuType)0x03U)</code></td><td>表示参数无效。</td></tr><tr><td><code>GP_IOMCUADC_ERRSTU_SIG_MAP_INCONSISTENT</code></td><td><code>((Gp_IoMcuAdc_ErrStuType)0x04U)</code></td><td>表示信号 ID 不属于当前核心。</td></tr><tr><td class="label">Description</td><td colspan="3">该类型用于指定 Gp_IoMcuAdc 模块的错误状态，基于 uint8 定义。</td></tr></table>
-<h3>Gp_IoMcuAdc_AdcSigErrStuType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_AdcSigErrStuType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_AdcSigErrStuType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>uint8</code></td></tr><tr><td class="label">Range</td><td colspan="3"><code>0x00 - 0x02</code></td></tr><tr><td class="label" rowspan="3">Constants</td><td><code>GP_IOMCUADC_ADCSIGERRSTU_NO_ERR</code></td><td><code>((Gp_IoMcuAdc_AdcSigErrStuType)0x00U)</code></td><td>表示无错误。</td></tr><tr><td><code>GP_IOMCUADC_ADCSIGERRSTU_CALLOUT_GET_DIAG_FAILED</code></td><td><code>((Gp_IoMcuAdc_AdcSigErrStuType)0x01U)</code></td><td>表示调用获取诊断数据失败。</td></tr><tr><td><code>GP_IOMCUADC_ADCSIGERRSTU_CALLOUT_GET_ADCRAW_FAILED</code></td><td><code>((Gp_IoMcuAdc_AdcSigErrStuType)0x02U)</code></td><td>表示调用获取 ADC 原始值失败。</td></tr><tr><td class="label">Description</td><td colspan="3">该类型用于指定 ADC 信号错误状态，每个错误状态占用 1 位。</td></tr></table>
-<h3>Gp_IoMcuAdc_AdcSigType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_AdcSigType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_AdcSigType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="2">Elements</td><td><code>Diag_u32</code></td><td><code>uint32</code></td><td>存储诊断数据。</td></tr><tr><td><code>AdcRaw_u16</code></td><td><code>uint16</code></td><td>存储从 MCU 或外部设备的 ADC 转换器读取的 ADC 原始数据。</td></tr><tr><td class="label">Description</td><td colspan="3">该结构体用于封装 Gp_IoMcuAdc 模块中 ADC 信号的原始数据及对应的诊断信息。</td></tr></table>
-<h3>Gp_IoMcuAdc_AdcSigLocalCfgType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_AdcSigLocalCfgType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_AdcSigLocalCfgType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="7">Elements</td><td><code>ResRegOrBuf_pu32</code></td><td><code>uint32 *</code></td><td>指向结果寄存器或缓冲区的指针。</td></tr><tr><td><code>ResValidReg_pu32</code></td><td><code>uint32 *</code></td><td>指向结果有效性寄存器的指针，仅适用于 AURIX3G 平台。</td></tr><tr><td><code>PollingCntMax_u16</code></td><td><code>uint16</code></td><td>ADC 信号轮询计数最大值，定义为 ADC 信号周期与主函数周期的比值。</td></tr><tr><td><code>DiagCalloutFunc_b</code></td><td><code>boolean</code></td><td>使能或禁用用于特殊处理的诊断数据获取回调函数。</td></tr><tr><td><code>AdcRawCalloutFunc_b</code></td><td><code>boolean</code></td><td>使能或禁用用于特殊处理的 ADC 原始数据获取回调函数。</td></tr><tr><td><code>DirectlyRead_b</code></td><td><code>boolean</code></td><td>使能或禁用直接读取 ADC 原始数据和诊断数据的功能。</td></tr><tr><td><code>AdcRawCheckValidity_b</code></td><td><code>boolean</code></td><td>使能或禁用 ADC 原始数据的有效性检查功能。</td></tr><tr><td class="label">Description</td><td colspan="3">该结构体用于配置 ADC 信号在 Gp_IoMcuAdc 模块中的本地处理参数，包括结果寄存器地址、轮询计数限制以及各类回调函数和直接读取功能的使能状态。</td></tr></table>
-<h3>Gp_IoMcuAdc_AdcSigLocalImplType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_AdcSigLocalImplType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_AdcSigLocalImplType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="2">Elements</td><td><code>PollingCnt_u16</code></td><td><code>uint16</code></td><td>记录 ADC 信号的轮询计数值。</td></tr><tr><td><code>AdcSigErr_t</code></td><td><code>Gp_IoMcuAdc_AdcSigErrStuType</code></td><td>存储 ADC 信号的错误状态信息。</td></tr><tr><td class="label">Description</td><td colspan="3">该结构体用于在 Gp_IoMcuAdc 模块内部存储 ADC 信号相关的本地实现状态，包括轮询计数和错误状态。</td></tr></table>
-<h3>Gp_IoMcuAdc_DevErrorDetectType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_DevErrorDetectType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_DevErrorDetectType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="4">Elements</td><td><code>RunCnt_u32</code></td><td><code>uint32</code></td><td>周期接口的运行计数器。</td></tr><tr><td><code>InitStu_t</code></td><td><code>Gp_IoMcuAdc_InitStuType</code></td><td>初始化状态。</td></tr><tr><td><code>IfId_t</code></td><td><code>Gp_IoMcuAdc_IfIdType</code></td><td>DET 记录错误时的接口 ID。</td></tr><tr><td><code>ErrStu_t</code></td><td><code>Gp_IoMcuAdc_ErrStuType</code></td><td>DET 记录错误时的状态。</td></tr><tr><td class="label">Description</td><td colspan="3">该结构体用于存储 Gp_IoMcuAdc 模块中 DET（开发错误检测）相关的状态信息，包括运行计数、初始化状态、错误接口 ID 及错误状态。</td></tr></table>
-<h3>Gp_IoMcuAdc_CfgType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_CfgType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_CfgType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="4">Elements</td><td><code>AdcSigLocalCfg_cptst</code></td><td><code>const Gp_IoMcuAdc_AdcSigLocalCfgType *</code></td><td>指向 Gp_IoMcuAdc_AdcSigLocalCfgType 类型的常量指针，用于访问 ADC 信号的本地配置。</td></tr><tr><td><code>GrpCfg_cpu32</code></td><td><code>const uint32 *</code></td><td>指向 uint32 类型的常量指针，指向 ADC 组配置数据。</td></tr><tr><td><code>GrpNum_u8</code></td><td><code>uint8</code></td><td>uint8 类型变量，表示 ADC 组的数量。</td></tr><tr><td><code>ChlNum_u8</code></td><td><code>uint8</code></td><td>uint8 类型变量，表示 ADC 通道的数量。</td></tr><tr><td class="label">Description</td><td colspan="3">Gp_IoMcuAdc_CfgType 结构体用于存储 ADC 模块的静态配置信息，包括信号本地配置、组配置指针及组与通道的数量，供 Gp_IoMcuAdc_GetDiag 和 Gp_IoMcuAdc_GetAdcRaw 函数使用。</td></tr></table>
-<h3>Gp_IoMcuAdc_RunTimeType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_RunTimeType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_RunTimeType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="3">Elements</td><td><code>Det_ptst</code></td><td><code>Gp_IoMcuAdc_DevErrorDetectType *</code></td><td>指向 Gp_IoMcuAdc_DevErrorDetectType 类型的 DET 缓冲区指针。</td></tr><tr><td><code>AdcSig_ptst</code></td><td><code>Gp_IoMcuAdc_AdcSigType *</code></td><td>指向 Gp_IoMcuAdc_AdcSigType 类型的 ADC 信号缓冲区指针。</td></tr><tr><td><code>AdcSigLocalImpl_ptst</code></td><td><code>Gp_IoMcuAdc_AdcSigLocalImplType* AdcSigLocalImpl_ptst *</code></td><td>指向 Gp_IoMcuAdc_AdcSigLocalImplType 类型的 ADC 信号本地实现缓冲区指针。</td></tr><tr><td class="label">Description</td><td colspan="3">Gp_IoMcuAdc_RunTimeType 结构体用于在 Gp_IoMcuAdc 模块中封装运行时所需的 DET 错误检测缓冲区、ADC 信号缓冲区及 ADC 信号本地实现缓冲区的指针。</td></tr></table>
-<h3>Gp_IoMcuAdc_AdcSigMappingCfgType <span class="badge">工作项 · 5.2.1.2</span></h3>
+<h3>Gp_IoMcuAdc_AdcSigMappingCfgType <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged"><tr><td class="label">Name</td><td colspan="3"><code>Gp_IoMcuAdc_AdcSigMappingCfgType</code></td></tr><tr><td class="label">Type</td><td colspan="3"><code>struct</code></td></tr><tr><td class="label" rowspan="2">Elements</td><td><code>MappingCoreId_u32</code></td><td><code>uint32</code></td><td>信号映射核心 ID。</td></tr><tr><td><code>MappingChlIdx_u8</code></td><td><code>uint8</code></td><td>信号映射通道索引。</td></tr><tr><td class="label">Description</td><td colspan="3">该结构体用于定义 ADC 信号映射配置，包含映射核心 ID 和通道索引信息。</td></tr></table>
 
-<h3 id="s522">5.2.2 调用的外部接口</h3>
-<h3>5.2.2.1 全局变量</h3>
+<h3 id="s523">5.2.3 调用的外部接口</h3>
+<h3>5.2.3.1 全局变量</h3>
 <p class="muted">注：本模块未引用外部模块的全局变量，跨模块数据交互均通过函数接口完成。</p>
-<h3>5.2.2.2 接口函数</h3>
+<h3>5.2.3.2 接口函数</h3>
 <p class="muted">注：Callout 函数（4 个）属于本模块配置代码（ConfTemplate），由集成方实现，不属于外部接口，未列入本节；其作为功能配置点见 6.2.8 Callout function，声明见 4.1 文件说明，调用关系见各接口函数卡片的「调用」行。</p>
 <h3>External <span class="badge">2 个接口</span></h3>
 <table class="simple"><tr><th>接口</th><th>说明</th><th>模块内调用者</th></tr><tr><td><code>Adc_EnableHardwareTrigger</code></td><td>Gp_IoMcuAdc_Init 调用 Adc_EnableHardwareTrigger 以在初始化阶段启用 ADC 的硬件触发功能，从而确保模数转换能够由外部硬件信号自动启动。</td><td class="muted small">Gp_IoMcuAdc_Init</td></tr><tr><td><code>Adc_SetupResultBuffer</code></td><td>Gp_IoMcuAdc_Init 调用 Adc_SetupResultBuffer 以初始化 ADC 结果缓冲区，为后续读取 ADC 转换结果提供存储支持。</td><td class="muted small">Gp_IoMcuAdc_Init</td></tr></table>
 
-<h3 id="s523">5.2.3 提供的外部接口</h3>
-<h3>5.2.3.1 全局变量</h3>
+<h3 id="s524">5.2.4 提供的外部接口</h3>
+<h3>5.2.4.1 全局变量</h3>
 <p class="muted">注：本模块未提供外部链接的全局变量（即非 static 的文件作用域变量），模块数据均通过函数接口访问。</p>
-<h3>5.2.3.2 接口函数</h3>
+<h3>5.2.4.2 接口函数</h3>
 
 <div class="workitem" id="Gp_IoMcuAdc::Gp_IoMcuAdc_Init">
   <div class="wi-header">
     <span class="wi-title">Gp_IoMcuAdc_Init</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -512,7 +522,7 @@ flowchart LR
 <div class="workitem" id="Gp_IoMcuAdc::Gp_IoMcuAdc_MainFunction">
   <div class="wi-header">
     <span class="wi-title">Gp_IoMcuAdc_MainFunction</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -615,7 +625,7 @@ flowchart LR
 <div class="workitem" id="Gp_IoMcuAdc::Gp_IoMcuAdc_GetAdcSigDiag">
   <div class="wi-header">
     <span class="wi-title">Gp_IoMcuAdc_GetAdcSigDiag</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -718,7 +728,7 @@ flowchart LR
 <div class="workitem" id="Gp_IoMcuAdc::Gp_IoMcuAdc_GetAdcSigAdcRaw">
   <div class="wi-header">
     <span class="wi-title">Gp_IoMcuAdc_GetAdcSigAdcRaw</span>
-    <span class="wi-tag">工作项 · 5.2.3.2</span>
+    <span class="wi-tag">工作项 · 5.2.4.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -808,16 +818,16 @@ flowchart LR
   </div>
 </div>
 
-<h3 id="s524">5.2.4 内部接口</h3>
-<h3>5.2.4.1 全局变量定义</h3>
+<h3 id="s525">5.2.5 内部接口</h3>
+<h3>5.2.5.1 全局变量定义</h3>
 <p class="muted">注：以下为本模块的静态全局变量/常量（<code>static</code> 声明，内部链接，仅本模块内可见，外部模块不可直接访问）；其中 <code>const</code> 修饰的为只读常量，<code>volatile</code> 修饰的为易变变量。</p>
 <table class="simple"><tr><th>变量名</th><th>数据类型</th><th>说明</th><th>备注</th></tr><tr><td><code>Gp_IoMcuAdc_bufDetCore0_ltst</code></td><td><code>static Gp_IoMcuAdc_DevErrorDetectType</code></td><td>DET runtime buffer core0</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE0_ENABLE,GP_IOMCUADC_DEV_ERROR_DETECT</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigCore0_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigType</code></td><td>ADC signal runtime buffer core0</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE0_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigLocalImplCore0_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigLocalImplType</code></td><td>ADC signal local implement runtime buffer core0</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE0_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufDetCore1_ltst</code></td><td><code>static Gp_IoMcuAdc_DevErrorDetectType</code></td><td>DET runtime buffer core1</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE1_ENABLE,GP_IOMCUADC_DEV_ERROR_DETECT</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigCore1_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigType</code></td><td>ADC signal runtime buffer core1</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE1_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigLocalImplCore1_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigLocalImplType</code></td><td>ADC signal local implement runtime buffer core1</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE1_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufDetCore2_ltst</code></td><td><code>static Gp_IoMcuAdc_DevErrorDetectType</code></td><td>DET runtime buffer core2</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE2_ENABLE,GP_IOMCUADC_DEV_ERROR_DETECT</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigCore2_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigType</code></td><td>ADC signal runtime buffer core2</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE2_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigLocalImplCore2_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigLocalImplType</code></td><td>ADC signal local implement runtime buffer core2</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE2_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufDetCore3_ltst</code></td><td><code>static Gp_IoMcuAdc_DevErrorDetectType</code></td><td>DET runtime buffer core3</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE3_ENABLE,GP_IOMCUADC_DEV_ERROR_DETECT</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigCore3_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigType</code></td><td>ADC signal runtime buffer core3</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE3_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigLocalImplCore3_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigLocalImplType</code></td><td>ADC signal local implement runtime buffer core3</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE3_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufDetCore4_ltst</code></td><td><code>static Gp_IoMcuAdc_DevErrorDetectType</code></td><td>DET runtime buffer core4</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE4_ENABLE,GP_IOMCUADC_DEV_ERROR_DETECT</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigCore4_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigType</code></td><td>ADC signal runtime buffer core4</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE4_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigLocalImplCore4_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigLocalImplType</code></td><td>ADC signal local implement runtime buffer core4</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE4_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufDetCore5_ltst</code></td><td><code>static Gp_IoMcuAdc_DevErrorDetectType</code></td><td>DET runtime buffer core5</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE5_ENABLE,GP_IOMCUADC_DEV_ERROR_DETECT</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigCore5_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigType</code></td><td>ADC signal runtime buffer core5</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE5_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_bufAdcSigLocalImplCore5_latst</code></td><td><code>static Gp_IoMcuAdc_AdcSigLocalImplType</code></td><td>ADC signal local implement runtime buffer core5</td><td class="muted small">条件: <code>GP_IOMCUADC_CORE5_ENABLE</code></td></tr><tr><td><code>Gp_IoMcuAdc_rtCont_lcatst</code><span class="badge">const</span></td><td><code>static const Gp_IoMcuAdc_RunTimeType</code></td><td>FC runtime buffer address container for multi-core</td><td></td></tr></table>
-<h3>5.2.4.2 内部函数说明</h3>
+<h3>5.2.5.2 内部函数说明</h3>
 
 <div class="workitem" id="Gp_IoMcuAdc::Gp_IoMcuAdc_CheckInitStu">
   <div class="wi-header">
     <span class="wi-title">Gp_IoMcuAdc_CheckInitStu</span>
-    <span class="wi-tag">工作项 · 5.2.4.2</span>
+    <span class="wi-tag">工作项 · 5.2.5.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -894,7 +904,7 @@ flowchart LR
 <div class="workitem" id="Gp_IoMcuAdc::Gp_IoMcuAdc_CheckArgIn">
   <div class="wi-header">
     <span class="wi-title">Gp_IoMcuAdc_CheckArgIn</span>
-    <span class="wi-tag">工作项 · 5.2.4.2</span>
+    <span class="wi-tag">工作项 · 5.2.5.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -981,7 +991,7 @@ flowchart LR
 <div class="workitem" id="Gp_IoMcuAdc::Gp_IoMcuAdc_GetDiag">
   <div class="wi-header">
     <span class="wi-title">Gp_IoMcuAdc_GetDiag</span>
-    <span class="wi-tag">工作项 · 5.2.4.2</span>
+    <span class="wi-tag">工作项 · 5.2.5.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -1036,7 +1046,7 @@ flowchart LR
 <div class="workitem" id="Gp_IoMcuAdc::Gp_IoMcuAdc_GetAdcRaw">
   <div class="wi-header">
     <span class="wi-title">Gp_IoMcuAdc_GetAdcRaw</span>
-    <span class="wi-tag">工作项 · 5.2.4.2</span>
+    <span class="wi-tag">工作项 · 5.2.5.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -1151,7 +1161,7 @@ flowchart LR
 <div class="workitem" id="Gp_IoMcuAdc::Gp_IoMcuAdc_CheckAdcRawValidity">
   <div class="wi-header">
     <span class="wi-title">Gp_IoMcuAdc_CheckAdcRawValidity</span>
-    <span class="wi-tag">工作项 · 5.2.4.2</span>
+    <span class="wi-tag">工作项 · 5.2.5.2</span>
     <span class="wi-id">待导入分配ID</span>
   </div>
   <table class="wi-table">
@@ -1755,7 +1765,7 @@ end</pre></details>
 
 
 <h2 id="s7">7 详细设计规范评估</h2>
-<table class="simple"><tr><th>维度</th><th>序号</th><th>评估内容</th><th>是否评估</th><th>分析结果（事实依据自动生成，结论人工确认）</th></tr><tr><td rowspan="4"><b>互操作性/交互</b></td><td>1</td><td>对软件单元的接口一致性进行分析</td><td>是</td><td>本模块提供 4 个接口函数（5.2.3.2），调用外部接口 6 个（Callout、External），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。<span class="todo">结论待人工确认</span></td></tr><tr><td>2</td><td>软件单元对全局变量引用的正确性</td><td>是</td><td>模块内静态全局变量 19 个（5.2.4.1），外部链接全局变量 0 个（5.2.3.1）；各函数的全局变量访问已在函数卡片逐条列出。<span class="todo">结论待人工确认</span></td></tr><tr><td>3</td><td>对涉及通讯协议的软件单元分析协议的一致性</td><td>是</td><td>静态分析未探测到通讯协议相关接口（Spi/Can/Lin/Eth/Com/PduR 等）调用，本模块不涉及通讯协议。<span class="muted">（自动判定，如有遗漏请人工更正）</span></td></tr><tr><td>4</td><td>分析软件单元是否能够体现动态行为和交互</td><td>是</td><td>5.3 已生成状态机「Gp_IoMcuAdc 状态机」（3 状态 / 0 迁移）与 3 张序列图；5.1 功能接口总图与各函数调用图体现交互关系。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="2"><b>关键性</b></td><td>5</td><td>分析与其他单元/组件的依赖关系</td><td>是</td><td>外部依赖模块：External（接口明细见 5.2.2）；Callout 函数 4 个由集成方在配置代码中实现（见 6.2）。<span class="todo">结论待人工确认</span></td></tr><tr><td>6</td><td>其他关键性的分析维度(如任务、算法等)</td><td>是</td><td>条件编译配置项 12 个（<code>GP_IOMCUADC_CORE0_ENABLE</code>、<code>GP_IOMCUADC_CORE1_ENABLE</code>、<code>GP_IOMCUADC_CORE2_ENABLE</code>、<code>GP_IOMCUADC_CORE3_ENABLE</code>、<code>GP_IOMCUADC_CORE4_ENABLE</code>、<code>GP_IOMCUADC_CORE5_ENABLE</code>、<code>GP_IOMCUADC_DEV_ERROR_DETECT</code>、<code>GP_IOMCUADC_SPEC_DEP_IF_UNDEFINED</code>、<code>GP_IOMCUADC_SPEC_DEP_IF_AURIX2G_MCAL</code>、<code>GP_IOMCUADC_SPEC_DEP_IF_AURIX3G_MCAL</code>、<code>GP_IOMCUADC_SPEC_DEP_IF_STELLARPX_MCAL</code>、<code>GP_IOMCUADC_SPEC_DEP_IF</code>）直接裁剪参与编译的函数/变量（影响范围见第 6 章）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>技术复杂性</b></td><td>7</td><td>分析详细设计单元的复杂度（模型复杂度、圈复杂度）</td><td>是</td><td>已静态计算全部 9 个函数的圈复杂度（明细见下表）：最大 5，无超过 10 的函数。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>可实现性</b></td><td>8</td><td>从时间周期、实现条件（人员、设备等）下分析相应功能的实现能力，分析出风险、并制定处理措施</td><td>是</td><td>（项目管理层面的评估，无代码事实可自动提取）<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="2"><b>可测试性</b></td><td>9</td><td>分析软件单元的可控性（是否存在死循环、复杂度过高的情况）</td><td>是</td><td>死循环（while(1)/for(;;)）探测：未发现；圈复杂度最大 5。<span class="todo">结论待人工确认</span></td></tr><tr><td>10</td><td>分析单元输入、输出的可观测性</td><td>是</td><td>全部 9 个函数的输入/输出参数与返回值已在 5.2.3.2 / 5.2.4.2 函数卡片中逐项列出（含取值范围说明）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>可复用性</b></td><td>11</td><td>分析详细设计单元是否能够被本系统或其他系统使用的可能性</td><td>是</td><td>本模块含 4 个 Callout 项目适配点与 26 个配置宏，平台化/复用策略需人工评估。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="3"><b>安全性</b></td><td>12</td><td>分析软件设计单元是否是功能安全输出</td><td>是</td><td>未探测到安全相关标识符。<span class="todo">结论待人工确认</span></td></tr><tr><td>13</td><td>分析违反功能安全目标的风险可控性</td><td>是</td><td>（需结合系统级安全分析人工评估）<span class="todo">结论待人工确认</span></td></tr><tr><td>14</td><td>分析是否违背功能安全</td><td>是</td><td>（需结合系统级安全分析人工评估）<span class="todo">结论待人工确认</span></td></tr></table>
+<table class="simple"><tr><th>维度</th><th>序号</th><th>评估内容</th><th>是否评估</th><th>分析结果（事实依据自动生成，结论人工确认）</th></tr><tr><td rowspan="4"><b>互操作性/交互</b></td><td>1</td><td>对软件单元的接口一致性进行分析</td><td>是</td><td>本模块提供 4 个接口函数（5.2.4.2），调用外部接口 6 个（Callout、External），签名与调用点均已由静态分析提取；与软件架构接口的一致性需对照架构文档确认。<span class="todo">结论待人工确认</span></td></tr><tr><td>2</td><td>软件单元对全局变量引用的正确性</td><td>是</td><td>模块内静态全局变量 19 个（5.2.5.1），外部链接全局变量 0 个（5.2.4.1）；各函数的全局变量访问已在函数卡片逐条列出。<span class="todo">结论待人工确认</span></td></tr><tr><td>3</td><td>对涉及通讯协议的软件单元分析协议的一致性</td><td>是</td><td>静态分析未探测到通讯协议相关接口（Spi/Can/Lin/Eth/Com/PduR 等）调用，本模块不涉及通讯协议。<span class="muted">（自动判定，如有遗漏请人工更正）</span></td></tr><tr><td>4</td><td>分析软件单元是否能够体现动态行为和交互</td><td>是</td><td>5.3 已生成状态机「Gp_IoMcuAdc 状态机」（3 状态 / 0 迁移）与 3 张序列图；5.1 功能接口总图与各函数调用图体现交互关系。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="2"><b>关键性</b></td><td>5</td><td>分析与其他单元/组件的依赖关系</td><td>是</td><td>外部依赖模块：External（接口明细见 5.2.3）；Callout 函数 4 个由集成方在配置代码中实现（见 6.2）。<span class="todo">结论待人工确认</span></td></tr><tr><td>6</td><td>其他关键性的分析维度(如任务、算法等)</td><td>是</td><td>条件编译配置项 12 个（<code>GP_IOMCUADC_CORE0_ENABLE</code>、<code>GP_IOMCUADC_CORE1_ENABLE</code>、<code>GP_IOMCUADC_CORE2_ENABLE</code>、<code>GP_IOMCUADC_CORE3_ENABLE</code>、<code>GP_IOMCUADC_CORE4_ENABLE</code>、<code>GP_IOMCUADC_CORE5_ENABLE</code>、<code>GP_IOMCUADC_DEV_ERROR_DETECT</code>、<code>GP_IOMCUADC_SPEC_DEP_IF_UNDEFINED</code>、<code>GP_IOMCUADC_SPEC_DEP_IF_AURIX2G_MCAL</code>、<code>GP_IOMCUADC_SPEC_DEP_IF_AURIX3G_MCAL</code>、<code>GP_IOMCUADC_SPEC_DEP_IF_STELLARPX_MCAL</code>、<code>GP_IOMCUADC_SPEC_DEP_IF</code>）直接裁剪参与编译的函数/变量（影响范围见第 6 章）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>技术复杂性</b></td><td>7</td><td>分析详细设计单元的复杂度（模型复杂度、圈复杂度）</td><td>是</td><td>已静态计算全部 9 个函数的圈复杂度（明细见下表）：最大 5，无超过 10 的函数。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>可实现性</b></td><td>8</td><td>从时间周期、实现条件（人员、设备等）下分析相应功能的实现能力，分析出风险、并制定处理措施</td><td>是</td><td>（项目管理层面的评估，无代码事实可自动提取）<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="2"><b>可测试性</b></td><td>9</td><td>分析软件单元的可控性（是否存在死循环、复杂度过高的情况）</td><td>是</td><td>死循环（while(1)/for(;;)）探测：未发现；圈复杂度最大 5。<span class="todo">结论待人工确认</span></td></tr><tr><td>10</td><td>分析单元输入、输出的可观测性</td><td>是</td><td>全部 9 个函数的输入/输出参数与返回值已在 5.2.4.2 / 5.2.5.2 函数卡片中逐项列出（含取值范围说明）。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="1"><b>可复用性</b></td><td>11</td><td>分析详细设计单元是否能够被本系统或其他系统使用的可能性</td><td>是</td><td>本模块含 4 个 Callout 项目适配点与 26 个配置宏，平台化/复用策略需人工评估。<span class="todo">结论待人工确认</span></td></tr><tr><td rowspan="3"><b>安全性</b></td><td>12</td><td>分析软件设计单元是否是功能安全输出</td><td>是</td><td>未探测到安全相关标识符。<span class="todo">结论待人工确认</span></td></tr><tr><td>13</td><td>分析违反功能安全目标的风险可控性</td><td>是</td><td>（需结合系统级安全分析人工评估）<span class="todo">结论待人工确认</span></td></tr><tr><td>14</td><td>分析是否违背功能安全</td><td>是</td><td>（需结合系统级安全分析人工评估）<span class="todo">结论待人工确认</span></td></tr></table>
 <h3>圈复杂度明细（序号 7 事实依据，静态计算）</h3>
 <p class="muted">判定节点计数法：1 + if / for / while / case / &amp;&amp; / || / ?: 数量。阈值 10 为常见评审参考值，最终以项目规范为准。</p>
 <table class="simple"><tr><th>函数</th><th>圈复杂度</th><th>死循环</th><th>参考评估</th></tr><tr><td><code>Gp_IoMcuAdc_Init</code></td><td>5</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_IoMcuAdc_MainFunction</code></td><td>5</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_IoMcuAdc_GetAdcRaw</code></td><td>5</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_IoMcuAdc_CheckArgIn</code></td><td>4</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_IoMcuAdc_GetAdcSigDiag</code></td><td>3</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_IoMcuAdc_GetAdcSigAdcRaw</code></td><td>3</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_IoMcuAdc_GetDiag</code></td><td>3</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_IoMcuAdc_CheckAdcRawValidity</code></td><td>3</td><td></td><td><span class="muted">≤10</span></td></tr><tr><td><code>Gp_IoMcuAdc_CheckInitStu</code></td><td>2</td><td></td><td><span class="muted">≤10</span></td></tr></table>

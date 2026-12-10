@@ -111,9 +111,10 @@ const model = (over = {}) => ({
 {
   const m = model({
     schemaVersion: SCHEMA_VERSION,
-    calledExternalFunctions: [ext('Spi_Send', 'Spi.h', '5.2.2.2')],
+    calledExternalFunctions: [ext('Spi_Send', 'Spi.h', '5.2.3.2')],
     calloutFunctions: [ext('CalloutX', 'Callout', '6.2')],
     generalConfigMacros: [], functionalConfigMacros: [], aliasConfigMacros: [],
+    moduleMacros: [],   // 已是 v6 新形态（normalize 兜底补键，夹具须自带才算「零变化」）
   });
   delete m.configMacros;   // 场景 3 为「已是新形态」——剔除 base fixture 的旧键防误迁移
   const before = JSON.stringify(m);
@@ -177,6 +178,34 @@ const model = (over = {}) => ({
   const m2 = model({ interfaceOverview: { ...io, polarion: { ...io.polarion, chapter: '5.1.1' } }, callGraphs: [] });
   normalizeModel(m2);
   ok(m2.interfaceOverview.polarion.chapter === '5.1.1', 'S8 新值 5.1.1 保持不动');
+}
+
+// ================= 场景 9：v6 chapter 平移（5.2.1 宏定义节插入）+ moduleMacros 兜底 =================
+{
+  const fn = (name, ch) => ({ name, polarion: { isWorkItem: true, chapter: ch, workItemKind: 'function', title: name, workItemId: null } });
+  const vr = (name, ch) => ({ name, polarion: { isWorkItem: true, chapter: ch, workItemKind: 'variable', title: name, workItemId: null } });
+  const m = model({
+    providedFunctions: [fn('PubFn', '5.2.3.2')],
+    internalFunctions: [fn('IntlFn', '5.2.4.2')],
+    providedVariables: [vr('PubVar', '5.2.3.1')],
+    internalVariables: [vr('IntlVar', '5.2.4.1')],
+    types: [{ name: 'T', polarion: { isWorkItem: true, chapter: '5.2.1.2', workItemKind: 'type', title: 'T', workItemId: null } }],
+    calledExternalFunctions: [ext('Spi_Send', 'Spi.h', '5.2.2.2')],
+  });
+  normalizeModel(m);
+  ok(m.providedFunctions[0].polarion.chapter === '5.2.4.2', 'S9 对外函数 5.2.3.2→5.2.4.2');
+  ok(m.internalFunctions[0].polarion.chapter === '5.2.5.2', 'S9 内部函数 5.2.4.2→5.2.5.2');
+  ok(m.providedVariables[0].polarion.chapter === '5.2.4.1', 'S9 对外变量 5.2.3.1→5.2.4.1');
+  ok(m.internalVariables[0].polarion.chapter === '5.2.5.1', 'S9 内部变量 5.2.4.1→5.2.5.1');
+  ok(m.types[0].polarion.chapter === '5.2.2.2', 'S9 类型 5.2.1.2→5.2.2.2');
+  ok(m.calledExternalFunctions[0].polarion.chapter === '5.2.3.2', 'S9 外部接口组表 5.2.2.2→5.2.3.2');
+  ok(Array.isArray(m.moduleMacros) && m.moduleMacros.length === 0, 'S9 moduleMacros 缺键补空数组');
+  // 幂等：二次 normalize 不再改（新值不在映射键集合内）
+  const first = JSON.stringify(m);
+  normalizeModel(m);
+  ok(JSON.stringify(m) === first, 'S9 二次 normalize 不动（幂等）');
+  // 已是新值的 chapter 不误改（如 5.2.2.2 类型值不再被二次映射）
+  ok(m.types[0].polarion.chapter === '5.2.2.2', 'S9 新值 5.2.2.2 保持不动（精确字符串映射不链式）');
 }
 
 console.log(`\n_test_normalize: ${n} 项断言全部通过 ✓`);

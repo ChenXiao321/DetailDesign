@@ -12,13 +12,13 @@
 import type { ModuleModel, TypeUnit } from '../model/types.js';
 import { listStateMachines, listConfigMacros } from '../model/types.js';
 
-/** 函数「类型」：章节 5.2.3.2 对外接口函数=IF，其余（5.2.4.2 内部函数）=LF */
-export const fnWiType = (chapter: string): string => chapter === '5.2.3.2' ? 'IF' : 'LF';
+/** 函数「类型」：章节 5.2.4.2 对外接口函数=IF，其余（5.2.5.2 内部函数）=LF */
+export const fnWiType = (chapter: string): string => chapter === '5.2.4.2' ? 'IF' : 'LF';
 /** 类型「类型」：struct=TDST；有关联宏的枚举式 typedef=TDE；普通 typedef=TDB */
 export const typeWiType = (t: TypeUnit | undefined): string =>
   t?.kind === 'struct' ? 'TDST' : (t?.relatedDefines && t.relatedDefines.length > 0 ? 'TDE' : 'TDB');
-/** 变量「类型」：章节 5.2.3.1 对外变量=GV，否则（5.2.4.1 内部变量）=LV */
-export const varWiType = (chapter: string): string => chapter === '5.2.3.1' ? 'GV' : 'LV';
+/** 变量「类型」：章节 5.2.4.1 对外变量=GV，否则（5.2.5.1 内部变量）=LV */
+export const varWiType = (chapter: string): string => chapter === '5.2.4.1' ? 'GV' : 'LV';
 /** Callout/外部接口组表/配置宏/章节级更新统一归「设计」 */
 export const DESIGN_WITYPE = 'Design';
 /** 验证方法：function/Callout/组表/配置宏=测试；type/variable/图/章节级=评审 */
@@ -37,19 +37,19 @@ const CHAPTER_ITEMS: { chapter: string; title: string }[] = [
  *  覆盖写、幂等：函数 provided↔internal 挪动、类型形态变化后重跑自动刷新。 */
 export function materializePolarionAttributes(model: ModuleModel): void {
   for (const f of model.providedFunctions) {
-    f.polarion.wiType = fnWiType('5.2.3.2');
-    f.polarion.verifyMethod = VM_TEST;
-  }
-  for (const f of model.internalFunctions) {
     f.polarion.wiType = fnWiType('5.2.4.2');
     f.polarion.verifyMethod = VM_TEST;
   }
+  for (const f of model.internalFunctions) {
+    f.polarion.wiType = fnWiType('5.2.5.2');
+    f.polarion.verifyMethod = VM_TEST;
+  }
   for (const v of model.providedVariables) {
-    v.polarion.wiType = varWiType('5.2.3.1');
+    v.polarion.wiType = varWiType('5.2.4.1');
     v.polarion.verifyMethod = VM_REVIEW;
   }
   for (const v of model.internalVariables) {
-    v.polarion.wiType = varWiType('5.2.4.1');
+    v.polarion.wiType = varWiType('5.2.5.1');
     v.polarion.verifyMethod = VM_REVIEW;
   }
   for (const t of model.types) {

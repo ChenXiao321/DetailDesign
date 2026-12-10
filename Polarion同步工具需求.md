@@ -38,7 +38,7 @@ Modu.LLD 在模块代码改版后（`update` / `run` 自动更新流程）产出
 |---|---|---|
 | `action` | `create`/`update`/`delete`/`rename` | 操作类型 |
 | `kind` | `function`/`type`/`external`/`config`/`variable` | 条目类别 |
-| `chapter` | string | 报告章节号 = Polarion 文档定位锚点，如 `5.2.3.2` |
+| `chapter` | string | 报告章节号 = Polarion 文档定位锚点，如 `5.2.4.2`（v6 起 5.2.x 章节号整体顺移一位，见文末附注） |
 | `title` | string | 工作项 title（rename 时为**新名**） |
 | `wiType` | string | 工作项「类型」属性枚举 ID，直接填入 Polarion（映射见 §6.0） |
 | `verifyMethod` | string | 「验证方法」属性枚举 ID，直接填入 Polarion（映射见 §6.0） |
@@ -182,28 +182,28 @@ Polarion 中工作项的「类型」自定义属性为枚举，**同步单每条
 
 | ID | 名称 | sync.json 侧来源 |
 |---|---|---|
-| `IF` | 接口函数 InterfaceFunction | function @5.2.3.2（对外接口函数） |
-| `LF` | 内部函数 LocalFunction | function @5.2.4.2（内部函数） |
+| `IF` | 接口函数 InterfaceFunction | function @5.2.4.2（对外接口函数） |
+| `LF` | 内部函数 LocalFunction | function @5.2.5.2（内部函数） |
 | `TDST` | 结构体类型 Structure | type 且 `content.kind === 'struct'` |
 | `TDE` | 枚举类型 Enum | type 且 typedef 带 `relatedDefines`（枚举式） |
 | `TDB` | 基础类型 Basic | type 且普通 typedef |
-| `Design` | 设计 | Callout（6.2）、外部接口组表（5.2.2.2）、配置宏（6.x）、全部 chapterUpdates |
-| `LV` / `GV` | 内部变量 / 全局变量 | variable：5.2.4.1 内部变量→`LV`，5.2.3.1 对外变量→`GV`（2026-10-16 纳入） |
+| `Design` | 设计 | Callout（6.2）、外部接口组表（5.2.3.2）、配置宏（6.x）、全部 chapterUpdates |
+| `LV` / `GV` | 内部变量 / 全局变量 | variable：5.2.5.1 内部变量→`LV`，5.2.4.1 对外变量→`GV`（2026-10-16 纳入） |
 
 「验证方法」属性（已定，2026-10-16 用户确认枚举 `test`=测试 / `review`=评审 / `test&review`=测试和评审），
 同步单每条操作/章节更新已物化 `verifyMethod` 字段，工具直接照填 ID：
 
 | sync.json 条目 | verifyMethod |
 |---|---|
-| function（IF/LF，5.2.3.2/5.2.4.2） | `test` |
-| type（TDST/TDE/TDB，5.2.1.2） | `review` |
+| function（IF/LF，5.2.4.2/5.2.5.2） | `test` |
+| type（TDST/TDE/TDB，5.2.2.2） | `review` |
 | external Callout 单条（6.2） | `test` |
-| external 组表（5.2.2.2） | `test` |
+| external 组表（5.2.3.2） | `test` |
 | config 配置宏（6.x） | `test` |
-| variable 变量（5.2.3.1/5.2.4.1） | `review` |
+| variable 变量（5.2.4.1/5.2.5.1） | `review` |
 | chapterUpdates 全部章节 | `review` |
 
-### 6.1 kind=function（章节 5.2.3.2 对外接口函数 / 5.2.4.2 内部函数）
+### 6.1 kind=function（章节 5.2.4.2 对外接口函数 / 5.2.5.2 内部函数）
 
 `content` = FunctionUnit 节点。映射：
 
@@ -220,7 +220,7 @@ Polarion 中工作项的「类型」自定义属性为枚举，**同步单每条
 | 源位置 | `file` + `lineStart`–`lineEnd` | 溯源用 |
 | 调用关系 | `calls[]` / `calledBy[]` / `globalsAccessed[]` | 可选自定义字段或正文小节 |
 
-### 6.2 kind=type（章节 5.2.1.2 类型定义）
+### 6.2 kind=type（章节 5.2.2.2 类型定义）
 
 `content` = TypeUnit 节点：
 
@@ -238,7 +238,7 @@ title=`name`；签名=`signature`；描述=`generated.detailedDescription`；
 说明来源=`commentSource`（`inferred` 时须带「推断，待确认」标注）；调用点=`calledFrom[]`。
 jsonPath 基座为 `$.calloutFunctions[N]`（design json v2 起 Callout 独立顶层节点）。
 
-**组表整表（章节 5.2.2.2，title=「\<组名\> 接口函数」）**：
+**组表整表（章节 5.2.3.2，title=「\<组名\> 接口函数」）**：
 - `content` = 该组**全部**成员的 ExternalInterface 节点数组（已是新全量，整表替换即可）；
 - `members[]` 仅为**变更明细**（name + added/removed/changed + 双向 jsonPath），
   用于日志/对账，不作为执行依据——执行就是整表替换。
@@ -333,7 +333,7 @@ jsonPath 基座为 `$.calloutFunctions[N]`（design json v2 起 Callout 独立�
 }
 ```
 
-### 6.5 kind=variable（章节 5.2.3.1 对外变量 GV / 5.2.4.1 内部变量 LV）
+### 6.5 kind=variable（章节 5.2.4.1 对外变量 GV / 5.2.5.1 内部变量 LV）
 
 `content` = VariableUnit 节点：
 
@@ -457,5 +457,25 @@ jsonPath 基座为 `$.calloutFunctions[N]`（design json v2 起 Callout 独立�
 ## 14. 已知缺口
 
 - **章节间移动不报警**（函数与变量同此口径）：条目在内外部章节之间移动（如变量从
-  5.2.4.1 改为 5.2.3.1 对外暴露）但语义键未变时，diff 判为未变、不出操作——比对键
+  5.2.5.1 改为 5.2.4.1 对外暴露）但语义键未变时，diff 判为未变、不出操作——比对键
   不含章节归属是刻意设计（防工具版本升级误报），此类移动须评审期人工留意。
+
+## 15. 附注：design json schema v6（2026-12-10）5.2.x 章节顺移
+
+v6 起报告 5.2 接口说明下**新增 5.2.1 宏定义节**（收罗模块自身宏：常量宏/函数宏/关键字定义宏
+三个分类小节；配置宏仍归第 6 章、枚举取值宏仍随类型展示），原 5.2.1~5.2.4 整体顺移为
+5.2.2~5.2.5，`chapter` 值对应变化：
+
+| 条目 | 旧 chapter | 新 chapter |
+|---|---|---|
+| type 类型定义 | 5.2.1.2 | 5.2.2.2 |
+| external 组表 | 5.2.2.2 | 5.2.3.2 |
+| variable 对外变量（GV） | 5.2.3.1 | 5.2.4.1 |
+| function 对外接口函数（IF） | 5.2.3.2 | 5.2.4.2 |
+| variable 内部变量（LV） | 5.2.4.1 | 5.2.5.1 |
+| function 内部函数（LF） | 5.2.4.2 | 5.2.5.2 |
+
+要点：①5.2.1 宏定义节为纯文档内容，**不出工作项、不进 sync.json 操作单**（宏变更不在
+比对面内）；②存量 design json 读取侧 normalizeModel 按桶就地改写 chapter（幂等）；
+③**已在 Polarion 侧按旧章节号落位的工作项，其 chapter 锚点随下一版 sync.json 换新值**，
+工具若按 chapter 做文档定位，须按上表完成一次映射切换。

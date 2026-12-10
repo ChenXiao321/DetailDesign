@@ -10,19 +10,21 @@ import { SCHEMA_VERSION, listStateMachines, listConfigMacros, type ModuleModel, 
 import { normalizeModel } from './normalize.js';
 
 /** 顶层必备键（analyze 即产出；document/dynamicDesign/functionalDescription 由 gen 阶段产出，单独按阶段要求；
- *  calloutFunctions 为 v2 新增——存量 v1 json 由入口 normalizeModel 补齐后再校验，不判缺键） */
+ *  calloutFunctions 为 v2 新增——存量 v1 json 由入口 normalizeModel 补齐后再校验，不判缺键；
+ *  moduleMacros 为 v6 新增——同上由 normalizeModel 兜底空数组，真实数据需 analyze/update 补刷） */
 export const TOP_KEYS = ['module', 'schemaVersion', 'analyzedAt', 'files', 'providedFunctions',
   'internalFunctions', 'internalVariables', 'providedVariables', 'calledExternalFunctions',
-  'calloutFunctions', 'types', 'generalConfigMacros', 'functionalConfigMacros', 'aliasConfigMacros',
+  'calloutFunctions', 'types', 'moduleMacros', 'generalConfigMacros', 'functionalConfigMacros', 'aliasConfigMacros',
   'interfaceOverview', 'callGraphs'] as const;
-/** document 节必备键（不含 includeGraphPng——PNG 由 images 阶段物化，走 PNG 检查） */
-export const DOC_KEYS = ['purpose', 'scope', 'fileTable', 'importedTypes', 'complexityTable',
+/** document 节必备键（不含 includeGraphPng——PNG 由 images 阶段物化，走 PNG 检查；
+ *  macroSections 为 v6 新增——gen --only document --resume 重物化后满足） */
+export const DOC_KEYS = ['purpose', 'scope', 'fileTable', 'importedTypes', 'macroSections', 'complexityTable',
   'configDetailsGeneral', 'configDetailsFunctional', 'aliasNote', 'abbreviations', 'abbreviationNote', 'definitions',
   'definitionNote', 'abbreviationGaps', 'evaluationRows', 'complexityNote',
   'evaluationSummary', 'supportFiles', 'supportNote', 'notes'] as const;
 export const NOTES_KEYS = ['overview', 'callGraph', 'include', 'providedVarsEmpty', 'externalVars',
   'externalFnsCallout', 'internalVars', 'configGeneral', 'configFunctional', 'calloutCfg',
-  'evalSummaryIntro'] as const;
+  'evalSummaryIntro', 'macroEmpty'] as const;
 export const CONFIG_DETAIL_FIELDS = ['usageItems', 'example', 'tableRow', 'valueEffect', 'affects'] as const;
 
 export interface SchemaLintOptions {
@@ -92,7 +94,7 @@ export function lintModelSchema(model: ModuleModel, opts: SchemaLintOptions = {}
   }
   // ---------- 工作项 title 唯一性（Polarion 映射键=(章节,title)，重名则同步歧义） ----------
   // 例外：表格类组表工作项（workItemKind='table'）——同组多条外部接口共享一个
-  // (5.2.2.2,「<组名> 接口函数」) 属设计本意（一整张表=一个工作项），不算撞名。
+  // (5.2.3.2,「<组名> 接口函数」) 属设计本意（一整张表=一个工作项），不算撞名。
   {
     const wi: { chapter: string; title: string; label: string }[] = [];
     const pushWi = (p: PolarionMarker | undefined, label: string): void => {

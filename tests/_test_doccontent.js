@@ -17,7 +17,7 @@ function mkModel() {
       isStatic: false, file: 'm.c', lineStart: 1, lineEnd: 9, comment: null,
       calls: [], calledBy: [], globalsAccessed: [], conditionalFlags: [],
       bodyText: '{}', bodyHash: '', sigHash: '', complexity: 3, infiniteLoop: false,
-      polarion: { isWorkItem: true, chapter: '5.2.3.2', workItemKind: 'function', title: 'M_Init', workItemId: null },
+      polarion: { isWorkItem: true, chapter: '5.2.4.2', workItemKind: 'function', title: 'M_Init', workItemId: null },
       generated: { detailedDescription: '初始化 MCU 并启动 OS，通过 SPI 配置 SBC。', llmModel: 'mock', generatedAt: '' },
     }],
     internalFunctions: [], internalVariables: [], providedVariables: [],
@@ -90,7 +90,7 @@ function mkModel() {
   check('1 目的插值模块名', doc.purpose.includes('M 软件单元'));
   check('8 章支持文件 2 行', doc.supportFiles.length === 2 && doc.supportFiles[0][2] === 'G-B035-005');
   check('include 注含外部头文件名单（Rte.h）', doc.notes.include.includes('Rte.h'));
-  check('5.2.2.2 Callout 注插值数量与章节号', doc.notes.externalFnsCallout.includes('（1 个）') && doc.notes.externalFnsCallout.includes('6.2.2 Callout function'));
+  check('5.2.3.2 Callout 注插值数量与章节号', doc.notes.externalFnsCallout.includes('（1 个）') && doc.notes.externalFnsCallout.includes('6.2.2 Callout function'));
   check('overview 引导句插值外部接口数（扣 Callout）', doc.notes.overview.includes('调用 0 个外部接口'));
 }
 

@@ -100,11 +100,12 @@ async function cmdAnalyze(dir: string, outDir: string): Promise<ModuleModel> {
   fs.writeFileSync(output, JSON.stringify(model, null, 2), 'utf-8');
 
   console.log(`\n模块: ${model.module}`);
-  console.log(`外部接口函数 (5.2.3.2): ${model.providedFunctions.length}`);
-  console.log(`内部函数 (5.2.4.2): ${model.internalFunctions.length}`);
-  console.log(`内部变量 (5.2.4.1): ${model.internalVariables.length}`);
-  console.log(`类型定义 (5.2.1.2): ${model.types.length}`);
-  console.log(`外部调用 (5.2.2.2): ${model.calledExternalFunctions.length}`);
+  console.log(`外部接口函数 (5.2.4.2): ${model.providedFunctions.length}`);
+  console.log(`内部函数 (5.2.5.2): ${model.internalFunctions.length}`);
+  console.log(`内部变量 (5.2.5.1): ${model.internalVariables.length}`);
+  console.log(`类型定义 (5.2.2.2): ${model.types.length}`);
+  console.log(`外部调用 (5.2.3.2): ${model.calledExternalFunctions.length}`);
+  console.log(`宏定义 (5.2.1): ${model.moduleMacros?.length ?? 0}（常量 ${(model.moduleMacros ?? []).filter(m => m.category === 'constant').length} + 函数 ${(model.moduleMacros ?? []).filter(m => m.category === 'function').length} + 关键字 ${(model.moduleMacros ?? []).filter(m => m.category === 'keyword').length}）`);
   console.log(`Callout 函数 (6.2): ${model.calloutFunctions.length}`);
   console.log(`配置宏 (6): 通用 ${model.generalConfigMacros.length} + 功能 ${model.functionalConfigMacros.length} + 别名 ${model.aliasConfigMacros.length}`);
   console.log(`\n中间模型已写入: ${output}`);

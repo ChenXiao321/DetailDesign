@@ -15,7 +15,7 @@ const { generateDesign } = require('../packages/core/dist/generator/designGenera
       isStatic: false, file: 'm.c', lineStart: 1, lineEnd: 9, comment: null,
       calls: ['X_SetUp'], calledBy: [], globalsAccessed: [], conditionalFlags: [],
       bodyText: 'x', bodyHash: '', sigHash: '',
-      polarion: { isWorkItem: true, chapter: '5.2.3.2', workItemKind: 'function', title: 'M_Init', workItemId: null },
+      polarion: { isWorkItem: true, chapter: '5.2.4.2', workItemKind: 'function', title: 'M_Init', workItemId: null },
     }],
     internalFunctions: [], internalVariables: [], providedVariables: [],
     calledExternalFunctions: [], types: [], configMacros: [], interfaceOverview: null, callGraphs: [],

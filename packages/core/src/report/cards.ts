@@ -30,7 +30,7 @@ export function paramRows(params: ParamDoc[], dir: string): string {
   }).join('');
 }
 
-/** 函数工作项卡片（模板 5.2.3.2 表格样式） */
+/** 函数工作项卡片（模板 5.2.4.2 表格样式） */
 export function functionCard(fn: FunctionUnit, diagramBlock?: (src: string) => string, staticVars?: ReadonlySet<string>, opts?: { includeSource?: boolean }): string {
   const includeSource = opts?.includeSource ?? true;
   const c: HeaderComment | null = fn.comment;

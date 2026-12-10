@@ -9,6 +9,7 @@ const check = (name, ok, extra) => { if (ok) { pass++; console.log('PASS', name)
 
 const DOC = {
   purpose: 'p', scope: 's', fileTable: [], importedTypes: [], complexityTable: [],
+  macroSections: { constant: [], function: [], keyword: [] },
   configDetailsGeneral: { M_CFG: { usageItems: [], example: 'e', tableRow: ['1', '值宏', ''], valueEffect: 'v', affects: [] } },
   configDetailsFunctional: {},
   aliasNote: '', abbreviations: [], abbreviationNote: '', definitions: [], definitionNote: null,
@@ -16,7 +17,7 @@ const DOC = {
   supportFiles: [], supportNote: '',
   notes: { overview: '', callGraph: '', include: '', providedVarsEmpty: '', externalVars: '',
     externalFnsCallout: '', internalVars: '', configGeneral: '', configFunctional: '', calloutCfg: '',
-    evalSummaryIntro: '' },
+    evalSummaryIntro: '', macroEmpty: '' },
   includeGraphPng: 'png',
 };
 function mkModel() {
@@ -112,20 +113,20 @@ check('迁移幂等', lintModelSchema(m14, FULL).length === 0);
 const wi = (chapter, title, kind) => ({ isWorkItem: true, chapter, title, workItemKind: kind, workItemId: null });
 const m16 = mkModel();
 m16.internalFunctions.push(
-  { name: 'Init', file: 'a.c', polarion: wi('5.2.4.2', 'Init', 'function') },
-  { name: 'Init', file: 'b.c', polarion: wi('5.2.4.2', 'Init', 'function') },
+  { name: 'Init', file: 'a.c', polarion: wi('5.2.5.2', 'Init', 'function') },
+  { name: 'Init', file: 'b.c', polarion: wi('5.2.5.2', 'Init', 'function') },
 );
 check('同章节工作项 title 重名报（同名 static 函数）',
   lintModelSchema(m16).some(p => p.includes('工作项 title 重名') && p.includes('Init') && p.includes('a.c') && p.includes('b.c')),
   JSON.stringify(lintModelSchema(m16)));
 const m17 = mkModel();
 m17.calledExternalFunctions.push(
-  { name: 'Spi_A', polarion: wi('5.2.2.2', 'Spi 接口函数', 'table') },
-  { name: 'Spi_B', polarion: wi('5.2.2.2', 'Spi 接口函数', 'table') },
+  { name: 'Spi_A', polarion: wi('5.2.3.2', 'Spi 接口函数', 'table') },
+  { name: 'Spi_B', polarion: wi('5.2.3.2', 'Spi 接口函数', 'table') },
 );
 check('组表工作项同 title 共享不报（设计本意）', lintModelSchema(m17).length === 0, JSON.stringify(lintModelSchema(m17)));
 const m18 = mkModel();
-m18.providedFunctions.push({ name: 'X', file: 'a.c', polarion: wi('5.2.3.2', 'X', 'function') });
+m18.providedFunctions.push({ name: 'X', file: 'a.c', polarion: wi('5.2.4.2', 'X', 'function') });
 m18.calloutFunctions.push({ name: 'X', group: 'Callout', polarion: wi('6.2', 'X', 'function') });
 check('跨章节同 title 不报（映射键含章节号）', lintModelSchema(m18).length === 0, JSON.stringify(lintModelSchema(m18)));
 const m19 = mkModel();

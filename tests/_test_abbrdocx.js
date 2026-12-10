@@ -30,7 +30,7 @@ function mkModel() {
       isStatic: false, file: 'm.c', lineStart: 1, lineEnd: 9, comment: null,
       calls: [], calledBy: [], globalsAccessed: [], conditionalFlags: [],
       bodyText: '', bodyHash: '', sigHash: '',
-      polarion: { isWorkItem: true, chapter: '5.2.3.2', workItemKind: 'function', title: 'M_Init', workItemId: null },
+      polarion: { isWorkItem: true, chapter: '5.2.4.2', workItemKind: 'function', title: 'M_Init', workItemId: null },
       generated: { detailedDescription: '本函数通过 SPI 读取 WDG 状态，并上报 DEM 错误；UNDEFMACRO 未定义词。' },
     }],
     internalFunctions: [], internalVariables: [], providedVariables: [],

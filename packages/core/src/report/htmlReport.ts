@@ -5,7 +5,7 @@ import { esc, escRaw, functionCard, calloutCard } from './cards.js';
 import { listStateMachines } from '../model/types.js';
 import { wrapFlowchartLabels, pinEndNodeToBottom, lintMermaidSource, lintFlowchartStructure, lintSequenceStructure } from './mermaidPre.js';
 import { mermaidRenderScript } from './renderScript.js';
-import { buildDocumentContent } from '../generator/staticDocument.js';
+import { buildDocumentContent, buildMacroSections } from '../generator/staticDocument.js';
 import { normalizeModel } from '../model/normalize.js';
 import { buildIncludeGraph } from './includeGraph.js';
 import type { ModuleDiff, PolarionSync } from '../generator/modelDiff.js';
@@ -106,18 +106,36 @@ export function generateHtmlReport(model: ModuleModel, opts?: {
       : `<pre class="plantuml">${escRaw(src)}</pre>`;
   };
 
-  // ---- 外部接口按组归类（5.2.1.1 与 5.2.2 共用；v2 起 calledExternalFunctions 已不含 Callout） ----
+  // ---- 外部接口按组归类（5.2.2.1 与 5.2.3 共用；v2 起 calledExternalFunctions 已不含 Callout） ----
   const groups = new Map<string, typeof model.calledExternalFunctions>();
   for (const e of model.calledExternalFunctions) {
     if (!groups.has(e.group)) groups.set(e.group, []);
     groups.get(e.group)!.push(e);
   }
 
-  // ---- 5.2.1.1 引用的数据类型（物化自 doc.importedTypes；0929 前的物化 json 缺该字段时现算补齐，同实现字节一致） ----
+  // ---- 5.2.2.1 引用的数据类型（物化自 doc.importedTypes；0929 前的物化 json 缺该字段时现算补齐，同实现字节一致） ----
   const importedTypeRows = (doc.importedTypes ?? buildDocumentContent(model).importedTypes!)
     .map(([mod, types]) => `<tr><td><code>${esc(mod)}</code></td><td><code>${types.map(esc).join('<br>')}</code></td></tr>`);
 
-  // ---- 5.2.1.2 数据类型（单表：Name/Type/[Range]/Elements|Constants/Description，参照 Polarion 工作项样式） ----
+  // ---- 5.2.1 宏定义（v6 新增节；物化自 doc.macroSections，缺省时由 moduleMacros 同实现现算） ----
+  // 三个分类小节按 常量宏→函数宏→关键字定义宏 顺序出，缺类不出小节并顺移编号；全空出无宏注
+  const macroSections = doc.macroSections ?? buildMacroSections(model);
+  const macroCats: { key: keyof typeof macroSections; label: string }[] = [
+    { key: 'constant', label: '常量宏' },
+    { key: 'function', label: '函数宏' },
+    { key: 'keyword', label: '关键字定义宏' },
+  ];
+  const macroTable = (rows: [string, string, string][]) =>
+    `<table class="simple"><tr><th>宏名称</th><th>宏值</th><th>说明</th></tr>${rows.map(([n, v, c]) => `<tr><td><code>${esc(n)}</code></td><td><code>${esc(v)}</code></td><td>${esc(c)}</td></tr>`).join('')}</table>`;
+  const macroBlocks = macroCats
+    .filter(c => macroSections[c.key].length > 0)
+    .map((c, i) => `<h3>5.2.1.${i + 1} ${c.label}</h3>\n${macroTable(macroSections[c.key])}`);
+  const macroSection = macroBlocks.length > 0
+    ? macroBlocks.join('\n')
+    // macroEmpty 注：物化 json 的 notes 带此键；存量物化 json 缺省时回退同字面量（字节一致）
+    : `<p class="muted">${doc.notes.macroEmpty ?? '注：本模块未提取到独立宏定义（配置宏见第 6 章，枚举取值宏见 5.2.2.2 类型表）。'}</p>`;
+
+  // ---- 5.2.2.2 数据类型（单表：Name/Type/[Range]/Elements|Constants/Description，参照 Polarion 工作项样式） ----
   const numOf = (v: string) => v.match(/0x[0-9A-Fa-f]+|\d+/)?.[0] ?? '';
   const typesSection = model.types.map(t => {
     const rows: string[] = [
@@ -139,11 +157,11 @@ export function generateHtmlReport(model: ModuleModel, opts?: {
       });
     }
     rows.push(`<tr><td class="label">Description</td><td colspan="3">${esc(t.generated?.comment || t.comment) || '<span class="todo">（待补充）</span>'}</td></tr>`);
-    return `<h3>${esc(t.name)} <span class="badge">工作项 · 5.2.1.2</span></h3>
+    return `<h3>${esc(t.name)} <span class="badge">工作项 · 5.2.2.2</span></h3>
 <table class="wi-table type-merged">${rows.join('')}</table>`;
   }).join('\n');
 
-  // ---- 5.2.2 调用的外部接口（按组） ----
+  // ---- 5.2.3 调用的外部接口（按组） ----
   // Callout 属于本模块配置代码（ConfTemplate），不算外部接口（v2 起独立存放于 calloutFunctions，
   // 本数组天然不含，无需再过滤）；其声明/实现见 4.1 文件说明，调用关系见各函数卡片"调用"行
   const calledSection = [...groups.entries()]
@@ -155,14 +173,14 @@ export function generateHtmlReport(model: ModuleModel, opts?: {
 <table class="simple"><tr><th>接口</th><th>说明</th><th>模块内调用者</th></tr>${rows}</table>`;
   }).join('\n');
 
-  // ---- 5.2.4.1 内部变量 ----
+  // ---- 5.2.5.1 内部变量 ----
   const internalVarRows = model.internalVariables.map(v => {
     const badges = [v.isConst ? '<span class="badge">const</span>' : '', v.isVolatile ? '<span class="badge">volatile</span>' : ''].join('');
     return `<tr><td><code>${esc(v.name)}</code>${badges}</td><td><code>${esc(v.type)}</code></td><td>${esc(v.comment)}</td>${v.conditionalFlags.length ? `<td class="muted small">条件: <code>${esc(v.conditionalFlags.join(','))}</code></td>` : '<td></td>'}</tr>`;
   }).join('');
   const staticVarNames: ReadonlySet<string> = new Set(model.internalVariables.map(v => v.name));
 
-  // ---- 5.2.3.1 提供的外部全局变量 ----
+  // ---- 5.2.4.1 提供的外部全局变量 ----
   const providedVarSection = model.providedVariables.length === 0
     ? `<p class="muted">${doc.notes.providedVarsEmpty}</p>`
     : `<table class="simple"><tr><th>变量名</th><th>数据类型</th><th>说明</th></tr>${model.providedVariables.map(v =>
@@ -373,9 +391,9 @@ ${doc.supportFiles.map(([no, name, code]) =>
       + d.externals.changed.length + d.externals.added.length + d.externals.removed.length
       + d.configs.changed.length + d.configs.added.length + d.configs.removed.length
       + dVars.changed.length + dVars.added.length + dVars.removed.length;
-    // 接口面影响：签名变更/新增/删除的函数（有 sync 时按章节区分内外部，5.2.4.2 内部函数不算接口面）
+    // 接口面影响：签名变更/新增/删除的函数（有 sync 时按章节区分内外部，5.2.5.2 内部函数不算接口面）
     const syncFnChapters = new Map((opts?.sync?.operations ?? []).filter(o => o.kind === 'function').map(o => [o.title, o.chapter]));
-    const isIface = (n: string): boolean => syncFnChapters.size === 0 || syncFnChapters.get(n) !== '5.2.4.2';
+    const isIface = (n: string): boolean => syncFnChapters.size === 0 || syncFnChapters.get(n) !== '5.2.5.2';
     const ifaceImpact = [...sigChg.map(c => c.name), ...f.added, ...f.removed].filter(isIface);
     const renamePairs = (opts?.sync?.operations ?? []).filter(o => o.action === 'rename');
     // 改名对的 from/to 已在下方单列，接口影响名单剔除避免重复点名
@@ -447,10 +465,11 @@ ${allRows.length > 0
   <a href="#s3">3 定义和缩写</a>
   <a href="#s4">4 程序系统结构</a>
   <a href="#s51">5.1 功能描述</a>
-  <a href="#s521">5.2.1 数据类型</a>
-  <a href="#s522">5.2.2 调用的外部接口</a>
-  <a href="#s523">5.2.3 提供的外部接口</a>
-  <a href="#s524">5.2.4 内部接口</a>
+  <a href="#s521">5.2.1 宏定义</a>
+  <a href="#s522">5.2.2 数据类型</a>
+  <a href="#s523">5.2.3 调用的外部接口</a>
+  <a href="#s524">5.2.4 提供的外部接口</a>
+  <a href="#s525">5.2.5 内部接口</a>
   <a href="#s53">5.3 动态设计</a>
   <a href="#s6">6 配置说明</a>
   <a href="#s7">7 详细设计规范评估</a>
@@ -475,30 +494,34 @@ ${overviewSection}
 ${callGraphSection}
 
 <h2 id="s52">5.2 接口说明</h2>
-<h3 id="s521">5.2.1 数据类型说明</h3>
-<h3>5.2.1.1 引用的数据类型</h3>
+<h3 id="s521">5.2.1 宏定义</h3>
+<p class="muted">注：本节收罗本模块源码中定义的宏（宏名称/宏值/说明，说明取宏定义行注释）。配置宏不在本节，见第 6 章配置说明；枚举取值宏随类型展示，见 5.2.2.2 数据类型定义。</p>
+${macroSection}
+
+<h3 id="s522">5.2.2 数据类型说明</h3>
+<h3>5.2.2.1 引用的数据类型</h3>
 <table class="simple"><tr><th>模块名</th><th>Imported Type</th></tr>${importedTypeRows.join('')}</table>
-<h3>5.2.1.2 数据类型定义</h3>
+<h3>5.2.2.2 数据类型定义</h3>
 ${typesSection}
 
-<h3 id="s522">5.2.2 调用的外部接口</h3>
-<h3>5.2.2.1 全局变量</h3>
+<h3 id="s523">5.2.3 调用的外部接口</h3>
+<h3>5.2.3.1 全局变量</h3>
 <p class="muted">${doc.notes.externalVars}</p>
-<h3>5.2.2.2 接口函数</h3>
+<h3>5.2.3.2 接口函数</h3>
 <p class="muted">${doc.notes.externalFnsCallout}</p>
 ${calledSection}
 
-<h3 id="s523">5.2.3 提供的外部接口</h3>
-<h3>5.2.3.1 全局变量</h3>
+<h3 id="s524">5.2.4 提供的外部接口</h3>
+<h3>5.2.4.1 全局变量</h3>
 ${providedVarSection}
-<h3>5.2.3.2 接口函数</h3>
+<h3>5.2.4.2 接口函数</h3>
 ${model.providedFunctions.map(f => functionCard(f, diagramBlock, staticVarNames)).join('\n')}
 
-<h3 id="s524">5.2.4 内部接口</h3>
-<h3>5.2.4.1 全局变量定义</h3>
+<h3 id="s525">5.2.5 内部接口</h3>
+<h3>5.2.5.1 全局变量定义</h3>
 <p class="muted">${doc.notes.internalVars}</p>
 <table class="simple"><tr><th>变量名</th><th>数据类型</th><th>说明</th><th>备注</th></tr>${internalVarRows}</table>
-<h3>5.2.4.2 内部函数说明</h3>
+<h3>5.2.5.2 内部函数说明</h3>
 ${model.internalFunctions.map(f => functionCard(f, diagramBlock, staticVarNames)).join('\n')}
 
 <h2 id="s53">5.3 动态设计</h2>
